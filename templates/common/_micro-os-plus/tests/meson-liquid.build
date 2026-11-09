@@ -91,6 +91,13 @@ subdir('meson/enable-all-warnings')
 # -----------------------------------------------------------------------------
 # Dependencies.
 
+# Optionally, override the project definitions with platform specific values.
+_local_definitions_folder = 'platforms/' + xpack_platform_name + '/meson/definitions'
+if fs.is_dir(_local_definitions_folder)
+  message('')  # Separator for readability
+  subdir(_local_definitions_folder)
+endif
+
 {% if packageScopedName == '@micro-os-plus/diag-trace' -%}
 
 # Include the project library, defined one level above.
