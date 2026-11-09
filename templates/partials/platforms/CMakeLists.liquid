@@ -39,7 +39,7 @@ if (XPACK_ENABLE_{{testUpperCase}}_TEST)
     NAME "{{testName}}-test-compare"
     DEPENDS "{{testName}}-test"
     FILES "${CMAKE_CURRENT_BINARY_DIR}/{{testName}}-test{{suffix}}.tap"
-          "${CMAKE_CURRENT_SOURCE_DIR}/../../assets/tap/{{testName}}-test{{suffix}}.tap"
+          "${CMAKE_CURRENT_SOURCE_DIR}/../../expected/tap/{{testName}}-test{{suffix}}.tap"
   )
 {%- if testName == 'unit' %}
 
@@ -50,7 +50,7 @@ if (XPACK_ENABLE_{{testUpperCase}}_TEST)
     NAME "{{testName}}-test-reporter-human-compare"
     DEPENDS "{{testName}}-test-reporter-human"
     FILES "${CMAKE_CURRENT_BINARY_DIR}/{{testName}}-test{{suffix}}.txt"
-          "${CMAKE_CURRENT_SOURCE_DIR}/../../assets/txt/{{testName}}-test{{suffix}}.txt"
+          "${CMAKE_CURRENT_SOURCE_DIR}/../../expected/txt/{{testName}}-test{{suffix}}.txt"
   )
 {%- endif %}
 {%- endif %}
