@@ -1,7 +1,5 @@
 {%- assign packageScope = package.name | remove_first: '@' | split: '/' | first %}
-{%- assign packageName = package.name | remove_first: '@' | split: '/' | last %}
-{%- assign component = xcdl.cdlComponents[0] %}
-{%- assign nameUnderscore = component.id | replace: '-', '_' | replace: '.', '_' -%}
+{%- assign packageName = package.name | remove_first: '@' | split: '/' | last -%}
 # -----------------------------------------------------------------------------
 # DO NOT EDIT! Automatically generated from template file:
 # {{jsonFilePath}}
@@ -21,17 +19,17 @@
 #
 # `subdir('{{outputFolderPath}}')`
 #
-# This creates a dependency that can be linked to a target with:
+# This creates dependencies that can be linked to a target with:
 #
+{% for component in xcdl.cdlComponents -%}
+{%- assign nameUnderscore = component.id | replace: '-', '_' | replace: '.', '_' -%}
 # `dependencies: [{{nameUnderscore}}_dependency],`
-
+{% endfor %}
 # Note: the Meson configuration is provided only as a proof of concept;
 # for production it might need some refinements.
 
 # -----------------------------------------------------------------------------
-{% if component.description %}
-# {{component.description}}.
-{%- endif %}
+
 message('Processing \'tests/{{outputFolderPath}}/\'...')
 
 # -----------------------------------------------------------------------------
@@ -40,6 +38,15 @@ message('Processing \'tests/{{outputFolderPath}}/\'...')
 # to retrieve their properties after creation. The `_local_*` variables
 # therefore serve a dual purpose: populating the dependency object and
 # iterating over its components for the `message()` calls at the end.
+
+# -----------------------------------------------------------------------------
+
+{%- for component in xcdl.cdlComponents %}
+{%- assign nameUnderscore = component.id | replace: '-', '_' | replace: '.', '_' %}
+{%- if component.description %}
+
+# {{component.description}}.
+{%- endif %}
 
 _local_compile_args = [] # Common C/C++ args.
 _local_compile_c_args = [] # C only args.
@@ -66,9 +73,17 @@ _local_sources += [
 {%- endfor %}
 ]
 {%- endif %}
+{%- if component.publicDefines and component.publicDefines.size > 0 %}
+
+_local_compile_definitions += [
+{%- for define in component.publicDefines %}
+  '-D{{define}}',
+{%- endfor %}
+]
+{%- endif %}
 {%- if component.publicCompilerOptions and component.publicCompilerOptions.size > 0 %}
 
-compile_args += [
+_local_compile_args += [
 {%- for option in component.publicCompilerOptions %}
   '{{option}}',
 {%- endfor %}
@@ -84,6 +99,7 @@ _local_dependencies += [
   {{dependencyUnderscore}}_dependency,
 {%- endfor %}
 ]
+
 # The dependencies' C/C++ args are lists; add them without brackets,
 # to concatenate their elements rather than nest the lists.
 {%- for dependency in component.dependencies %}
@@ -96,7 +112,7 @@ _local_compile_cpp_args += {{dependencyUnderscore}}_dependency_compile_cpp_args
 # https://mesonbuild.com/Reference-manual_functions.html#declare_dependency
 {{nameUnderscore}}_dependency = declare_dependency(
   include_directories: include_directories(_local_include_directories),
-  compile_args: _local_compile_args,
+  compile_args: _local_compile_args + _local_compile_definitions,
   sources: files(_local_sources),
   dependencies: _local_dependencies,
   link_args: _local_link_args,
@@ -111,9 +127,10 @@ _local_compile_cpp_args += {{dependencyUnderscore}}_dependency_compile_cpp_args
 foreach name : _local_include_directories
   message('+ -I ' + name)
 endforeach
-foreach name : _local_sources + _local_compile_definitions + _local_compile_args + _local_compile_c_args + _local_compile_cpp_args
+foreach name : _local_sources + _local_compile_definitions + _local_compile_args + _local_compile_c_args + _local_compile_cpp_args + _local_link_args
   message('+ ' + name)
 endforeach
 message('> {{nameUnderscore}}_dependency')
 
 # -----------------------------------------------------------------------------
+{%- endfor %}
