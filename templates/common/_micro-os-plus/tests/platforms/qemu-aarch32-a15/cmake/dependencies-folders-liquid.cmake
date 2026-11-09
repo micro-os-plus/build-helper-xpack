@@ -40,6 +40,9 @@ set (
   {%- if packageScopedName != '@micro-os-plus/micro-test-plus' %}
   "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-test-plus"
   {%- endif %}
+  {%- if testsConfig.hasUnitCommon %}
+  "${CMAKE_SOURCE_DIR}/sources/unit-common"
+  {%- endif %}
   #
   # Platform specific dependencies.
   "${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/architecture-aarch32"

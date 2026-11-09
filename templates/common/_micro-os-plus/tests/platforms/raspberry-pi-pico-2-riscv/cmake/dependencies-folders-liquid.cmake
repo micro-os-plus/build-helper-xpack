@@ -35,6 +35,9 @@ set (
   #
   # Portable dependencies.
   "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/diag-trace"
+{%- if testsConfig.hasUnitCommon %}
+  "${CMAKE_SOURCE_DIR}/sources/unit-common"
+{%- endif %}
   #
   # Platform specific dependencies.
   "${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/architecture-riscv"
