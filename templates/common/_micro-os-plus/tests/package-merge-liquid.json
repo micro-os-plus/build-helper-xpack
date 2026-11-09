@@ -11,6 +11,7 @@
   "$dependenciesUrls": {
     "build-helper": "https://github.com/micro-os-plus/build-helper.git",
     "npm-packages-helper": "https://github.com/xpack/npm-packages-helper.git",
+    "glob": "https://www.npmjs.com/package/glob",
     "del-cli": "https://www.npmjs.com/package/del-cli",
     "json": "https://www.npmjs.com/package/json",
     "json5": "https://www.npmjs.com/package/json5",
@@ -20,6 +21,7 @@
   "devDependencies": {
     "@micro-os-plus/build-helper": "github:micro-os-plus/build-helper-xpack",
     "@xpack/npm-packages-helper": "github:xpack/npm-packages-helper",
+    "glob": "^14.0.4",
     "del-cli": "^7.0.0",
     "json": "^11.0.0",
     "json5": "^2.2.3",
@@ -68,7 +70,7 @@
       "commandClearBuildFolder": "node scripts/clear-build-folder.mjs {{ properties.buildFolderRelativePathPosix }}",
       "commandCMakeGenerateNativePosix": "{{ properties.commandCMakeRefresh }} --log-level=VERBOSE",
       "commandCMakeGenerateNativePosixWithToolchain": "{{ properties.commandCMakeGenerateNativePosix }} -D CMAKE_TOOLCHAIN_FILE=cmake/toolchains/{{ properties.toolchainFileName }}",
-     "commandCMakeGenerateCross": "{{ properties.commandCMakeRefresh }} --log-level=VERBOSE -D CMAKE_TOOLCHAIN_FILE={% if os.platform == 'win32' %}%CD%/cmake/toolchains/{{ properties.toolchainFileName }}{% else %}$(pwd)/cmake/toolchains/{{ properties.toolchainFileName }}{% endif %}",
+      "commandCMakeGenerateCross": "{{ properties.commandCMakeRefresh }} --log-level=VERBOSE -D CMAKE_TOOLCHAIN_FILE={% if os.platform == 'win32' %}%CD%/cmake/toolchains/{{ properties.toolchainFileName }}{% else %}$(pwd)/cmake/toolchains/{{ properties.toolchainFileName }}{% endif %}",
       "commandCMakeRefresh": "cmake -S . -B {{ properties.buildFolderRelativePathPosix }} -G Ninja{% if os.platform == 'win32' %} -D CMAKE_MAKE_PROGRAM=ninja.cmd{% endif %} -D CMAKE_BUILD_TYPE={{ properties.buildType }} -D PLATFORM_NAME={{ properties.platformName }} -D CMAKE_EXPORT_COMPILE_COMMANDS=ON",
       "commandCMakeBuild": "cmake --build {{ properties.buildFolderRelativePathPosix }}{% if properties.buildVerbose == 'true' %} --verbose{% endif %}",
       "commandCMakeClean": "cmake --build {{ properties.buildFolderRelativePathPosix }} --target clean",
@@ -94,6 +96,7 @@
         "synthetic-posix-cmake-clang",
         "synthetic-posix-meson-clang",
         "qemu-cortex-m0-cmake-gcc",
+        "qemu-cortex-m33-cmake-gcc",
         "qemu-cortex-m7f-cmake-gcc",
         "qemu-aarch64-a72-cmake-gcc",
         "qemu-riscv-rv32imac-cmake-gcc",
@@ -234,20 +237,20 @@
         "https://www.npmjs.com/package/@xpack-dev-tools/openocd"
       ],
       "dependencies-releases": {
-        "@micro-os-plus/architecture-synthetic-posix": "^5.0.2",
-        "@micro-os-plus/architecture-cortexm": "^8.2.0",
-        "@micro-os-plus/devices-qemu-cortexm": "^7.0.1",
-        "@micro-os-plus/architecture-riscv": "^6.0.0",
-        "@micro-os-plus/devices-qemu-riscv": "^2.1.0",
-        "@micro-os-plus/devices-raspberry-pi": "github:micro-os-plus/devices-raspberry-pi-xpack",
-        "@micro-os-plus/architecture-aarch32": "^4.1.0",
-        "@micro-os-plus/devices-qemu-aarch32": "^5.0.1",
-        "@micro-os-plus/architecture-aarch64": "^4.1.0",
-        "@micro-os-plus/devices-qemu-aarch64": "^5.0.1",
-        "@micro-os-plus/semihosting": "^11.0.0",
-        "@micro-os-plus/startup": "^9.1.0",
+        "@micro-os-plus/architecture-synthetic-posix": "^6.0.0",
+        "@micro-os-plus/architecture-cortexm": "^9.0.0",
+        "@micro-os-plus/devices-qemu-cortexm": "^8.0.0",
+        "@micro-os-plus/architecture-riscv": "^7.0.1",
+        "@micro-os-plus/devices-qemu-riscv": "^3.0.0",
+        "@micro-os-plus/devices-raspberry-pi": "^1.0.0",
+        "@micro-os-plus/architecture-aarch32": "^5.0.0",
+        "@micro-os-plus/devices-qemu-aarch32": "^6.0.0",
+        "@micro-os-plus/architecture-aarch64": "^5.0.0",
+        "@micro-os-plus/devices-qemu-aarch64": "^6.0.0",
+        "@micro-os-plus/semihosting": "^11.0.1",
+        "@micro-os-plus/startup": "^9.1.1",
         "@xpack-3rd-party/arm-cmsis-core": "5.4.0-7",
-        "@xpack-3rd-party/raspberrypi-pico-sdk": "2.3.0-5",
+        "@xpack-3rd-party/raspberrypi-pico-sdk": "2.3.0-6",
         "@xpack-dev-tools/qemu-arm": "9.2.4-1.1",
         "@xpack-dev-tools/qemu-riscv": "9.2.4-1.1",
         "@xpack-dev-tools/openocd": "0.12.0-7.1"
@@ -350,16 +353,20 @@
         "{{ properties.compute-default-configs }}{{ properties.actions-link-dependencies-for-configs }}"
       ],
       "test": [
-        "{{ properties.compute-default-configs }}{{ properties.actions-test-for-configs }}"
+        "{{ properties.compute-default-configs }}{{ properties.actions-test-for-configs }}",
+        "{% if os.platform == 'darwin' %}say done{% endif %}"
       ],
       "test-cmake": [
-        "{{ properties.compute-default-cmake-configs }}{{ properties.actions-test-for-configs }}"
+        "{{ properties.compute-default-cmake-configs }}{{ properties.actions-test-for-configs }}",
+        "{% if os.platform == 'darwin' %}say done{% endif %}"
       ],
       "test-meson": [
-        "{{ properties.compute-default-meson-configs }}{{ properties.actions-test-for-configs }}"
+        "{{ properties.compute-default-meson-configs }}{{ properties.actions-test-for-configs }}",
+        "{% if os.platform == 'darwin' %}say done{% endif %}"
       ],
       "test-xcdl": [
-        "{{ properties.compute-default-xcdl-configs }}{{ properties.actions-test-for-configs }}"
+        "{{ properties.compute-default-xcdl-configs }}{{ properties.actions-test-for-configs }}",
+        "{% if os.platform == 'darwin' %}say done{% endif %}"
       ],
       "clean": [
         "{{ properties.compute-default-configs }}{{ properties.actions-clean-for-configs }}"
@@ -393,7 +400,8 @@
         "{{ properties.compute-selected-configs }}{{ properties.actions-link-dependencies-for-configs }}"
       ],
       "test-selected": [
-        "{{ properties.compute-selected-configs }}{{ properties.actions-test-for-configs }}"
+        "{{ properties.compute-selected-configs }}{{ properties.actions-test-for-configs }}",
+        "{% if os.platform == 'darwin' %}say done{% endif %}"
       ],
       "clean-selected": [
         "{{ properties.compute-selected-configs }}{{ properties.actions-clean-for-configs }}"
@@ -410,13 +418,16 @@
         "{{ properties.compute-latest-configs }}{{ properties.actions-link-dependencies-for-configs }}"
       ],
       "test-latest": [
-        "{{ properties.compute-latest-configs }}{{ properties.actions-test-for-configs }}"
+        "{{ properties.compute-latest-configs }}{{ properties.actions-test-for-configs }}",
+        "{% if os.platform == 'darwin' %}say done{% endif %}"
       ],
       "test-latest-cmake": [
-        "{{ properties.compute-latest-cmake-configs }}{{ properties.actions-test-for-configs }}"
+        "{{ properties.compute-latest-cmake-configs }}{{ properties.actions-test-for-configs }}",
+        "{% if os.platform == 'darwin' %}say done{% endif %}"
       ],
       "test-latest-meson": [
-        "{{ properties.compute-latest-meson-configs }}{{ properties.actions-test-for-configs }}"
+        "{{ properties.compute-latest-meson-configs }}{{ properties.actions-test-for-configs }}",
+        "{% if os.platform == 'darwin' %}say done{% endif %}"
       ],
       "clean-latest": [
         "{{ properties.compute-latest-configs }}{{ properties.actions-clean-for-configs }}"
@@ -433,7 +444,8 @@
         "{{ properties.compute-boards-configs }}{{ properties.actions-link-dependencies-for-configs }}"
       ],
       "build-boards": [
-        "{{ properties.compute-boards-configs }}{{ properties.actions-build-for-configs }}"
+        "{{ properties.compute-boards-configs }}{{ properties.actions-build-for-configs }}",
+        "{% if os.platform == 'darwin' %}say done{% endif %}"
       ],
       "clean-boards": [
         "{{ properties.compute-boards-configs }}{{ properties.actions-clean-for-configs }}"
@@ -450,13 +462,16 @@
         "{{ properties.compute-all-configs }}{{ properties.actions-link-dependencies-for-configs }}"
       ],
       "test-all": [
-        "{{ properties.compute-all-configs }}{{ properties.actions-test-for-configs }}"
+        "{{ properties.compute-all-configs }}{{ properties.actions-test-for-configs }}",
+        "{% if os.platform == 'darwin' %}say done{% endif %}"
       ],
       "test-all-cmake": [
-        "{{ properties.compute-all-cmake-configs }}{{ properties.actions-test-for-configs }}"
+        "{{ properties.compute-all-cmake-configs }}{{ properties.actions-test-for-configs }}",
+        "{% if os.platform == 'darwin' %}say done{% endif %}"
       ],
       "test-all-meson": [
-        "{{ properties.compute-all-meson-configs }}{{ properties.actions-test-for-configs }}"
+        "{{ properties.compute-all-meson-configs }}{{ properties.actions-test-for-configs }}",
+        "{% if os.platform == 'darwin' %}say done{% endif %}"
       ],
       "clean-all": [
         "{{ properties.compute-all-configs }}{{ properties.actions-clean-for-configs }}"
@@ -1128,7 +1143,7 @@
         "xpm run clean --config raspberry-pi-zero-2-w-aarch64-cmake-gcc-debug",
         "xpm run clean --config raspberry-pi-zero-2-w-aarch64-cmake-gcc-release"
       ],
-      "trigger-workflow-test-all": "bash scripts/trigger-workflow-test-all.sh"
+      "trigger-workflow-test-all": "node scripts/trigger-workflow-test-all.mjs"
     },
     "buildConfigurations": {
       "short-win-paths-properties": {
@@ -1301,6 +1316,13 @@
         "devDependencies": {
           "@micro-os-plus/semihosting": "{{ properties.dependencies-releases['@micro-os-plus/semihosting'] }}",
           "@micro-os-plus/startup": "{{ properties.dependencies-releases['@micro-os-plus/startup'] }}"
+        }
+      },
+      "raspberry-pi-dependencies": {
+        "hidden": true,
+        "devDependencies": {
+          "@xpack-3rd-party/raspberrypi-pico-sdk": "{{ properties.dependencies-releases['@xpack-3rd-party/raspberrypi-pico-sdk'] }}",
+          "@micro-os-plus/devices-raspberry-pi": "{{ properties.dependencies-releases['@micro-os-plus/devices-raspberry-pi'] }}"
         }
       },
       "arm-cmsis-core-dependencies": {
@@ -1578,7 +1600,7 @@
           ],
           "properties": {
             "buildType": "{% case matrix.builder %}{% when 'cmake' %}Release{% when 'meson' %}release{% else %}unknown{% endcase %}",
-            "shortConfigurationName": "sp{{ matrix.builder | slice:0 | downcase }}g{{ matrix.native-gcc-version | slice:0 | downcase }}r"          
+            "shortConfigurationName": "sp{{ matrix.builder | slice:0 | downcase }}g{{ matrix.native-gcc-version | slice:0 | downcase }}r"
           }
         }
       },
@@ -1646,7 +1668,7 @@
           ],
           "properties": {
             "buildType": "{% case matrix.builder %}{% when 'cmake' %}Release{% when 'meson' %}release{% else %}unknown{% endcase %}",
-            "shortConfigurationName": "sp{{ matrix.builder | slice:0 | downcase }}c{{ matrix.native-clang-version | slice:0 | downcase }}r"          
+            "shortConfigurationName": "sp{{ matrix.builder | slice:0 | downcase }}c{{ matrix.native-clang-version | slice:0 | downcase }}r"
           }
         }
       },
@@ -2171,6 +2193,7 @@
         "properties": {
           "buildType": "Debug",
           "platformName": "nucleo-f411re",
+          "shortConfigurationName": "n411cgd",
           "toolchainFileName": "arm-none-eabi-gcc.cmake"
         },
         "actions": {
@@ -2184,7 +2207,8 @@
           "nucleo-f411re-cmake-gcc-debug"
         ],
         "properties": {
-          "buildType": "MinSizeRel"
+          "buildType": "MinSizeRel",
+          "shortConfigurationName": "n411cgr"
         }
       },
       "nucleo-f411re-cubemx-cmake-gcc-debug": {
@@ -2202,6 +2226,7 @@
         "properties": {
           "buildType": "Debug",
           "platformName": "nucleo-f411re-cubemx",
+          "shortConfigurationName": "n411xcgd",
           "toolchainFileName": "arm-none-eabi-gcc.cmake"
         },
         "actions": {
@@ -2215,7 +2240,8 @@
           "nucleo-f411re-cubemx-cmake-gcc-debug"
         ],
         "properties": {
-          "buildType": "MinSizeRel"
+          "buildType": "MinSizeRel",
+          "shortConfigurationName": "n411xcgr"
         }
       },
       "nucleo-f411re-cubemx-startup-cmake-gcc-debug": {
@@ -2233,6 +2259,7 @@
         "properties": {
           "buildType": "Debug",
           "platformName": "nucleo-f411re-cubemx-startup",
+          "shortConfigurationName": "n411xscgd",
           "toolchainFileName": "arm-none-eabi-gcc.cmake"
         },
         "actions": {
@@ -2246,7 +2273,8 @@
           "nucleo-f411re-cubemx-startup-cmake-gcc-debug"
         ],
         "properties": {
-          "buildType": "MinSizeRel"
+          "buildType": "MinSizeRel",
+          "shortConfigurationName": "n411xscgr"
         }
       },
       "nucleo-f767zi-cmake-gcc-debug": {
@@ -2264,6 +2292,7 @@
         "properties": {
           "buildType": "Debug",
           "platformName": "nucleo-f767zi",
+          "shortConfigurationName": "n767cgd",
           "toolchainFileName": "arm-none-eabi-gcc.cmake"
         },
         "actions": {
@@ -2277,7 +2306,8 @@
           "nucleo-f767zi-cmake-gcc-debug"
         ],
         "properties": {
-          "buildType": "MinSizeRel"
+          "buildType": "MinSizeRel",
+          "shortConfigurationName": "n767cgr"
         }
       },
       "nucleo-f767zi-cubemx-cmake-gcc-debug": {
@@ -2295,6 +2325,7 @@
         "properties": {
           "buildType": "Debug",
           "platformName": "nucleo-f767zi-cubemx",
+          "shortConfigurationName": "n767xcgd",
           "toolchainFileName": "arm-none-eabi-gcc.cmake"
         },
         "actions": {
@@ -2308,7 +2339,8 @@
           "nucleo-f767zi-cubemx-cmake-gcc-debug"
         ],
         "properties": {
-          "buildType": "MinSizeRel"
+          "buildType": "MinSizeRel",
+          "shortConfigurationName": "n767xcgr"
         }
       },
       "nucleo-h533re-cmake-gcc-debug": {
@@ -2326,6 +2358,7 @@
         "properties": {
           "buildType": "Debug",
           "platformName": "nucleo-h533re",
+          "shortConfigurationName": "n533cgd",
           "toolchainFileName": "arm-none-eabi-gcc.cmake"
         },
         "actions": {
@@ -2339,7 +2372,8 @@
           "nucleo-h533re-cmake-gcc-debug"
         ],
         "properties": {
-          "buildType": "MinSizeRel"
+          "buildType": "MinSizeRel",
+          "shortConfigurationName": "n533cgr"
         }
       },
       "nucleo-h533re-cubemx-cmake-gcc-debug": {
@@ -2357,6 +2391,7 @@
         "properties": {
           "buildType": "Debug",
           "platformName": "nucleo-h533re-cubemx",
+          "shortConfigurationName": "n533xcgd",
           "toolchainFileName": "arm-none-eabi-gcc.cmake"
         },
         "actions": {
@@ -2370,7 +2405,8 @@
           "nucleo-h533re-cubemx-cmake-gcc-debug"
         ],
         "properties": {
-          "buildType": "MinSizeRel"
+          "buildType": "MinSizeRel",
+          "shortConfigurationName": "n533xcgr"
         }
       },
       "raspberry-pi-pico-cmake-gcc-debug": {
@@ -2381,17 +2417,17 @@
           "arm-cmsis-core-dependencies",
           "bare-metal-dependencies",
           "cross-arm-none-eabi-gcc-dependencies",
-          "openocd-dependencies"
+          "openocd-dependencies",
+          "raspberry-pi-dependencies"
         ],
         "properties": {
           "buildType": "Debug",
           "platformName": "raspberry-pi-pico",
+          "shortConfigurationName": "pccgd",
           "toolchainFileName": "arm-none-eabi-gcc.cmake"
         },
         "devDependencies": {
-          "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}",
-          "@xpack-3rd-party/raspberrypi-pico-sdk": "{{ properties.dependencies-releases['@xpack-3rd-party/raspberrypi-pico-sdk'] }}",
-          "@micro-os-plus/devices-raspberry-pi": "{{ properties.dependencies-releases['@micro-os-plus/devices-raspberry-pi'] }}"
+          "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}"
         },
         "actions": {
           "link-dependencies": [
@@ -2404,7 +2440,8 @@
           "raspberry-pi-pico-cmake-gcc-debug"
         ],
         "properties": {
-          "buildType": "MinSizeRel"
+          "buildType": "MinSizeRel",
+          "shortConfigurationName": "pccgr"
         }
       },
       "raspberry-pi-pico-sdk-cmake-gcc-debug": {
@@ -2415,17 +2452,17 @@
           "arm-cmsis-core-dependencies",
           "bare-metal-dependencies",
           "cross-arm-none-eabi-gcc-dependencies",
-          "openocd-dependencies"
+          "openocd-dependencies",
+          "raspberry-pi-dependencies"
         ],
         "properties": {
           "buildType": "Debug",
           "platformName": "raspberry-pi-pico-sdk",
+          "shortConfigurationName": "pcscgd",
           "toolchainFileName": "arm-none-eabi-gcc.cmake"
         },
         "devDependencies": {
-          "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}",
-          "@micro-os-plus/devices-raspberry-pi": "{{ properties.dependencies-releases['@micro-os-plus/devices-raspberry-pi'] }}",
-          "@xpack-3rd-party/raspberrypi-pico-sdk": "{{ properties.dependencies-releases['@xpack-3rd-party/raspberrypi-pico-sdk'] }}"
+          "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}"
         },
         "actions": {
           "link-dependencies": [
@@ -2438,7 +2475,8 @@
           "raspberry-pi-pico-sdk-cmake-gcc-debug"
         ],
         "properties": {
-          "buildType": "MinSizeRel"
+          "buildType": "MinSizeRel",
+          "shortConfigurationName": "pcscgr"
         }
       },
       "raspberry-pi-pico-2-arm-cmake-gcc-debug": {
@@ -2449,17 +2487,17 @@
           "arm-cmsis-core-dependencies",
           "bare-metal-dependencies",
           "cross-arm-none-eabi-gcc-dependencies",
-          "openocd-dependencies"
+          "openocd-dependencies",
+          "raspberry-pi-dependencies"
         ],
         "properties": {
           "buildType": "Debug",
           "platformName": "raspberry-pi-pico-2-arm",
+          "shortConfigurationName": "pc2acgd",
           "toolchainFileName": "arm-none-eabi-gcc.cmake"
         },
         "devDependencies": {
-          "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}",
-          "@micro-os-plus/devices-raspberry-pi": "{{ properties.dependencies-releases['@micro-os-plus/devices-raspberry-pi'] }}",
-          "@xpack-3rd-party/raspberrypi-pico-sdk": "{{ properties.dependencies-releases['@xpack-3rd-party/raspberrypi-pico-sdk'] }}"
+          "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}"
         },
         "actions": {
           "link-dependencies": [
@@ -2472,7 +2510,8 @@
           "raspberry-pi-pico-2-arm-cmake-gcc-debug"
         ],
         "properties": {
-          "buildType": "MinSizeRel"
+          "buildType": "MinSizeRel",
+          "shortConfigurationName": "pc2acgr"
         }
       },
       "raspberry-pi-pico-2-arm-sdk-cmake-gcc-debug": {
@@ -2483,17 +2522,17 @@
           "arm-cmsis-core-dependencies",
           "bare-metal-dependencies",
           "cross-arm-none-eabi-gcc-dependencies",
-          "openocd-dependencies"
+          "openocd-dependencies",
+          "raspberry-pi-dependencies"
         ],
         "properties": {
           "buildType": "Debug",
           "platformName": "raspberry-pi-pico-2-arm-sdk",
+          "shortConfigurationName": "pc2ascgd",
           "toolchainFileName": "arm-none-eabi-gcc.cmake"
         },
         "devDependencies": {
-          "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}",
-          "@micro-os-plus/devices-raspberry-pi": "{{ properties.dependencies-releases['@micro-os-plus/devices-raspberry-pi'] }}",
-          "@xpack-3rd-party/raspberrypi-pico-sdk": "{{ properties.dependencies-releases['@xpack-3rd-party/raspberrypi-pico-sdk'] }}"
+          "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}"
         },
         "actions": {
           "link-dependencies": [
@@ -2506,7 +2545,8 @@
           "raspberry-pi-pico-2-arm-sdk-cmake-gcc-debug"
         ],
         "properties": {
-          "buildType": "MinSizeRel"
+          "buildType": "MinSizeRel",
+          "shortConfigurationName": "pc2ascgr"
         }
       },
       "raspberry-pi-pico-2-riscv-cmake-gcc-debug": {
@@ -2516,17 +2556,17 @@
           "riscv-actions",
           "bare-metal-dependencies",
           "cross-riscv-none-elf-gcc-dependencies",
-          "openocd-dependencies"
+          "openocd-dependencies",
+          "raspberry-pi-dependencies"
         ],
         "properties": {
           "buildType": "Debug",
           "platformName": "raspberry-pi-pico-2-riscv",
+          "shortConfigurationName": "pc2rscgd",
           "toolchainFileName": "riscv-none-elf-gcc.cmake"
         },
         "devDependencies": {
-          "@micro-os-plus/architecture-riscv": "{{ properties.dependencies-releases['@micro-os-plus/architecture-riscv'] }}",
-          "@micro-os-plus/devices-raspberry-pi": "{{ properties.dependencies-releases['@micro-os-plus/devices-raspberry-pi'] }}",
-          "@xpack-3rd-party/raspberrypi-pico-sdk": "{{ properties.dependencies-releases['@xpack-3rd-party/raspberrypi-pico-sdk'] }}"
+          "@micro-os-plus/architecture-riscv": "{{ properties.dependencies-releases['@micro-os-plus/architecture-riscv'] }}"
         },
         "actions": {
           "link-dependencies": [
@@ -2539,7 +2579,8 @@
           "raspberry-pi-pico-2-riscv-cmake-gcc-debug"
         ],
         "properties": {
-          "buildType": "MinSizeRel"
+          "buildType": "MinSizeRel",
+          "shortConfigurationName": "pc2rscgr"
         }
       },
       "raspberry-pi-pico-2-riscv-sdk-cmake-gcc-debug": {
@@ -2549,17 +2590,17 @@
           "riscv-actions",
           "bare-metal-dependencies",
           "cross-riscv-none-elf-gcc-dependencies",
-          "openocd-dependencies"
+          "openocd-dependencies",
+          "raspberry-pi-dependencies"
         ],
         "properties": {
           "buildType": "Debug",
           "platformName": "raspberry-pi-pico-2-riscv-sdk",
+          "shortConfigurationName": "pc2rscgd",
           "toolchainFileName": "riscv-none-elf-gcc.cmake"
         },
         "devDependencies": {
-          "@micro-os-plus/architecture-riscv": "{{ properties.dependencies-releases['@micro-os-plus/architecture-riscv'] }}",
-          "@micro-os-plus/devices-raspberry-pi": "{{ properties.dependencies-releases['@micro-os-plus/devices-raspberry-pi'] }}",
-          "@xpack-3rd-party/raspberrypi-pico-sdk": "{{ properties.dependencies-releases['@xpack-3rd-party/raspberrypi-pico-sdk'] }}"
+          "@micro-os-plus/architecture-riscv": "{{ properties.dependencies-releases['@micro-os-plus/architecture-riscv'] }}"
         },
         "actions": {
           "link-dependencies": [
@@ -2572,7 +2613,8 @@
           "raspberry-pi-pico-2-riscv-sdk-cmake-gcc-debug"
         ],
         "properties": {
-          "buildType": "MinSizeRel"
+          "buildType": "MinSizeRel",
+          "shortConfigurationName": "pc2rscgr"
         }
       },
       "raspberry-pi-zero-2-w-aarch32-cmake-gcc-debug": {
@@ -2587,6 +2629,7 @@
         "properties": {
           "buildType": "Debug",
           "platformName": "raspberry-pi-zero-2-w-aarch32",
+          "shortConfigurationName": "pz232cgd",
           "toolchainFileName": "arm-none-eabi-gcc.cmake"
         },
         "devDependencies": {
@@ -2603,7 +2646,8 @@
           "raspberry-pi-zero-2-w-aarch32-cmake-gcc-debug"
         ],
         "properties": {
-          "buildType": "MinSizeRel"
+          "buildType": "MinSizeRel",
+          "shortConfigurationName": "pz232cgr"
         }
       },
       "raspberry-pi-zero-2-w-aarch64-cmake-gcc-debug": {
@@ -2618,6 +2662,7 @@
         "properties": {
           "buildType": "Debug",
           "platformName": "raspberry-pi-zero-2-w-aarch64",
+          "shortConfigurationName": "pz264cgd",
           "toolchainFileName": "aarch64-none-elf-gcc.cmake"
         },
         "devDependencies": {
@@ -2634,7 +2679,8 @@
           "raspberry-pi-zero-2-w-aarch64-cmake-gcc-debug"
         ],
         "properties": {
-          "buildType": "MinSizeRel"
+          "buildType": "MinSizeRel",
+          "shortConfigurationName": "pz264cgr"
         }
       }
     }
