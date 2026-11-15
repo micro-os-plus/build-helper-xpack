@@ -336,7 +336,7 @@
     },
     "actions": {
       "xcdl-export": [
-        "node scripts/xcdl-export.mjs sources/*/xcdl-*.jsonc"
+        "node scripts/xcdl-export.mjs \"sources/**/xcdl-*.jsonc\""
       ],
       "convert-vectors": [
         "{{ properties.actions-convert-startup-to-vectors-for-platforms }}"
