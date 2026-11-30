@@ -29,13 +29,15 @@ function (target_link_native_test_libraries name)
     ${name}
     PRIVATE # The compile & link options common to all platforms.
             micro-os-plus::common-options
+            #
             # Library with the current test.
             ${ARGN}
             ${xpack_dependencies_libraries}
-{%- if packageScopedName != '@micro-os-plus/diag-trace' %}
+{%- if isMicroOsPlus %}
             # TODO: remove it after updating architecture dependencies.
             micro-os-plus::diag-trace
 {%- endif %}
+            #
             # Platform dependency.
             micro-os-plus::platform # bring device & architecture too
   )
@@ -58,16 +60,20 @@ function (target_link_cross_tests_libraries name)
     ${name}
     PRIVATE # The compile & link options common to all platforms.
             micro-os-plus::common-options
+            #
             # Library with the current test.
             ${ARGN}
             ${xpack_dependencies_libraries}
-{%- if packageScopedName != '@micro-os-plus/diag-trace' %}
+{%- if isMicroOsPlus %}
             # TODO: remove it after updating architecture dependencies.
             micro-os-plus::diag-trace
 {%- endif %}
+            #
             # Platform specific dependencies.
             micro-os-plus::platform # bring device & architecture too
+{%- if isMicroOsPlus %}
             micro-os-plus::semihosting
+{%- endif %}
   )
 
   if (NOT ARGN)

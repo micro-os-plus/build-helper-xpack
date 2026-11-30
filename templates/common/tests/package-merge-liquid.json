@@ -22,13 +22,13 @@
     "@micro-os-plus/build-helper": "github:micro-os-plus/build-helper-xpack",
     "@xpack/npm-packages-helper": "github:xpack/npm-packages-helper",
     "glob": "^14.0.4",
-    "del-cli": "^7.0.0",
+    "del-cli": "^8.0.1",
     "json": "^11.0.0",
     "json5": "^2.2.3",
     "liquidjs": "^10.28.0"
   },
   "scripts": {
-    "generate-tests-commons": "node node_modules/@micro-os-plus/build-helper/maintenance/scripts/generate-tests-commons.mjs --micro-os-plus",
+    "generate-tests-commons": "node node_modules/@micro-os-plus/build-helper/maintenance/scripts/generate-tests-commons.mjs --micro-os-plus{% if isMicroOsPlusIII %}-iii{% endif %}",
     "npm-ci": "npm ci",
     "npm-install": "npm install",
     "npm-link-helpers": "npm link @xpack/npm-packages-helper @micro-os-plus/build-helper",
@@ -39,27 +39,38 @@
     "minimumXpmRequired": "0.23.2",
     "$dependenciesUrls": {
       "micro-os-plus": "https://github.com/micro-os-plus",
+{% if isMicroOsPlus %}
 {% if packageScopedName != '@micro-os-plus/diag-trace' %}
       "diag-trace": "https://www.npmjs.com/package/@micro-os-plus/diag-trace",
 {% endif %}
 {% if packageScopedName != '@micro-os-plus/micro-test-plus' %}
       "micro-test-plus": "https://www.npmjs.com/package/@micro-os-plus/micro-test-plus",
 {% endif %}
+{% endif %}
       "xpack-dev-tools": "https://github.com/xpack-dev-tools",
       "cmake": "https://www.npmjs.com/package/@xpack-dev-tools/cmake",
+{% if testsConfig.skipMeson == false %}
       "meson-build": "https://www.npmjs.com/package/@xpack-dev-tools/meson-build",
+{% endif %}
       "ninja-build": "https://www.npmjs.com/package/@xpack-dev-tools/ninja-build"
     },
     "dependencies": {},
     "devDependencies": {
+{% if isMicroOsPlus %}
 {% if packageScopedName != '@micro-os-plus/diag-trace' %}
       "@micro-os-plus/diag-trace": "^5.0.1",
 {% endif %}
 {% if packageScopedName != '@micro-os-plus/micro-test-plus' %}
       "@micro-os-plus/micro-test-plus": "^5.0.1",
 {% endif %}
+{% elsif isMicroOsPlusIII %}
+      "@xpack-3rd-party/arm-cmsis-rtos-validator": "github:xpack-3rd-party/arm-cmsis-rtos-validator-xpack#v1.0.0-5",
+      "@xpack-3rd-party/chan-fatfs": "github:xpack-3rd-party/chan-fatfs-xpack#v0.13.1-6",
+{% endif %}
       "@xpack-dev-tools/cmake": "3.31.9-1.1",
+{% if testsConfig.skipMeson == false %}
       "@xpack-dev-tools/meson-build": "1.8.5-1.1",
+{% endif %}
       "@xpack-dev-tools/ninja-build": "1.13.1-1.1"
     },
 {% raw %}
@@ -74,50 +85,53 @@
       "commandCMakeRefresh": "cmake -S . -B {{ properties.buildFolderRelativePathPosix }} -G Ninja{% if os.platform == 'win32' %} -D CMAKE_MAKE_PROGRAM=ninja.cmd{% endif %} -D CMAKE_BUILD_TYPE={{ properties.buildType }} -D PLATFORM_NAME={{ properties.platformName }} -D CMAKE_EXPORT_COMPILE_COMMANDS=ON",
       "commandCMakeBuild": "cmake --build {{ properties.buildFolderRelativePathPosix }}{% if properties.buildVerbose == 'true' %} --verbose{% endif %}",
       "commandCMakeClean": "cmake --build {{ properties.buildFolderRelativePathPosix }} --target clean",
-      "commandCMakePerformTests": "ctest -V --test-dir {{ properties.buildFolderRelativePath }}",
+      "commandCMakePerformTests": "ctest -V --test-dir {{ properties.buildFolderRelativePath }}"{% endraw %}{% if testsConfig.skipMeson == false %}{% raw %},
       "commandMesonSetupNativePosix": "meson setup --backend ninja --buildtype {{ properties.buildType }} -D platform-name={{ properties.platformName }} {{ properties.buildFolderRelativePathPosix }} .",
       "commandMesonSetupNativePosixWithToolchain": "meson setup --backend ninja --buildtype {{ properties.buildType }} -D platform-name={{ properties.platformName }} --native-file meson/toolchains/{{ properties.toolchainFileName }} --native-file platforms/{{ properties.platformName }}/meson/native.ini {{ properties.buildFolderRelativePathPosix }} .",
       "commandMesonSetupCross": "meson setup --backend ninja --buildtype {{ properties.buildType }} -D platform-name={{ properties.platformName }} --cross meson/toolchains/{{ properties.toolchainFileName }} --cross platforms/{{ properties.platformName }}/meson/cross.ini {{ properties.buildFolderRelativePathPosix }} .",
       "commandMesonRefresh": "meson setup --reconfigure {{ properties.buildFolderRelativePathPosix }} .",
       "commandMesonBuild": "meson compile -C {{ properties.buildFolderRelativePathPosix }}{% if properties.buildVerbose == 'true' %} --verbose{% endif %}",
       "commandMesonClean": "meson compile -C {{ properties.buildFolderRelativePathPosix }} --clean",
-      "commandMesonPerformTests": "meson test -C {{ properties.buildFolderRelativePathPosix }} --verbose",
+      "commandMesonPerformTests": "meson test -C {{ properties.buildFolderRelativePathPosix }} --verbose"{% endraw %}{% endif %}{% if testsConfig.skipXcdl == false %}{% raw %},
       "commandXcdlSetupNative": "echo xcdl setup --configuration-file xcdl-project.jsonc --build-folder {{ properties.buildFolderRelativePathPosix }} --builder ninja",
       "commandXcdlSetupNativeWithToolchain": "echo xcdl setup --configuration-file xcdl-project.jsonc --toolchain-file xcdl/toolchains/{{ properties.toolchainFileName }} --build-folder {{ properties.buildFolderRelativePathPosix }} --builder ninja",
       "commandXcdlSetupCross": "echo xcdl setup --configuration-file xcdl-project.jsonc --property platformName={{ properties.platformName }} --toolchain-file xcdl/toolchains/{{ properties.toolchainFileName }} --build-folder {{ properties.buildFolderRelativePathPosix }} --builder ninja",
       "commandXcdlRefresh": "echo xcdl setup --refresh --build-folder {{ properties.buildFolderRelativePathPosix }}",
       "commandXcdlBuild": "echo xcdl build -C {{ properties.buildFolderRelativePathPosix }}{% if properties.buildVerbose == 'true' %} --verbose{% endif %}",
       "commandXcdlClean": "echo xcdl build -C {{ properties.buildFolderRelativePathPosix }} --target clean",
-      "commandXcdlPerformTests": "echo xcdl test -C {{ properties.buildFolderRelativePathPosix }} --verbose",
+      "commandXcdlPerformTests": "echo xcdl test -C {{ properties.buildFolderRelativePathPosix }} --verbose"{% endraw %}{% endif %}{% raw %},
       "configs-ci-non-darwin": [
         "synthetic-posix-cmake-gcc"
       ],
+{% endraw %}
       "configs-ci": [
-        "synthetic-posix-cmake-clang",
-        "synthetic-posix-meson-clang",
+        "synthetic-posix-cmake-clang"{% if testsConfig.skipMeson == false %},
+        "synthetic-posix-meson-clang"{% endif %},
         "qemu-cortex-m0-cmake-gcc",
         "qemu-cortex-m33-cmake-gcc",
-        "qemu-cortex-m7f-cmake-gcc",
-        "qemu-aarch64-a72-cmake-gcc",
-        "qemu-riscv-rv32imac-cmake-gcc",
-        "qemu-cortex-m0-meson-gcc"
+        "qemu-cortex-m7f-cmake-gcc"{% if testsConfig.platforms contains 'qemu-aarch64-a72' %},
+        "qemu-aarch64-a72-cmake-gcc"{% endif %}{% if testsConfig.platforms contains 'qemu-riscv-rv32imac' %},
+        "qemu-riscv-rv32imac-cmake-gcc"{% endif %}{% if testsConfig.skipMeson == false %},
+        "qemu-cortex-m0-meson-gcc"{% endif %}
       ],
       "configs-selected-non-darwin": [
-        "synthetic-posix-cmake-gcc",
-        "synthetic-posix-meson-gcc"
+        "synthetic-posix-cmake-gcc"{% if testsConfig.skipMeson == false %},
+        "synthetic-posix-meson-gcc"{% endif %}
       ],
       "configs-selected": [
-        "synthetic-posix-cmake-clang",
-        "synthetic-posix-meson-clang",
+        "synthetic-posix-cmake-clang"{% if testsConfig.skipMeson == false %},
+        "synthetic-posix-meson-clang"{% endif %},
+
         "qemu-cortex-m0-cmake-gcc",
         "qemu-cortex-m7f-cmake-gcc",
-        "qemu-cortex-m33-cmake-gcc",
-        "qemu-cortex-m33-meson-gcc",
-        "qemu-aarch32-a15-cmake-gcc",
-        "qemu-aarch64-a72-cmake-gcc",
-        "qemu-riscv-rv32imac-cmake-gcc",
-        "qemu-riscv-rv64imafdc-cmake-gcc"
+        "qemu-cortex-m33-cmake-gcc"{% if testsConfig.skipMeson == false %},
+        "qemu-cortex-m33-meson-gcc"{% endif %}{% if testsConfig.platforms contains 'qemu-aarch32-a15' %},
+        "qemu-aarch32-a15-cmake-gcc"{% endif %}{% if testsConfig.platforms contains 'qemu-aarch64-a72' %},
+        "qemu-aarch64-a72-cmake-gcc"{% endif %}{% if testsConfig.platforms contains 'qemu-riscv-rv32imac' %},
+        "qemu-riscv-rv32imac-cmake-gcc"{% endif %}{% if testsConfig.platforms contains 'qemu-riscv-rv64imafdc' %},
+        "qemu-riscv-rv64imafdc-cmake-gcc"{% endif %}
       ],
+{% raw %}
       "$configs-boards": [
         "Template, define configs-boards and select only the platforms in use",
         "nucleo-f411re",
@@ -220,6 +234,8 @@
         "{{ properties.riscv-none-elf-gcc-releases | keys | reverse | join_lines }}"
       ],
       "$dependencies-urls": [
+{% endraw %}
+{% if isMicroOsPlus %}
         "https://www.npmjs.com/package/@micro-os-plus/architecture-synthetic-posix",
         "https://www.npmjs.com/package/@micro-os-plus/architecture-cortexm",
         "https://www.npmjs.com/package/@micro-os-plus/devices-qemu-cortexm",
@@ -232,11 +248,21 @@
         "https://www.npmjs.com/package/@micro-os-plus/semihosting",
         "https://www.npmjs.com/package/@micro-os-plus/startup",
         "https://www.npmjs.com/package/@xpack-3rd-party/arm-cmsis-core",
+{% elsif isMicroOsPlusIII %}
+        "https://github.com/micro-os-plus/micro-os-plus-iii-posix-arch/tags",
+        "https://github.com/pack-3rd-party/libucontext-xpack/tags",
+        "https://github.com/micro-os-plus/micro-os-plus-iii-cortexm/tags",
+        "https://www.npmjs.com/package/@xpack-3rd-party/arm-cmsis-core",
+        "https://www.npmjs.com/package/@xpack-3rd-party/raspberrypi-pico-sdk",
+        "https://github.com/xpack-3rd-party/segger-rtt-xpack/tags",
+        "https://github.com/xpack-3rd-party/segger-system-view-xpack/tags",
+{% endif %}
         "https://www.npmjs.com/package/@xpack-dev-tools/qemu-arm",
         "https://www.npmjs.com/package/@xpack-dev-tools/qemu-riscv",
         "https://www.npmjs.com/package/@xpack-dev-tools/openocd"
       ],
       "dependencies-releases": {
+{% if isMicroOsPlus %}
         "@micro-os-plus/architecture-synthetic-posix": "^6.0.0",
         "@micro-os-plus/architecture-cortexm": "^9.0.0",
         "@micro-os-plus/devices-qemu-cortexm": "^8.0.0",
@@ -249,6 +275,13 @@
         "@micro-os-plus/devices-qemu-aarch64": "^6.0.0",
         "@micro-os-plus/semihosting": "^11.0.2",
         "@micro-os-plus/startup": "^9.1.1",
+{% elsif isMicroOsPlusIII %}
+        "@micro-os-plus/posix-arch": "github:micro-os-plus/micro-os-plus-iii-posix-arch#v1.1.0",
+        "@micro-os-plus/micro-os-plus-iii-cortexm": "github:micro-os-plus/micro-os-plus-iii-cortexm#v1.2.0",
+        "@xpack-3rd-party/libucontext": "github:xpack-3rd-party/libucontext-xpack#v1.2.0-7",
+        "@xpack-segger/rtt": "github:xpack-3rd-party/segger-rtt-xpack#v8.56.1-2",
+        "@xpack-segger/system-view": "github:xpack-3rd-party/segger-system-view-xpack#v3.60.5-2",
+{% endif %}
         "@xpack-3rd-party/arm-cmsis-core": "5.4.0-7",
         "@xpack-3rd-party/raspberrypi-pico-sdk": "2.3.0-6",
         "@xpack-dev-tools/qemu-arm": "9.2.4-1.1",
@@ -258,26 +291,48 @@
       "synthetic-posix-dependencies": [
         "@micro-os-plus/architecture-synthetic-posix"
       ],
+{%- assign cortexVariants = '' | split: '' -%}
+{%- assign aarch32Variants = '' | split: '' -%}
+{%- assign aarch64Variants = '' | split: '' -%}
+{%- assign riscvVariants = '' | split: '' -%}
+{%- for platform in testsConfig.platforms -%}
+{%- assign parts = platform | split: '-' -%}
+{%- if parts[0] == 'qemu' and parts.size == 3 -%}
+{%- case parts[1] -%}
+{%- when 'cortex' -%}
+{%- assign cortexVariants = cortexVariants | push: parts[2] -%}
+{%- when 'aarch32' -%}
+{%- assign aarch32Variants = aarch32Variants | push: parts[2] -%}
+{%- when 'aarch64' -%}
+{%- assign aarch64Variants = aarch64Variants | push: parts[2] -%}
+{%- when 'riscv' -%}
+{%- assign riscvVariants = riscvVariants | push: parts[2] -%}
+{%- endcase -%}
+{%- endif -%}
+{%- endfor %}
       "qemu-cortex-variants": [
-        "m0",
-        "m3",
-        "m4f",
-        "m7f",
-        "m33"
+{% for variant in cortexVariants %}
+        "{{ variant }}"{% unless forloop.last %},{% endunless %}
+{% endfor %}
       ],
       "qemu-aarch32-variants": [
-        "a15"
+{% for variant in aarch32Variants %}
+        "{{ variant }}"{% unless forloop.last %},{% endunless %}
+{% endfor %}
       ],
       "qemu-aarch64-variants": [
-        "a72"
+{% for variant in aarch64Variants %}
+        "{{ variant }}"{% unless forloop.last %},{% endunless %}
+{% endfor %}
       ],
       "qemu-riscv-variants": [
-        "rv32imac",
-        "rv64imafdc"
+{% for variant in riscvVariants %}
+        "{{ variant }}"{% unless forloop.last %},{% endunless %}
+{% endfor %}
       ],
       "builders": [
-        "cmake",
-        "meson"
+        "cmake"{% if testsConfig.skipMeson == false %},
+        "meson"{% endif %}
       ],
       "build-types": [
         "debug",
@@ -288,6 +343,7 @@
         "build",
         "test"
       ],
+{% raw %}
       "add-synthetic-posix-sys-to-configs-for-builder": "{% assign config = 'synthetic-posix-' | append: builder | append: '-sys' %}{% assign configs = configs | push: config %}",
       "add-synthetic-posix-gcc-to-configs-for-builder": "{% assign config = 'synthetic-posix-' | append: builder | append: '-gcc' %}{% assign configs = configs | push: config %}",
       "add-synthetic-posix-clang-to-configs-for-builder": "{% assign config = 'synthetic-posix-' | append: builder | append: '-clang' %}{% assign configs = configs | push: config %}",

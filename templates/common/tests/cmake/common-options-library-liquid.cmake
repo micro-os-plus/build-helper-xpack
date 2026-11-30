@@ -31,7 +31,9 @@ target_compile_definitions (
   INTERFACE # NDEBUG is provided by the toolchain definitions on release. TODO:
             # remove DEBUG
             $<$<CONFIG:Debug>:DEBUG>
+{%- if isMicroOsPlus %}
             $<$<CONFIG:Debug>:MICRO_OS_PLUS_DEBUG_ENABLED>
+{%- endif %}
 )
 
 set (
