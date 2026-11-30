@@ -289,7 +289,11 @@
         "@xpack-dev-tools/openocd": "0.12.0-7.1"
       },
       "synthetic-posix-dependencies": [
+{% if isMicroOsPlus %}
         "@micro-os-plus/architecture-synthetic-posix"
+{% elsif isMicroOsPlusIII %}
+        "@micro-os-plus/posix-arch"
+{% endif %}
       ],
 {%- assign cortexVariants = '' | split: '' -%}
 {%- assign aarch32Variants = '' | split: '' -%}
@@ -404,10 +408,19 @@
         "xpm install",
         "{{ properties.compute-default-configs }}{{ properties.actions-install-for-configs }}"
       ],
+{% endraw %}
       "link-dependencies": [
-        "xpm link{% endraw %}{% if packageScopedName != '@micro-os-plus/diag-trace' %} @micro-os-plus/diag-trace{% endif %}{% if packageScopedName != '@micro-os-plus/micro-test-plus' %} @micro-os-plus/micro-test-plus{% endif %}{% raw %}",
-        "{{ properties.compute-default-configs }}{{ properties.actions-link-dependencies-for-configs }}"
+{% if isMicroOsPlus %}
+        {% if packageScopedName != '@micro-os-plus/diag-trace' %}"xpm link @micro-os-plus/diag-trace",{% endif %}
+        {% if packageScopedName != '@micro-os-plus/micro-test-plus' %}"xpm link @micro-os-plus/micro-test-plus",{% endif %}
+        "xpm link {% raw %}{{ properties.compute-default-configs }}{{ properties.actions-link-dependencies-for-configs }}{% endraw %}"
+{% elsif isMicroOsPlusIII %}
+        "xpm link @xpack-3rd-party/arm-cmsis-rtos-validator",
+        "xpm link @xpack-3rd-party/chan-fatfs",
+        "{% raw %}{{ properties.compute-default-configs }}{{ properties.actions-link-dependencies-for-configs }}{% endraw %}"
+{% endif %}
       ],
+{% raw %}
       "test": [
         "{{ properties.compute-default-configs }}{{ properties.actions-test-for-configs }}",
         "{% if os.platform == 'darwin' %}say done{% endif %}"
@@ -1300,7 +1313,7 @@
           ],
           "clear": "{{ properties.commandClearBuildFolder }}",
           "link-dependencies": [
-            "xpm link{% endraw %} @micro-os-plus/architecture-synthetic-posix{% if packageScopedName != '@micro-os-plus/micro-test-plus' %} @micro-os-plus/micro-test-plus{% endif %}{% raw %} --config {{ configuration.name }}"
+            "xpm link{% endraw %} @micro-os-plus/{% if isMicroOsPlus %}architecture-synthetic-posix{% elsif isMicroOsPlusIII %}posix-arch{% endif %}{% if packageScopedName != '@micro-os-plus/micro-test-plus' %} @micro-os-plus/micro-test-plus{% endif %}{% raw %} --config {{ configuration.name }}"
           ]
         }
       },
@@ -1351,7 +1364,17 @@
       "synthetic-posix-dependencies": {
         "hidden": true,
         "devDependencies": {
+{% endraw %}
+{% if isMicroOsPlus %}
+{% raw %}
           "@micro-os-plus/architecture-synthetic-posix": "{{ properties.dependencies-releases['@micro-os-plus/architecture-synthetic-posix'] }}"
+{% endraw %}
+{% elsif isMicroOsPlusIII %}
+{% raw %}
+          "@micro-os-plus/posix-arch": "{{ properties.dependencies-releases['@micro-os-plus/posix-arch'] }}"
+{% endraw %}
+{% endif %}
+{% raw %}
         }
       },
       "cortexm-dependencies": {
