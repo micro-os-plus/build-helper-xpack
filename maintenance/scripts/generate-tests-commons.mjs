@@ -160,6 +160,16 @@ const processTemplateItem = (relativeFilePath, projectFolderPath, params) => {
     skipPages.push('tests/meson/toolchains/riscv-none-elf-gcc-win32.ini')
   }
 
+  if (context.testsConfig.skipXcdl) {
+    // The xcdl folder of the tests, and the xcdl folders of the platforms.
+    if (
+      toRelativeFilePath.startsWith('tests/xcdl/') ||
+      /^tests\/platforms\/[^/]+\/xcdl\//.test(toRelativeFilePath)
+    ) {
+      skipPages.push(toRelativeFilePath)
+    }
+  }
+
   if (skipPages.includes(toRelativeFilePath)) {
     console.log(`skipped: ${toRelativeFilePath}`)
     return
