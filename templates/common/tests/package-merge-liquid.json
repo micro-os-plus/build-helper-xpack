@@ -197,7 +197,7 @@
       "commandMesonRefresh": "meson setup --reconfigure {{ properties.buildFolderRelativePathPosix }} .",
       "commandMesonBuild": "meson compile -C {{ properties.buildFolderRelativePathPosix }}{% if properties.buildVerbose == 'true' %} --verbose{% endif %}",
       "commandMesonClean": "meson compile -C {{ properties.buildFolderRelativePathPosix }} --clean",
-      "commandMesonPerformTests": "meson test -C {{ properties.buildFolderRelativePathPosix }} --verbose"{% endraw %}{% endif %}{% if testsConfig.skipXcdl == nil %}{% raw %},
+      "commandMesonPerformTests": "meson test -C {{ properties.buildFolderRelativePathPosix }} --verbose"{% endraw %}{% endif %}{% if testsConfig.skipXcdl == false %}{% raw %},
       "commandXcdlSetupNative": "echo xcdl setup --configuration-file xcdl-project.jsonc --build-folder {{ properties.buildFolderRelativePathPosix }} --builder ninja",
       "commandXcdlSetupNativeWithToolchain": "echo xcdl setup --configuration-file xcdl-project.jsonc --toolchain-file xcdl/toolchains/{{ properties.toolchainFileName }} --build-folder {{ properties.buildFolderRelativePathPosix }} --builder ninja",
       "commandXcdlSetupCross": "echo xcdl setup --configuration-file xcdl-project.jsonc --property platformName={{ properties.platformName }} --toolchain-file xcdl/toolchains/{{ properties.toolchainFileName }} --build-folder {{ properties.buildFolderRelativePathPosix }} --builder ninja",
@@ -386,34 +386,26 @@
         "https://www.npmjs.com/package/@xpack-dev-tools/qemu-riscv",
         "https://www.npmjs.com/package/@xpack-dev-tools/openocd"
       ],
-{% if hasCortexm %}
       "qemu-cortex-variants": [
 {% for variant in cortexVariants %}
         "{{ variant }}"{% unless forloop.last %},{% endunless %}
 {% endfor %}
       ],
-{% endif %}
-{% if hasAarch32 %}
       "qemu-aarch32-variants": [
 {% for variant in aarch32Variants %}
         "{{ variant }}"{% unless forloop.last %},{% endunless %}
 {% endfor %}
       ],
-{% endif %}
-{% if hasAarch64 %}
       "qemu-aarch64-variants": [
 {% for variant in aarch64Variants %}
         "{{ variant }}"{% unless forloop.last %},{% endunless %}
 {% endfor %}
       ],
-{% endif %}
-{% if hasRiscv %}
       "qemu-riscv-variants": [
 {% for variant in riscvVariants %}
         "{{ variant }}"{% unless forloop.last %},{% endunless %}
 {% endfor %}
       ],
-{% endif %}
       "builders": [
         "cmake"{% if testsConfig.skipMeson == false %},
         "meson"{% endif %}
