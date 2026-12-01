@@ -40,13 +40,13 @@ set (
 {%- endif %}
   #
   # Platform specific dependencies.
-  "${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/architecture-riscv"
-  "${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/devices-raspberry-pi"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/architecture-riscv"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/devices-raspberry-pi"
   # Pico SDK.
-  "${CMAKE_BINARY_DIR}/xpacks/@xpack-3rd-party/raspberrypi-pico-sdk"
+  "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/raspberrypi-pico-sdk"
   #
-  "${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/semihosting"
-  "${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/startup"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/semihosting"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/startup"
 )
 
 # -----------------------------------------------------------------------------

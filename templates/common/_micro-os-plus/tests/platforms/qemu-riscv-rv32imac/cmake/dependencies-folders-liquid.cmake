@@ -45,10 +45,10 @@ set (
   {%- endif %}
   #
   # Platform specific dependencies.
-  "${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/architecture-riscv"
-  "${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/devices-qemu-riscv"
-  "${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/semihosting"
-  "${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/startup"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/architecture-riscv"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/devices-qemu-riscv"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/semihosting"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/startup"
 )
 
 # -----------------------------------------------------------------------------

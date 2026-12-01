@@ -45,10 +45,10 @@ set (
   {%- endif %}
   #
   # Platform specific dependencies.
-  "${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/architecture-aarch32"
-  "${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/devices-qemu-aarch32"
-  "${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/semihosting"
-  "${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/startup"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/architecture-aarch32"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/devices-qemu-aarch32"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/semihosting"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/startup"
 )
 
 # -----------------------------------------------------------------------------
