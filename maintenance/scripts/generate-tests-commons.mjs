@@ -39,13 +39,15 @@ const scriptFolderPath = path.dirname(scriptPath)
 
 // Runs as
 // .../tests/node_modules/@micro-os-plus/build-helper/maintenance/scripts/generate-tests-commons.mjs
-const nodeModulesFolderPath = path.dirname(path.dirname(path.dirname(path.dirname(scriptFolderPath))))
+const nodeModulesFolderPath = path.dirname(
+  path.dirname(path.dirname(path.dirname(scriptFolderPath)))
+)
 const npmHelperMaintenanceScriptsPath = path.join(
   nodeModulesFolderPath,
   '@xpack',
   'npm-packages-helper',
   'maintenance',
-  'scripts',
+  'scripts'
 )
 
 const {
@@ -56,14 +58,16 @@ const {
   substitute,
   processFile,
 } = await import(
-  pathToFileURL(path.join(npmHelperMaintenanceScriptsPath, 'scripts-helper.mjs')).href
+  pathToFileURL(
+    path.join(npmHelperMaintenanceScriptsPath, 'scripts-helper.mjs')
+  ).href
 )
 
 // ----------------------------------------------------------------------------
 
 const templatesFolderPath = path.join(
   path.dirname(path.dirname(scriptFolderPath)),
-  'templates',
+  'templates'
 )
 const partialsFolderPath = path.join(templatesFolderPath, 'partials')
 
@@ -76,10 +80,8 @@ const removeTemplateItem = (relativeFilePath, projectFolderPath, options) => {
     return
   }
 
-  const { fromRelativeFilePath, toRelativeFilePath, toAbsoluteFilePath } = prepareToPaths(
-    relativeFilePath,
-    projectFolderPath,
-  )
+  const { fromRelativeFilePath, toRelativeFilePath, toAbsoluteFilePath } =
+    prepareToPaths(relativeFilePath, projectFolderPath)
 
   if (path.basename(fromRelativeFilePath) === '.DS_Store') {
     console.log(`${fromRelativeFilePath} ignored`) // Skip macOS specifics.
@@ -100,16 +102,20 @@ const removeTemplateItem = (relativeFilePath, projectFolderPath, options) => {
 // `process-top-template-item.sh`, there are currently no destination
 // paths to skip for the micro-os-plus tests templates.
 const processTemplateItem = (relativeFilePath, projectFolderPath, params) => {
-  const { context, options, doForce, fromAbsoluteFolderPath, substitutionPrefix } = params
+  const {
+    context,
+    options,
+    doForce,
+    fromAbsoluteFolderPath,
+    substitutionPrefix,
+  } = params
 
   if (checkIfShouldIgnorePath(relativeFilePath, options.acceptedPath)) {
     return
   }
 
-  const { fromRelativeFilePath, toRelativeFilePath, toAbsoluteFilePath } = prepareToPaths(
-    relativeFilePath,
-    projectFolderPath,
-  )
+  const { fromRelativeFilePath, toRelativeFilePath, toAbsoluteFilePath } =
+    prepareToPaths(relativeFilePath, projectFolderPath)
 
   if (path.basename(fromRelativeFilePath) === '.DS_Store') {
     console.log(`${fromRelativeFilePath} ignored`) // Skip macOS specifics.
@@ -121,6 +127,45 @@ const processTemplateItem = (relativeFilePath, projectFolderPath, params) => {
   //   console.log(`already present: ${toRelativeFilePath}`)
   //   return
   // }
+
+  // --------------------------------------------------------------------------
+  // Compute exclusions.
+
+  const skipPages = ['.gitkeep']
+
+  if (context.testsConfig.skipMeson) {
+    skipPages.push('tests/meson/common-options-library/meson.build')
+    skipPages.push('tests/meson/define-executables/meson.build')
+    skipPages.push('tests/meson/enable-all-warnings/meson.build')
+    skipPages.push('tests/meson/project-definitions/meson.build')
+    skipPages.push('tests/meson/toolchains/aarch64-none-elf-gcc-darwin.ini')
+    skipPages.push('tests/meson/toolchains/aarch64-none-elf-gcc-linux.ini')
+    skipPages.push('tests/meson/toolchains/aarch64-none-elf-gcc.ini')
+    skipPages.push('tests/meson/toolchains/aarch64-none-elf-gcc-win32.ini')
+    skipPages.push('tests/meson/toolchains/arm-none-eabi-gcc-darwin.ini')
+    skipPages.push('tests/meson/toolchains/arm-none-eabi-gcc-linux.ini')
+    skipPages.push('tests/meson/toolchains/arm-none-eabi-gcc.ini')
+    skipPages.push('tests/meson/toolchains/arm-none-eabi-gcc-win32.ini')
+    skipPages.push('tests/meson/toolchains/clang-darwin.ini')
+    skipPages.push('tests/meson/toolchains/clang-linux.ini')
+    skipPages.push('tests/meson/toolchains/clang.ini')
+    skipPages.push('tests/meson/toolchains/clang-win32.ini')
+    skipPages.push('tests/meson/toolchains/gcc-darwin.ini')
+    skipPages.push('tests/meson/toolchains/gcc-linux.ini')
+    skipPages.push('tests/meson/toolchains/gcc.ini')
+    skipPages.push('tests/meson/toolchains/gcc-win32.ini')
+    skipPages.push('tests/meson/toolchains/riscv-none-elf-gcc-darwin.ini')
+    skipPages.push('tests/meson/toolchains/riscv-none-elf-gcc-linux.ini')
+    skipPages.push('tests/meson/toolchains/riscv-none-elf-gcc.ini')
+    skipPages.push('tests/meson/toolchains/riscv-none-elf-gcc-win32.ini')
+  }
+
+  if (skipPages.includes(toRelativeFilePath)) {
+    console.log(`skipped: ${toRelativeFilePath}`)
+    return
+  }
+
+  // --------------------------------------------------------------------------
 
   processFile({
     context,
@@ -154,7 +199,7 @@ const argv = process.argv.slice(2)
 // Parse --init, --dry-run, --micro-os-plus.
 const options = parseOptions(argv)
 
-if (!options.isMicroOsPlus) {
+if (!options.isMicroOsPlus && !options.isMicroOsPlusIII) {
   console.log('Unsupported configuration...')
   process.exit(1)
 }
@@ -162,21 +207,23 @@ if (!options.isMicroOsPlus) {
 // The script is invoked via the following tests npm script:
 // "generate-tests-commons": "node node_modules/@micro-os-plus/build-helper/maintenance/scripts/generate-tests-commons.mjs"
 const currentFolderPath = path.dirname(
-  path.dirname(path.dirname(path.dirname(path.dirname(scriptFolderPath)))),
+  path.dirname(path.dirname(path.dirname(path.dirname(scriptFolderPath))))
 )
 const projectFolderPath = path.dirname(currentFolderPath)
 const testsFolderPath = path.join(projectFolderPath, 'tests')
 
-let templatesRelativeFolderPath = templatesFolderPath.startsWith(`${projectFolderPath}/`)
+let templatesRelativeFolderPath = templatesFolderPath.startsWith(
+  `${projectFolderPath}/`
+)
   ? templatesFolderPath.slice(projectFolderPath.length + 1)
   : templatesFolderPath
 templatesRelativeFolderPath = templatesRelativeFolderPath.replace(
   /^.*?node_modules\/@xpack\//,
-  '',
+  ''
 )
 templatesRelativeFolderPath = templatesRelativeFolderPath.replace(
   /^.*?node_modules\/@micro-os-plus\//,
-  '',
+  ''
 )
 
 // ----------------------------------------------------------------------------
@@ -196,7 +243,12 @@ if (options.doDryRun) {
 if (options.doInit) {
   substitute({
     context,
-    fromAbsoluteFolderPath: path.join(templatesFolderPath, 'common', '_micro-os-plus', 'tests'),
+    fromAbsoluteFolderPath: path.join(
+      templatesFolderPath,
+      'common',
+      '_micro-os-plus',
+      'tests'
+    ),
     partialsFolderPath,
     fromRelativeFilePath: 'package-merge-liquid.json',
     toAbsoluteFilePath: path.join(testsFolderPath, 'package.json'),
@@ -207,20 +259,45 @@ if (options.doInit) {
   console.log()
   console.log(`Processing template from ${templatesFolderPath}...`)
   console.log()
+  console.log('Common files, cleanups...')
 
   const commonFolderPath = path.join(templatesFolderPath, 'common')
+  // Preliminary pass to remove _common folders.
+  const commonDirs = globSync('**/_common', {
+    cwd: commonFolderPath,
+    dot: true,
+  })
+    .filter((entry) =>
+      statSync(path.join(commonFolderPath, entry)).isDirectory()
+    )
+    .sort()
+
+  for (const relativeFolderPath of commonDirs) {
+    removeCommonFolder(`./${relativeFolderPath}`, projectFolderPath, options)
+  }
+
+  console.log()
+  console.log('Common files, overridden...')
+
   const commonSubstitutionPrefix = `${templatesRelativeFolderPath}/common`
 
-  const platforms = context.testsConfig.platforms
+  const commonFiles = globSync('**/*', {
+    cwd: commonFolderPath,
+    dot: true,
+    nodir: true,
+  }).sort()
 
-  const commonFiles = globSync('**/*', { cwd: commonFolderPath, dot: true, nodir: true }).sort()
+  const platforms = context.testsConfig.platforms
 
   for (const relativeFilePath of commonFiles) {
     const item = `./${relativeFilePath}`
 
-    // Process platform-specific templates only if the platform is 
+    // Process platform-specific templates only if the platform is
     // included in the configuration.
-    if (!item.includes('tests/platforms') || platforms.includes(platformNameOf(item))) {
+    if (
+      !item.includes('platforms') ||
+      platforms.includes(platformNameOf(item))
+    ) {
       processTemplateItem(item, projectFolderPath, {
         context,
         options,
@@ -234,7 +311,7 @@ if (options.doInit) {
   console.log()
   console.log('First time proposals...')
   console.log()
-  
+
   const firstTimeFolderPath = path.join(templatesFolderPath, 'first-time')
   const firstTimeSubstitutionPrefix = `${templatesRelativeFolderPath}/first-time`
 
@@ -246,7 +323,10 @@ if (options.doInit) {
 
   for (const relativeFilePath of firstTimeFiles) {
     const item = `./${relativeFilePath}`
-    if (!item.includes('tests/platforms') || platforms.includes(platformNameOf(item))) {
+    if (
+      !item.includes('platforms') ||
+      platforms.includes(platformNameOf(item))
+    ) {
       processTemplateItem(item, projectFolderPath, {
         context,
         options,
