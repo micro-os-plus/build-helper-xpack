@@ -1,6 +1,6 @@
 {
   "name": "@micro-os-plus/build-helper",
-  "version": "4.0.1",
+  "version": "4.1.0",
   "description": "A source package to assist the µOS++ builds",
   "main": "",
   "files": [
