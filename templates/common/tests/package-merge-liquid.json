@@ -159,7 +159,7 @@
       "@micro-os-plus/micro-os-plus-iii-cortexm": "github:micro-os-plus/micro-os-plus-iii-cortexm#v1.2.0",
 {% endif %}
 {% if hasSyntheticPosix %}
-      "@micro-os-plus/posix-arch": "github:micro-os-plus/micro-os-plus-iii-posix-arch#v1.1.0",
+      "@micro-os-plus/micro-os-plus-iii-posix-arch": "github:micro-os-plus/micro-os-plus-iii-posix-arch#v1.1.0",
 {% endif %}
       "@xpack-3rd-party/arm-cmsis-core": "5.4.0-7",
       "@xpack-3rd-party/arm-cmsis-rtos-validator": "github:xpack-3rd-party/arm-cmsis-rtos-validator-xpack#v1.0.0-5",
@@ -531,7 +531,7 @@
 {% if hasCortexm %}
         "xpm link @micro-os-plus/micro-os-plus-iii-cortexm",
 {% endif %}
-        "xpm link @micro-os-plus/posix-arch",
+        "xpm link @micro-os-plus/micro-os-plus-iii-posix-arch",
         "xpm link @xpack-3rd-party/arm-cmsis-core",
         "xpm link @xpack-3rd-party/arm-cmsis-rtos-validator",
         "xpm link @xpack-3rd-party/chan-fatfs",
