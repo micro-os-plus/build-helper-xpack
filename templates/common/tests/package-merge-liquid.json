@@ -161,6 +161,7 @@
 {% if hasSyntheticPosix %}
       "@micro-os-plus/micro-os-plus-iii-posix-arch": "github:micro-os-plus/micro-os-plus-iii-posix-arch#v1.1.0",
 {% endif %}
+      "@micro-os-plus/micro-os-plus-iii-tests": "github:micro-os-plus/micro-os-plus-iii-tests#v1.0.0",
       "@xpack-3rd-party/arm-cmsis-core": "5.4.0-7",
       "@xpack-3rd-party/arm-cmsis-rtos-validator": "github:xpack-3rd-party/arm-cmsis-rtos-validator-xpack#v1.0.0-5",
       "@xpack-3rd-party/chan-fatfs": "github:xpack-3rd-party/chan-fatfs-xpack#v0.13.1-6",
@@ -469,11 +470,6 @@
       "actions-convert-startup-to-vectors-for-platforms": "{% assign platform-names = properties.configs-platforms-vectors-names | split_lines %}{% for platform-name in platform-names %}{% assign vector-name = properties.configs-platforms-vectors[platform-name] %}{% assign device-folder = properties.configs-platforms-device-folders[platform-name] | default: 'device' %}node scripts/convert-startup-to-vectors.mjs platforms/{{ platform-name }}/{{ device-folder }}/stm32cubemx/startup_{{ vector-name }}.s platforms/{{ platform-name }}/{{ device-folder }}/src/vectors-{{ vector-name }}.c{{ os.EOL }}{% endfor %}"
     },
     "actions": {
-{% endraw %}
-      "xcdl-export": [
-        "node scripts/xcdl-export.mjs \"sources/**/xcdl-*.jsonc\""
-      ],
-{% raw %}
       "convert-vectors": [
         "{{ properties.actions-convert-startup-to-vectors-for-platforms }}"
       ],
@@ -532,6 +528,7 @@
         "xpm link @micro-os-plus/micro-os-plus-iii-cortexm",
 {% endif %}
         "xpm link @micro-os-plus/micro-os-plus-iii-posix-arch",
+        "xpm link @micro-os-plus/micro-os-plus-iii-tests",
         "xpm link @xpack-3rd-party/arm-cmsis-core",
         "xpm link @xpack-3rd-party/arm-cmsis-rtos-validator",
         "xpm link @xpack-3rd-party/chan-fatfs",

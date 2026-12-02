@@ -24,7 +24,6 @@ The `.sh` scripts require `bash`.
 | `convert-startup-to-vectors.mjs` | `xpm run convert-vectors` | Generate `vectors-*.c` from a CMSIS startup file |
 | `get-libraries-paths.mjs` | native CMake/meson builds | Get the compiler run-time libraries paths |
 | `show-coverage.sh` | native CMake build, with coverage | Show the `llvm-cov` coverage report |
-| `xcdl-export.mjs` | `xpm run xcdl-export` | Generate `CMakeLists.txt` and `meson.build` from xCDL |
 
 ## `clear-build-folder.mjs`
 
@@ -221,33 +220,7 @@ In CMake builds, when `XPACK_ENABLE_COVERAGE` is enabled, it is
 registered as a test that depends on the test program run, for
 example in `platforms/synthetic-posix/cmake/artefacts.cmake`.
 
-## `xcdl-export.mjs`
-
-Generates the `CMakeLists.txt` and `meson.build` files from the
-`xcdl-*.jsonc` metadata files, using the `templates/CMakeLists-liquid.txt`
-and `templates/meson-liquid.build` Liquid templates. The results are
-written next to each input file.
-
-Usage:
-
-```sh
-node scripts/xcdl-export.mjs <xcdl-package.jsonc> [<xcdl-package.jsonc>...]
-```
-
-The input files are parsed as JSON5 (comments and trailing commas are
-accepted). The substitution is performed by the `substitute()` function
-from `@xpack/npm-packages-helper`, which must be installed in
-`tests/node_modules`.
-
-The `xcdl-export` action in `package.json` runs it for all test
-sources:
-
-```sh
-node scripts/xcdl-export.mjs sources/*/xcdl-*.jsonc
-```
-
 ## `templates`
 
-The Liquid templates used by `convert-startup-to-vectors.mjs`
-(`vectors-liquid.c`) and `xcdl-export.mjs` (`CMakeLists-liquid.txt`,
-`meson-liquid.build`).
+The Liquid template used by `convert-startup-to-vectors.mjs`
+(`vectors-liquid.c`).

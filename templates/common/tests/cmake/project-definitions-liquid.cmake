@@ -66,11 +66,11 @@ endforeach ()
 
 # The stubs come first, since some of the framework programs depend on them.
 list (APPEND xpack_dependencies_tests_folders
-      "${CMAKE_SOURCE_DIR}/sources/benchmarks/footprint/common"
+      "${CMAKE_SOURCE_DIR}/{% if isMicroOsPlusIII %}xpacks/@micro-os-plus/micro-os-plus-iii-tests/{% endif %}sources/benchmarks/footprint/common"
 )
 foreach (benchmark_name ${xpack_footprint_benchmarks})
   list (APPEND xpack_dependencies_tests_folders
-        "${CMAKE_SOURCE_DIR}/sources/benchmarks/footprint/${benchmark_name}"
+        "${CMAKE_SOURCE_DIR}/{% if isMicroOsPlusIII %}xpacks/@micro-os-plus/micro-os-plus-iii-tests/{% endif %}sources/benchmarks/footprint/${benchmark_name}"
   )
 endforeach ()
 
@@ -84,7 +84,7 @@ set (XPACK_ENABLE_{{ testName | replace: '-', '_' | upcase }}_TEST true)
 {%- for testName in testsConfig.tests %}
 if (XPACK_ENABLE_{{ testName | replace: '-', '_' | upcase }}_TEST)
   list (APPEND xpack_dependencies_tests_folders
-        "${CMAKE_SOURCE_DIR}/sources/{{ testName }}"
+        "${CMAKE_SOURCE_DIR}/{% if isMicroOsPlusIII %}xpacks/@micro-os-plus/micro-os-plus-iii-tests/{% endif %}sources/{{ testName }}"
   )
 endif ()
 {% endfor %}
