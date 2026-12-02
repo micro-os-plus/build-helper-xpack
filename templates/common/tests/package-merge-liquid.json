@@ -209,9 +209,11 @@
         "synthetic-posix-cmake-gcc"
       ],
 {% endraw %}
-      "configs-ci": [
+      "configs-ci-native": [
         "synthetic-posix-cmake-clang"{% if testsConfig.skipMeson == false %},
-        "synthetic-posix-meson-clang"{% endif %},
+        "synthetic-posix-meson-clang"{% endif %}
+      ],
+      "configs-ci": [
         "qemu-cortex-m0-cmake-gcc",
         "qemu-cortex-m33-cmake-gcc",
         "qemu-cortex-m7f-cmake-gcc"{% if testsConfig.platforms contains 'qemu-aarch64-a72' %},
@@ -429,8 +431,9 @@
       "compute-default-xcdl-configs": "{% assign configs = '' | split: '' %}{% assign builder = 'xcdl' %}{{ properties.add-synthetic-posix-to-configs-for-builder }}",
       "compute-default-configs": "{% assign configs = '' | split: '' %}{% for builder in properties.builders %}{{ properties.add-synthetic-posix-to-configs-for-builder }}{% endfor %}",
       "add-ci-non-darwin-configs": "{% for config in properties.configs-ci-non-darwin %}{% assign configs = configs | push: config %}{% endfor %}",
+      "add-ci-native-configs": "{% for config in properties.configs-ci-native %}{% assign configs = configs | push: config %}{% endfor %}",
       "add-ci-configs": "{% for config in properties.configs-ci %}{% assign configs = configs | push: config %}{% endfor %}",
-      "compute-ci-configs": "{% assign configs = '' | split: '' %}{% if os.platform != 'darwin' %}{{ properties.add-ci-non-darwin-configs }}{% endif %}{{ properties.add-ci-configs }}",
+      "compute-ci-configs": "{% assign configs = '' | split: '' %}{% if os.platform != 'darwin' and os.platform != 'win32' %}{{ properties.add-ci-non-darwin-configs }}{% endif %}{% if os.platform != 'win32' %}{{ properties.add-ci-native-configs }}{% endif %}{{ properties.add-ci-configs }}",
       "add-selected-configs": "{% for config in properties.configs-selected %}{% assign configs = configs | push: config %}{% endfor %}",
       "add-selected-non-darwin-configs": "{% for config in properties.configs-selected-non-darwin %}{% assign configs = configs | push: config %}{% endfor %}",
       "compute-selected-configs": "{% assign configs = '' | split: '' %}{% if os.platform != 'darwin' %}{{ properties.add-selected-non-darwin-configs }}{% endif %}{{ properties.add-selected-configs }}",
