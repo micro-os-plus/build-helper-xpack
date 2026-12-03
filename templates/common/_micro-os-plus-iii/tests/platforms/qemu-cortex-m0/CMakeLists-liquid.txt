@@ -44,6 +44,9 @@ target_compile_definitions (
     _POSIX_C_SOURCE=200809L
     # For S_IREAD
     _GNU_SOURCE
+    # Select the device in `cmsis_device.h`; defined in
+    # `cmake/definitions.cmake`.
+    ${xpack_device_compile_definition}
 )
 
 set (
@@ -89,6 +92,10 @@ target_link_options (
   # referred from anywhere. -u_interrupt_vectors
   # nano has no exceptions. -specs=nano.specs
   -Wl,--gc-sections
+  # The linker scripts are in the device package, but which one to use is a
+  # platform decision, defined in `cmake/definitions.cmake`.
+  -T${xpack_device_linker_scripts_folder}/${xpack_device_linker_script_file_name}
+  -T${xpack_device_linker_scripts_folder}/sections-flash.ld
 )
 
 if ("${CMAKE_C_COMPILER_VERSION}" VERSION_GREATER_EQUAL "12.0.0")
@@ -100,8 +107,8 @@ if ("${CMAKE_C_COMPILER_VERSION}" VERSION_GREATER_EQUAL "12.0.0")
 endif ()
 
 target_link_libraries (
-  micro-os-plus-platform-interface INTERFACE micro-os-plus::architecture
-                                             micro-os-plus::device
+  micro-os-plus-platform-interface
+  INTERFACE micro-os-plus::architecture micro-os-plus::iii-device-qemu-cortexm
 )
 
 if (COMMAND xpack_display_target_lists)

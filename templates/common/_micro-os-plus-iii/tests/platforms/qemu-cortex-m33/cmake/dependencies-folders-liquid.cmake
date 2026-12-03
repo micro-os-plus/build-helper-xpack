@@ -40,7 +40,7 @@ set (
   # Platform specific dependencies.
   "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/arm-cmsis-core"
   "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-os-plus-iii-cortexm"
-  "${CMAKE_SOURCE_DIR}/device-qemu-cortexm"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm"
 )
 
 # -----------------------------------------------------------------------------
