@@ -159,7 +159,7 @@
 {% if packageScopedName != '@micro-os-plus/micro-os-plus-iii' %}
       "@micro-os-plus/micro-os-plus-iii": "github:micro-os-plus/micro-os-plus-iii#xpack-development",
 {% endif %}
-{% if hasCortexm and packageScopedName != '@micro-os-plus/micro-os-plus-iii-cortex' %}
+{% if hasCortexm and packageScopedName != '@micro-os-plus/micro-os-plus-iii-cortexm' %}
       "@micro-os-plus/micro-os-plus-iii-cortexm": "github:micro-os-plus/micro-os-plus-iii-cortexm#v1.2.0",
 {% endif %}
 {% if hasSyntheticPosix and packageScopedName != '@micro-os-plus/micro-os-plus-iii-posix-arch' %}
