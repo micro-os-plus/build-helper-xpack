@@ -165,7 +165,8 @@
 {% if hasSyntheticPosix and packageScopedName != '@micro-os-plus/micro-os-plus-iii-posix-arch' %}
       "@micro-os-plus/micro-os-plus-iii-posix-arch": "github:micro-os-plus/micro-os-plus-iii-posix-arch#v1.1.0",
 {% endif %}
-      "@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm": "github:micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack#v1.0.0",
+      "@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm": "github:micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack#v1.1.0",
+      "@micro-os-plus/device-stm32f411ret6-cubemx": "github:micro-os-plus/device-stm32f411ret6-cubemx-xpack#v1.0.1",
 {% if hasSyntheticPosix and packageScopedName != '@micro-os-plus/micro-os-plus-iii-tests' %}
       "@micro-os-plus/micro-os-plus-iii-tests": "github:micro-os-plus/micro-os-plus-iii-tests#v1.0.2",
 {% endif %}
