@@ -19,8 +19,6 @@
   },
   "dependencies": {},
   "devDependencies": {
-    "@micro-os-plus/build-helper": "github:micro-os-plus/build-helper-xpack",
-    "@xpack/npm-packages-helper": "github:xpack/npm-packages-helper",
     "glob": "^15.0.0",
     "del-cli": "^8.0.1",
     "json": "^11.0.0",
@@ -539,6 +537,7 @@
 {% endif %}
         "xpm link @micro-os-plus/micro-os-plus-iii-posix-arch",
         "xpm link @micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm",
+        "xpm link @micro-os-plus/device-stm32f411ret6-cubemx",
         "xpm link @micro-os-plus/micro-os-plus-iii-tests",
         "xpm link @xpack-3rd-party/arm-cmsis-core",
         "xpm link @xpack-3rd-party/arm-cmsis-rtos-validator",

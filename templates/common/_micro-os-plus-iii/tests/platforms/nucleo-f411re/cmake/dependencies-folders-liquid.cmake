@@ -39,6 +39,7 @@ set (
   #
   # Platform specific dependencies.
   "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-os-plus-iii-cortexm"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/device-stm32f411ret6-cubemx"
   "${CMAKE_SOURCE_DIR}/xpacks/@xpack-segger/rtt"
   "${CMAKE_SOURCE_DIR}/xpacks/@xpack-segger/system-view"
 )

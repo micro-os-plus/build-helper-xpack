@@ -17,7 +17,7 @@
 # Project specific definitions.
 
 set (xpack_dependencies_tests_folders)
-{% if testsConfig.hasFootprintBenchmarks %}
+{%- if testsConfig.hasFootprintBenchmarks %}
 set (XPACK_ENABLE_FOOTPRINT_BENCHMARKS_TEST false)
 
 if (XPACK_ENABLE_FOOTPRINT_BENCHMARKS_TEST)
@@ -83,15 +83,16 @@ set (XPACK_ENABLE_{{ testName | replace: '-', '_' | upcase }}_TEST true)
 # Each test has its own library. Add only those enabled.
 {%- for testName in testsConfig.tests %}
 if (XPACK_ENABLE_{{ testName | replace: '-', '_' | upcase }}_TEST)
-  list (APPEND xpack_dependencies_tests_folders
-        "${CMAKE_SOURCE_DIR}/{% if isMicroOsPlusIII %}xpacks/@micro-os-plus/micro-os-plus-iii-tests/{% endif %}sources/{{ testName }}"
+  list (
+    APPEND
+    xpack_dependencies_tests_folders
+    "${CMAKE_SOURCE_DIR}/{% if isMicroOsPlusIII %}xpacks/@micro-os-plus/micro-os-plus-iii-tests/{% endif %}sources/{{ testName }}"
   )
 endif ()
 {% endfor %}
 {%- if testsConfig.hasFootprintBenchmarks %}
 endif ()
 {%- endif %}
-
 # -----------------------------------------------------------------------------
 
 set (XPACK_ENABLE_REPORT_SIZE true)

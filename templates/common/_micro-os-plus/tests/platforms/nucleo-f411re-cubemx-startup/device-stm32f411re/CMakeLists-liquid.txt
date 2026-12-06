@@ -46,7 +46,7 @@ get_directory_property (
 # -----------------------------------------------------------------------------
 # Define the stm32cubemx interface library.
 
-# Note: It cannot be a library, since it makes extensive use of `weak` symbols.
+# Note: It cannot be a static library, since it makes extensive use of `weak` symbols.
 add_library (stm32cubemx-interface INTERFACE EXCLUDE_FROM_ALL)
 
 # -----------------------------------------------------------------------------

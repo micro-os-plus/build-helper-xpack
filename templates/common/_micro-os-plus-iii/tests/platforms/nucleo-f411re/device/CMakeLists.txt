@@ -29,16 +29,18 @@ add_library (device-stm32f411xe-interface INTERFACE EXCLUDE_FROM_ALL)
 target_include_directories (device-stm32f411xe-interface INTERFACE "include")
 
 target_sources (
-  device-stm32f411xe-interface
-  INTERFACE "src/exception-handlers.cpp" "src/initialize-hardware.c"
-            "src/vectors_stm32f411xe.c"
+  device-stm32f411xe-interface INTERFACE "src/exception-handlers.cpp"
+                                         "src/vectors_stm32f411xe.c"
 )
 
 target_compile_definitions (
   device-stm32f411xe-interface INTERFACE "${xpack_device_compile_definition}"
 )
 
-target_compile_options (device-stm32f411xe-interface INTERFACE # None.
+target_compile_options (
+  device-stm32f411xe-interface
+  INTERFACE # Silence the warnings in the SEGGER and instrumentation code.
+            -Wno-padded -Wno-unused-parameter
 )
 
 target_link_options (
@@ -48,7 +50,8 @@ target_link_options (
 )
 
 target_link_libraries (
-  device-stm32f411xe-interface INTERFACE micro-os-plus::stm32cubemx
+  device-stm32f411xe-interface INTERFACE micro-os-plus::stm32cubemx-application
+                                         micro-os-plus::stm32cubemx-drivers
 )
 
 if (COMMAND xpack_display_target_lists)

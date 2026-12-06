@@ -15,6 +15,8 @@
 // ----------------------------------------------------------------------------
 
 #pragma GCC diagnostic push
+// The structures defined by the CubeMX HAL headers are padded.
+#pragma GCC diagnostic ignored "-Wpadded"
 #if defined(__cplusplus)
 #pragma GCC diagnostic ignored "-Wuseless-cast"
 #else

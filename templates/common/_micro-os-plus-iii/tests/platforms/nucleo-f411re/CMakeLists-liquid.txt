@@ -22,8 +22,6 @@ message (VERBOSE "Processing 'tests/platforms/${PLATFORM_NAME}/'...")
 
 # -----------------------------------------------------------------------------
 
-add_subdirectory ("stm32f411cubemx")
-
 # TODO: update to separate device-stm32f4-extras, when ready.
 add_subdirectory ("device")
 
@@ -36,8 +34,7 @@ target_include_directories (
   micro-os-plus-platform-interface INTERFACE "include"
 )
 
-target_sources (micro-os-plus-platform-interface INTERFACE # None.
-)
+target_sources (micro-os-plus-platform-interface INTERFACE "src/hooks.cpp")
 
 target_compile_definitions (
   micro-os-plus-platform-interface
