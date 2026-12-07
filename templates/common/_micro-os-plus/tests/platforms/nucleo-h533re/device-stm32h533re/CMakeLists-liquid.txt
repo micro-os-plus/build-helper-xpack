@@ -27,19 +27,7 @@ add_library (
 # -----------------------------------------------------------------------------
 
 target_include_directories (
-  micro-os-plus-device-stm32h533re-interface
-  INTERFACE "include"
-            # Vendored CMSIS headers (register/bit-field definitions, no HAL);
-            # kept from the original CubeMX-generated project, all the rest of
-            # which (Core/, Drivers/STM32H5xx_HAL_Driver/, Drivers/BSP/, the
-            # generated CMake, the .ioc) was removed once this platform stopped
-            # using the HAL/CubeMX/BSP bring-up.
-            "stm32cubemx/Drivers/CMSIS/Device/ST/STM32H5xx/Include"
-            "stm32cubemx/Drivers/CMSIS/Include"
-)
-
-target_compile_definitions (
-  micro-os-plus-device-stm32h533re-interface INTERFACE STM32H533xx
+  micro-os-plus-device-stm32h533re-interface INTERFACE "include"
 )
 
 target_sources (
@@ -75,9 +63,12 @@ target_link_options (
   -T${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/startup/linker-scripts/sections.ld
 )
 
+# The CMSIS headers and the STM32H533xx definition are provided by the
+# separate `@micro-os-plus/device-stm32h533ret6-cubemx` package.
 target_link_libraries (
   micro-os-plus-device-stm32h533re-interface
   INTERFACE micro-os-plus::architecture-cortexm
+            micro-os-plus::stm32cubemx-cmsis
 )
 
 xpack_display_target_lists (micro-os-plus-device-stm32h533re-interface)

@@ -1,6 +1,6 @@
 /*
  * DO NOT EDIT! Automatically generated from CMSIS startup file:
- * platforms/nucleo-f767zi-cubemx/device-stm32f767zi/stm32cubemx/startup_stm32f767xx.s
+ * xpacks/@micro-os-plus/device-stm32f767zit6-cubemx/stm32cubemx/startup_stm32f767xx.s
  *
  * This file is part of the µOS++ project (https://micro-os-plus.github.io/).
  * Copyright (c) 2023-{{currentYear}} Liviu Ionescu. All rights reserved.

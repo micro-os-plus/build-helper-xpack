@@ -15,28 +15,25 @@ brought up directly on the CMSIS registers (see
 
 ## stm32cubemx
 
-Only `stm32cubemx/Drivers/CMSIS` was kept from the original
-STM32CubeMX-generated project (register/bit-field definitions, no HAL);
-everything else it once contained — `Core/`,
-`Drivers/STM32F4xx_HAL_Driver/`, the generated CMake
-(`cmake/stm32cubemx/CMakeLists.txt`, `CMakeLists.txt`,
-`CMakePresets.json`), `stm32cubemx.ioc` and `startup_stm32f411xe.s` — was
-removed once `src/hooks.cpp`/`src/system-stm32f411xe.cpp` took over
-hardware bring-up, superseding the CubeMX-generated `main()`
-(`HAL_Init()`/`SystemClock_Config()`/`MX_GPIO_Init()`) and
-`system_stm32f4xx.c` (`SystemInit()`/`SystemCoreClockUpdate()`).
+The CMSIS headers (register/bit-field definitions, no HAL) and the
+`STM32F411xE` compile definition are provided by the separate
+`@micro-os-plus/device-stm32f411ret6-cubemx` package, installed by xpm
+in the top `xpacks` folder, and linked via the
+`micro-os-plus::stm32cubemx-cmsis` library.
 
-The `stm32cubemx` folder is therefore no longer CubeMX-managed; it is
-not regenerated from a `.ioc` file, and any updates to the CMSIS headers
-it holds have to be applied by hand.
+This platform does not use the HAL or the CubeMX-generated code;
+`src/hooks.cpp`/`src/system-stm32f411xe.cpp` do the hardware bring-up
+directly on the CMSIS registers, superseding the CubeMX-generated
+`main()` (`HAL_Init()`/`SystemClock_Config()`/`MX_GPIO_Init()`) and
+`system_stm32f4xx.c` (`SystemInit()`/`SystemCoreClockUpdate()`).
 
 ## CMake
 
 `device-stm32f411re/CMakeLists.txt` defines the
 `micro-os-plus-device-stm32f411re-interface` library
-(`micro-os-plus::device-stm32f411re`), which exposes the CMSIS include
-directories kept under `stm32cubemx/Drivers/CMSIS`, the `STM32F411xE`
-compile definition, and the sources below.
+(`micro-os-plus::device-stm32f411re`), which links the CMSIS headers and
+the `STM32F411xE` compile definition of
+`micro-os-plus::stm32cubemx-cmsis`, and adds the sources below.
 
 ## `system-clock.cpp`
 

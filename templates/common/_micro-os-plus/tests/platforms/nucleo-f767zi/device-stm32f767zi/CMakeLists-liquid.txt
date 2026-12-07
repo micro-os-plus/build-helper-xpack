@@ -27,19 +27,7 @@ add_library (
 # -----------------------------------------------------------------------------
 
 target_include_directories (
-  micro-os-plus-device-stm32f767zi-interface
-  INTERFACE "include"
-            # Vendored CMSIS headers (register/bit-field definitions, no HAL);
-            # kept from the original CubeMX-generated project, all the rest of
-            # which (Core/, Drivers/STM32F7xx_HAL_Driver/, the generated CMake,
-            # the .ioc) was removed once this platform stopped using the
-            # HAL/CubeMX bring-up.
-            "stm32cubemx/Drivers/CMSIS/Device/ST/STM32F7xx/Include"
-            "stm32cubemx/Drivers/CMSIS/Include"
-)
-
-target_compile_definitions (
-  micro-os-plus-device-stm32f767zi-interface INTERFACE STM32F767xx
+  micro-os-plus-device-stm32f767zi-interface INTERFACE "include"
 )
 
 target_sources (
@@ -75,9 +63,12 @@ target_link_options (
   -T${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/startup/linker-scripts/sections.ld
 )
 
+# The CMSIS headers and the STM32F767xx definition are provided by the
+# separate `@micro-os-plus/device-stm32f767zit6-cubemx` package.
 target_link_libraries (
   micro-os-plus-device-stm32f767zi-interface
   INTERFACE micro-os-plus::architecture-cortexm
+            micro-os-plus::stm32cubemx-cmsis
 )
 
 xpack_display_target_lists (micro-os-plus-device-stm32f767zi-interface)

@@ -15,30 +15,24 @@ brought up directly on the CMSIS registers (see
 
 ## stm32cubemx
 
-Only `stm32cubemx/Drivers/CMSIS` was kept from the original
-STM32CubeMX-generated project (register/bit-field definitions, no HAL);
-everything else it once contained — `Core/`,
-`Drivers/STM32F7xx_HAL_Driver/`, the generated CMake
-(`cmake/stm32cubemx/CMakeLists.txt`, `CMakeLists.txt`,
-`CMakePresets.json`), `.mxproject` and `startup_stm32f767xx.s` — was
-removed once `src/hooks.cpp`/`src/system-stm32f767xx.cpp` took over
-hardware bring-up, superseding the CubeMX-generated `main()`
-(`HAL_Init()`/`SystemClock_Config()`/`MX_GPIO_Init()`) and
-`system_stm32f7xx.c` (`SystemInit()`/`SystemCoreClockUpdate()`).
-`stm32cubemx.ioc` was kept, as the record of the clock/pin
-configuration `device-stm32f767zi/src/system-clock.cpp` and
-`../src/led-green.cpp` reproduce on bare registers.
+The CMSIS headers (register/bit-field definitions, no HAL) and the
+`STM32F767xx` compile definition are provided by the separate
+`@micro-os-plus/device-stm32f767zit6-cubemx` package, installed by xpm in the top `xpacks` folder, and linked
+via the `micro-os-plus::stm32cubemx-cmsis` library; the `stm32cubemx.ioc`
+configuration is also stored in that package.
 
-The `stm32cubemx` folder is therefore no longer CubeMX-managed; it is
-not regenerated from the `.ioc` file, and any updates to the CMSIS
-headers it holds have to be applied by hand.
+This platform does not use the HAL or the CubeMX-generated code;
+`src/hooks.cpp` and `device-stm32f767zi/src/system-stm32f767xx.cpp` do the
+hardware bring-up directly on the CMSIS registers, superseding the
+CubeMX-generated `main()` and `system_*.c` (`SystemInit()`/
+`SystemCoreClockUpdate()`).
 
 ## CMake
 
-`device-stm32f767zi/CMakeLists.txt` defines the `micro-os-plus-device-interface`
-library (`micro-os-plus::device-stm32f767zi`), which exposes the CMSIS include
-directories kept under `stm32cubemx/Drivers/CMSIS`, the `STM32F767xx`
-compile definition, and the sources below.
+`device-stm32f767zi/CMakeLists.txt` defines the `micro-os-plus-device-stm32f767zi-interface`
+library (`micro-os-plus::device-stm32f767zi`), which links the CMSIS headers and the
+`STM32F767xx` compile definition of `micro-os-plus::stm32cubemx-cmsis`,
+and adds the sources below.
 
 ## `system-clock.cpp`
 

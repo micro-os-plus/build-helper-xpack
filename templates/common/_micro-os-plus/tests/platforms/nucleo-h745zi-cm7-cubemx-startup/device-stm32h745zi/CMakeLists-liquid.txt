@@ -1,0 +1,117 @@
+# -----------------------------------------------------------------------------
+# DO NOT EDIT! Automatically generated from template file:
+# {{fromFilePath}}
+#
+# This file is part of the µOS++ project (https://micro-os-plus.github.io/).
+# Copyright (c) 2023-{{currentYear}} Liviu Ionescu. All rights reserved.
+#
+# Permission to use, copy, modify, and/or distribute this software for any
+# purpose is hereby granted, under the terms of the MIT license.
+#
+# If a copy of the license was not distributed with this file, it can be
+# obtained from https://opensource.org/licenses/mit.
+#
+# -----------------------------------------------------------------------------
+
+message (VERBOSE
+         "Processing 'tests/platforms/${PLATFORM_NAME}/device-stm32h745zi/'..."
+)
+
+# -----------------------------------------------------------------------------
+
+# The STM32CubeMX code (application, drivers, startup, and CMSIS) is provided
+# by the separate `@micro-os-plus/device-stm32h745zit6-cubemx` package.
+
+# -----------------------------------------------------------------------------
+
+# Define the device library.
+add_library (
+  micro-os-plus-device-stm32h745zi-interface INTERFACE EXCLUDE_FROM_ALL
+)
+
+# -----------------------------------------------------------------------------
+
+target_include_directories (
+  micro-os-plus-device-stm32h745zi-interface INTERFACE "include"
+)
+
+target_sources (
+  micro-os-plus-device-stm32h745zi-interface INTERFACE "src/exception-handlers.cpp" "src/wraps.c"
+)
+
+target_compile_options (
+  micro-os-plus-device-stm32h745zi-interface
+  INTERFACE $<$<COMPILE_LANGUAGE:C>:-Wno-missing-prototypes>
+            $<$<COMPILE_LANGUAGE:C>:-Wno-nested-externs>
+            $<$<COMPILE_LANGUAGE:C>:-Wno-strict-prototypes>
+            $<$<COMPILE_LANGUAGE:C>:-Wno-c++-compat>
+            $<$<COMPILE_LANGUAGE:C>:-Wno-old-style-definition>
+            -Wno-missing-declarations
+            -Wno-padded
+            -Wno-conversion
+            -Wno-sign-conversion
+            -Wno-unused-parameter
+            -Wno-redundant-decls
+            # The STM32H7xx HAL headers test `USE_FLASH_ECC` without defining it.
+            -Wno-undef
+)
+
+target_link_options (
+  micro-os-plus-device-stm32h745zi-interface
+  INTERFACE
+  #
+  -Wl,--wrap=main
+  -Wl,--wrap=__libc_init_array
+  #
+  # Wrap all syscall functions defined in the µOS++ semihosting package, most of
+  # them also present in STM32CubeMX `syscalls.c`.
+  -Wl,--wrap=initialise_monitor_handles
+  #
+  -Wl,--wrap=_close
+  -Wl,--wrap=_execve
+  -Wl,--wrap=_exit
+  -Wl,--wrap=_fork
+  -Wl,--wrap=_fstat
+  -Wl,--wrap=_fstat
+  -Wl,--wrap=_getpid
+  -Wl,--wrap=_isatty
+  -Wl,--wrap=_kill
+  -Wl,--wrap=_link
+  -Wl,--wrap=_lseek
+  -Wl,--wrap=_open
+  -Wl,--wrap=_read
+  -Wl,--wrap=_stat
+  -Wl,--wrap=_times
+  -Wl,--wrap=_unlink
+  -Wl,--wrap=_wait
+  -Wl,--wrap=_write
+  #
+  # Prefer absolute paths over paths relative to the build folder.
+  -T${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM7/stm32h745xx_flash_CM7.ld
+)
+
+# The HAL drivers are compiled once, by the
+# `micro-os-plus::stm32cubemx-cm7-drivers-objects-library` listed in
+# `cmake/dependencies-libraries.cmake`.
+target_link_libraries (
+  micro-os-plus-device-stm32h745zi-interface
+  INTERFACE micro-os-plus::stm32cubemx-cm7-application
+            micro-os-plus::stm32cubemx-cm7-startup
+            micro-os-plus::architecture-cortexm
+)
+
+xpack_display_target_lists (micro-os-plus-device-stm32h745zi-interface)
+
+# -----------------------------------------------------------------------------
+
+# Aliases.
+add_library (
+  micro-os-plus::device-stm32h745zi ALIAS
+  micro-os-plus-device-stm32h745zi-interface
+)
+message (
+  VERBOSE
+  "> micro-os-plus::device-stm32h745zi -> micro-os-plus-device-stm32h745zi-interface"
+)
+
+# -----------------------------------------------------------------------------

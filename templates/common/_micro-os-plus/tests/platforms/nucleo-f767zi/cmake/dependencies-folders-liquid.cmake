@@ -41,6 +41,7 @@ set (
   #
   # Platform specific dependencies.
   "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/architecture-cortexm"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/device-stm32f767zit6-cubemx"
   "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/semihosting"
   "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/startup"
 )

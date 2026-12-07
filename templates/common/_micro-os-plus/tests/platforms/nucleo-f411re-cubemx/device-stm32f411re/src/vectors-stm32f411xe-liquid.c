@@ -1,6 +1,6 @@
 /*
  * DO NOT EDIT! Automatically generated from CMSIS startup file:
- * platforms/nucleo-f411re-cubemx/device-stm32f411re/stm32cubemx/startup_stm32f411xe.s
+ * xpacks/@micro-os-plus/device-stm32f411ret6-cubemx/stm32cubemx/startup_stm32f411xe.s
  *
  * This file is part of the µOS++ project (https://micro-os-plus.github.io/).
  * Copyright (c) 2023-{{currentYear}} Liviu Ionescu. All rights reserved.

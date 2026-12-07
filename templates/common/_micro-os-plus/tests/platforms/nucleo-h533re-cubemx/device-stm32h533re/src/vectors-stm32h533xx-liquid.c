@@ -1,6 +1,6 @@
 /*
  * DO NOT EDIT! Automatically generated from CMSIS startup file:
- * platforms/nucleo-h533re-cubemx/device-stm32h533re/stm32cubemx/startup_stm32h533xx.s
+ * xpacks/@micro-os-plus/device-stm32h533ret6-cubemx/stm32cubemx/startup_stm32h533xx.s
  *
  * This file is part of the µOS++ project (https://micro-os-plus.github.io/).
  * Copyright (c) 2023-{{currentYear}} Liviu Ionescu. All rights reserved.
