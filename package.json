@@ -53,7 +53,7 @@
     "npm-pack": "npm pack",
     "npm-link": "npm link",
     "git-log": "git log --pretty='%cd * %h %s' --date=short",
-    "deep-clean": "del-cli node_modules package-lock.json *.tgz",
+    "deep-clean": "del-cli node_modules xpacks package-lock.json *.tgz",
     "postversion": "git push origin --all && git push origin --tags",
     "npm-link-helper": "npm link @xpack/npm-packages-helper",
     "npm-ci": "npm ci",
