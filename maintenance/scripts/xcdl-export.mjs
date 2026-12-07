@@ -163,9 +163,15 @@ const processComponents = (xcdlJson, xcdlJsoncPath) => {
   const flattenComponents = (components, parentId) => {
     const result = []
     for (const component of components) {
-      const qualifiedId = parentId ? `${parentId}.${component.id}` : component.id
+      const qualifiedId = parentId
+        ? `${parentId}.${component.id}`
+        : component.id
       // Separately extract the options, and no longer put it back.
-      const { cdlComponents: children, cdlOptions: options, ...rest } = component
+      const {
+        cdlComponents: children,
+        cdlOptions: options,
+        ...rest
+      } = component
       if (Array.isArray(children) && children.length > 0) {
         const childIds = children.map((child) => `${qualifiedId}.${child.id}`)
         const deps = Array.isArray(rest.dependencies)
