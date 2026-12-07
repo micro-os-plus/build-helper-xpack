@@ -12,7 +12,7 @@
     "type": "git",
     "url": "git+https://github.com/micro-os-plus/build-helper-xpack.git"
   },
-  "homepage": "https://micro-os-plus.github.io/build-helper-xpack/",
+  "homepage": "https://github.com/micro-os-plus/build-helper-xpack#readme",
   "bugs": {
     "url": "https://github.com/micro-os-plus/build-helper-xpack/issues"
   },
@@ -47,22 +47,27 @@
     "prettier": "^3.9.10"
   },
   "scripts": {
-    "generate-top-commons": "bash node_modules/@xpack/npm-packages-helper/maintenance/scripts/generate-top-commons.sh --micro-os-plus",
+    "generate-top-commons": "node node_modules/@xpack/npm-packages-helper/maintenance/scripts/generate-top-commons.mjs --micro-os-plus",
     "npm-install": "npm install",
     "npm-link-helpers": "npm link @xpack/npm-packages-helper @xpack/docusaurus-template-liquid",
     "npm-outdated": "npm outdated",
     "npm-pack": "npm pack",
     "npm-link": "npm link",
     "git-log": "git log --pretty='%cd * %h %s' --date=short",
-    "deep-clean": "del-cli node_modules xpacks package-lock.json *.tgz",
-    "postversion": "git push origin --all && git push origin --tags"
+    "deep-clean": "del-cli node_modules package-lock.json *.tgz",
+    "postversion": "git push origin --all && git push origin --tags",
+    "npm-link-helper": "npm link @xpack/npm-packages-helper",
+    "npm-ci": "npm ci",
+    "update-changelog": "node maintenance/scripts/update-changelog.mjs CHANGELOG.md",
+    "git-pull-helper": "git -C ${HOME}/Work/micro-os-plus/build-helper-xpack.git pull"
   },
   "xpack": {
-    "minimumXpmRequired": "0.20.5",
+    "minimumXpmRequired": "0.23.2",
     "dependencies": {},
     "devDependencies": {
       "@xpack-dev-tools/cmake": "3.30.7-1.1",
-      "@xpack-dev-tools/ninja-build": "1.12.1-1.1"
+      "@xpack-dev-tools/ninja-build": "1.12.1-1.1",
+      "@xpack-dev-tools/clang": "21.1.8-1.1"
     },
     "properties": {},
     "actions": {
@@ -72,7 +77,12 @@
       "test-cmake": "cmake -S tests -B build/tests-cmake -G Ninja{% if os.platform == 'win32' %} -D CMAKE_MAKE_PROGRAM=ninja.cmd{% endif %} --log-level=VERBOSE",
       "test-ci": [
         "xpm run test-cmake"
-      ]
+      ],
+      "xpm-link": "xpm link",
+      "clang-format": "node maintenance/scripts/clang-format.mjs",
+      "cmake-format": "node maintenance/scripts/cmake-format.mjs",
+      "jsonc-format": "node maintenance/scripts/jsonc-format.mjs",
+      "xcdl-export": "node maintenance/scripts/xcdl-export.mjs \"xcdl-package.json*\""
     },
     "buildConfigurations": {}
   },
@@ -82,6 +92,6 @@
     "hasTestAll": "false"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.12"
   }
 }

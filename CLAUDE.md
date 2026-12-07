@@ -2,20 +2,20 @@
 
 This file provides guidance to Claude Code (claude.ai/code)
 when working with code in this repository.
+It includes the rules common to all projects; the project-specific
+rules are in `.claude/project.md`:
+
+@.claude/project.md
+
+<!--
+DO NOT EDIT! Automatically generated from template file:
+npm-packages-helper/templates/common/CLAUDE-liquid.md.
+-->
 
 ## Project Overview
 
-This is **build-helper-xpack** (`@micro-os-plus/build-helper`), the
-support files shared by the builds and the tests of the µOS++ projects:
-the templates and the script that generate the test common files, the
-CMake helper, the common Doxygen configuration, and the development
-scripts. In the µOS++ IIIe Suite it is the `helpers/tests` submodule.
-
-It contains no library code of its own. A change here is visible only
-after the tests commons are regenerated in the projects that use it, so
-the effect of every change must be considered for all of them. It
-depends on the sibling package `@xpack/npm-packages-helper`
-(`helpers/top` in the suite), whose functions it loads.
+This is the **µOS++ build helper** project, part of
+µOS++.
 
 ## General
 
@@ -43,61 +43,154 @@ depends on the sibling package `@xpack/npm-packages-helper`
 - Maintain consistency in terminology throughout the codebase
 - Prefer "folder" to "directory"
 
+## Code Style
+
+- Follow the existing C++ code style defined in the .clang-format file.
+- Use consistent formatting and naming conventions based on prettier and
+  clang-format configurations.
+- For C/C++, the naming convention is snake_case.
+- For C++, write multiple level namespaces on the same line.
+
+## Includes order
+
+- Project-specific headers.
+- µOS++ headers
+- Third-party library headers.
+- Standard library headers.
+- Use alphabetical order within each group.
+- Separate each group with a blank line.
+- Brace the whole group of includes by separator lines
+
+## Compiler pragmas
+
+When needed to silence warnings, use separate groups of pragmas for each compiler.
+
+Always use `__GNUC__` guards, and, if necessary, `__clang__` guards to apply
+compiler-specific pragmas.
+
+```c++
+#if defined(__GNUC__)
+#pragma GCC diagnostic ignored "-Waggregate-return"
+#if defined(__clang__)
+#pragma clang diagnostic ignored "-Wc++98-compat"
+#pragma clang diagnostic ignored "-Wc++98-compat-pedantic"
+#endif // defined(__clang__)
+#pragma GCC diagnostic ignored "-Wredundant-tags"
+#endif // defined(__GNUC__)
+```
+
+Brace the whole group of pragmas by separator lines.
+
+## Documentation
+
+- Add comprehensive documentation comments accepted by Doxygen
+- Document all classes, methods, properties, parameters, and return types.
+- The declarations should be in the headers, the definitions in the `src`
+  folder, and the inline definitions in the `inlines` folder.
+- Add @details sections to all declarations and definitions.
+- The @brief and @details sections are displayed sequentially, so ensure the
+  @details section expands on the @brief without repeating it. The @brief
+  should be a concise summary of the member's purpose, whilst the @details
+  should provide a more in-depth explanation, including any relevant
+  information about the implementation, usage, or edge cases.
+- Document private and protected members as well
+- Keep the line length below 80 characters
+- If the code already includes documentation, review and possibly improve it.
+
 ## Folder Structure
 
-- `/templates`: the Liquid templates of the files generated in the
-  `tests` folder of the projects: `common/tests` (the test project, its
-  CMake files, and scripts), `common/_micro-os-plus` and
-  `common/_micro-os-plus-iii` (the files specific to the µOS++ editions,
-  including the test platforms), `partials`, and `first-time` (files
-  created once, then owned by the project)
-- `/maintenance/scripts`: the generator, `generate-tests-commons.mjs`,
-  and its helpers
-- `/maintenance/docs`: the maintainer notes (`README-MAINTAINER.md`,
-  `README-WARNINGS.md`)
-- `/cmake`: the CMake helper included by the projects
-  (`xpack-helper.cmake`)
-- `/doxygen`: the common Doxygen configuration, themes, and pages
-- `/dev-scripts`: the shell scripts (and macOS `.command` launchers) used
-  during development, to update, format, and commit several projects
-- `/vscode`: the shared VS Code launch configuration
-- `/tests`: a minimal CMake file
+- `/src`: Contains the C++ source code
+- `/include`: Contains the C++ header files
+- `/tests`: Contains the test suites and test cases
+- `/maintenance`: Contains the project maintenance resources, which are
+  not published with the package: `/maintenance/config` (the formatter
+  configuration files), `/maintenance/scripts` (the maintenance scripts
+  and their templates), and `/maintenance/docs` (the developer notes)
 
-## How the Templates Work
+When adding new source files, place them in the appropriate `src` or `include`
+folder, and add them to `xcdl-package.jsonc`, from which the top CMake and Meson
+configurations are generated with `xpm run xcdl-export` (see the xcdl section
+below); do not edit the generated files.
 
-- The generator runs from the consuming project, with the
-  `generate-tests-commons` npm script of its `tests/package.json`; it
-  loads the processing functions of `@xpack/npm-packages-helper` by
-  absolute path, derived from the location of the script.
-- The naming of the templates follows that of `npm-packages-helper`
-  (`-liquid`, `-merge-liquid`, and `-rawliquid` suffixes); the rules
-  are in its `maintenance/scripts/scripts-helper.mjs`.
-- The generated files carry a "DO NOT EDIT! Automatically generated from
-  template file" header, with the path of the template.
-- `package-merge-liquid.json` merges into the `package.json` of the
-  tests; it pins the versions of the µOS++ packages, so a new release of
-  a package is reflected here.
+Avoid running `find /` commands that search the entire filesystem, as this
+always times out.
 
-## Making Changes
+## Tool Binaries
 
-- Change the template, never a generated file.
-- When a template changes, regenerate the tests commons in at least one
-  project of each edition that uses it, and read the difference.
-- A change to a test platform template (`nucleo-*`, `qemu-cortex-m*`,
-  `synthetic-posix`, `raspberrypi-pico`) is verified by building and
-  running that platform in a project, not only by reading the output.
-- Commit the template change in this repository first, then the
-  regenerated files in each project, as separate commits.
-- `CHANGELOG.md` is a hand-maintained release log; do not edit it unless
-  asked.
+The compiler and the other binary tools are installed in the
+`build/<configuration>/xpacks/.bin` folder of each build configuration,
+or in the `<project>/xpacks/.bin` folder of the project root; the
+JavaScript tools are in the `node_modules/.bin` folders.
+
+## Testing
+
+After making major changes, run in a terminal:
+
+- `xpm run test-selected -C tests` -- to execute a minimal selection of tests
+
+After minor changes, take a shortcut and run only:
+
+- `xpm run test -C tests` -- to execute the test with the system compiler.
+
+When using linked writable projects, it is necessary to run the linking step to ensure all dependencies are correctly resolved.
+
+- `xpm run link-dependencies --config <name>`
+
+When using non-native platforms, run one by one specific actions for the given configuration.
+
+- `xpm run setup --config <name>`
+- `xpm run build --config <name>`
+
+For non-qemu platforms, running the tests can be done only after confirming that the board is
+powered up, with the command:
+
+- `xpm run test --config <name>`
+
+QEMU tests can be done directly, without confirmation that the board is
+powered up.
+
+## Reviews
+
+When asked for one of the following reviews, follow the separate
+instructions of the corresponding skill:
+
+- a design review, or an API review:
+  `.github/skills/design-review/SKILL.md`;
+- a code review: `.github/skills/code-review/SKILL.md`;
+- a review of the Doxygen comments:
+  `.github/skills/doxygen-review/SKILL.md`;
+- a consistency check: `.github/skills/consistency-check/SKILL.md`.
+
+The review skills share the rules in `.github/skills/review-common.md`,
+and all the skills read the facts of this project in
+`.github/skills/project.md`. Most skills are generated from the
+`npm-packages-helper` templates (`npm run generate-top-commons`), so
+the project-specific rules go in `.github/skills/project.md`, or in a
+`project.md` file in the folder of the skill, never in a generated
+`SKILL.md` (see `.github/skills/README.md`).
 
 ## Git Commits
 
 - When asked to commit, or to write a commit message, follow the separate
-  instructions in `.claude/skills/github-commit/SKILL.md`.
+  instructions in `.github/skills/github-commit/SKILL.md`, which cover the
+  commit message format, the GitHub issue references, and the closing
+  comment of the GitHub issue.
 - Do not commit without user review and approval.
-- A GitHub issue is not mandatory for a commit of this project; refer to
-  one only when it exists.
+
+## Issues
+
+- When asked to open an issue, follow the separate instructions in
+  `.github/skills/create-github-issue/SKILL.md`.
+- After committing a fix for a GitHub issue, add the closing comment to
+  that issue, as described in `.github/skills/github-commit/SKILL.md`
+  ("Issue Comment").
+
+## xcdl
+
+When working with `xcdl-package.jsonc`, or when adding, removing, or
+renaming a source file, an include folder, a compiler or linker option,
+or a dependency, follow the separate instructions in
+`.github/skills/xcdl/SKILL.md`.
 
 ## Verbal Questions
 

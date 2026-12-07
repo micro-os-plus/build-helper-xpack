@@ -1,0 +1,20 @@
+# Project Facts for the Skills — µOS++ build helper
+
+This file is owned by the project; it was created once from the
+template `npm-packages-helper/templates/first-time/.claude/skills/project-liquid.md`, and it is never regenerated.
+
+The skills in `.github/skills/` read the facts of the project from
+`.github/skills/project-defaults.md` (generated, with the defaults for
+the organisation and the project) and from this file. Add below, under
+the same heading, only what differs from the default: the text of a
+heading extends the default, or overrides it where the two disagree (a
+heading that says "None", or "Not applicable", removes the default). A
+heading that is absent keeps the default. The headings are: Tests,
+Probes, Generated Files, Files Not to Commit, Review
+Documents, Breaking Changes, Documentation Updates, and Paths
+(see `.github/skills/README.md`).
+
+A skill folder may also have its own `project.md`, for the rules of that
+skill only; it takes precedence over this file.
+
+<!-- TODO: add more content -->

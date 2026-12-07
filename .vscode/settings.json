@@ -53,7 +53,12 @@
   "prettier.configPath": "maintenance/config/.prettierrc.json",
   "prettier.ignorePath": "maintenance/config/.prettierignore",
   //
-  "git.detectSubmodulesLimit": 30,
+  "git.detectSubmodulesLimit": 64,
+  //
+  "scm.repositories.sortOrder": "path",
+  "scm.defaultViewMode": "tree",
+  "scm.defaultViewSortKey": "path",
+  "scm.repositories.visible": 16,
   //
   "cmake.configureOnEdit": false,
   "cmake.ignoreCMakeListsMissing": true,
