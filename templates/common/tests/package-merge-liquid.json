@@ -165,6 +165,9 @@
 {% endif %}
       "@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm": "github:micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack#v1.1.0",
       "@micro-os-plus/device-stm32f411ret6-cubemx": "github:micro-os-plus/device-stm32f411ret6-cubemx-xpack#v1.0.1",
+      "@micro-os-plus/device-stm32h533ret6-cubemx": "github:micro-os-plus/device-stm32h533ret6-cubemx-xpack",
+      "@micro-os-plus/device-stm32f767zit6-cubemx": "github:micro-os-plus/device-stm32f767zit6-cubemx-xpack",
+      "@micro-os-plus/device-stm32h745zit6-cubemx": "github:micro-os-plus/device-stm32h745zit6-cubemx-xpack",
 {% if hasSyntheticPosix and packageScopedName != '@micro-os-plus/micro-os-plus-iii-tests' %}
       "@micro-os-plus/micro-os-plus-iii-tests": "github:micro-os-plus/micro-os-plus-iii-tests#v1.0.2",
 {% endif %}
@@ -538,6 +541,9 @@
         "xpm link @micro-os-plus/micro-os-plus-iii-posix-arch",
         "xpm link @micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm",
         "xpm link @micro-os-plus/device-stm32f411ret6-cubemx",
+        "xpm link @micro-os-plus/device-stm32h533ret6-cubemx",
+        "xpm link @micro-os-plus/device-stm32f767zit6-cubemx",
+        "xpm link @micro-os-plus/device-stm32h745zit6-cubemx",
         "xpm link @micro-os-plus/micro-os-plus-iii-tests",
         "xpm link @xpack-3rd-party/arm-cmsis-core",
         "xpm link @xpack-3rd-party/arm-cmsis-rtos-validator",
