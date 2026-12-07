@@ -44,9 +44,8 @@ that use this one.
 
 ## Generated Files
 
-- The top-level `CMakeLists.txt` and `meson.build` are generated from
-  `xcdl-package.jsonc` with `xpm run xcdl-export`; they are never
-  edited by hand (see the `xcdl` skill).
+- There is no `xcdl-package.jsonc`; the CMake files, if any, are
+  written by hand.
 - The top-level common files, including the skills in
   `.github/skills/` (except `project.md`, the `project.md` files of the
   skill folders, and the skills that belong to this project only), come

@@ -72,9 +72,6 @@ If the user specifies a header, a file, or a folder, review only that
 - the inline and template definitions in its `inlines/` folder;
 - the definitions in `src/`.
 
-The build integration that lists the source files is `xcdl-package.jsonc`;
-the top-level `CMakeLists.txt` and `meson.build` are generated from it.
-
 The test programs in `tests/` are not reviewed, but read them to see
 how the API is used in practice; they also show which cases the
 existing tests cover, and which they do not.
@@ -327,9 +324,7 @@ output, as its evidence.
 - **File layout**: declarations in `include/`, inline and template
   definitions in `include/.../inlines/<name>-inlines.h`, out-of-line
   definitions in `src/<name>.cpp`, one file per header of the same
-  name; every source file registered in `xcdl-package.jsonc`, and the
-  top-level `CMakeLists.txt` and `meson.build` matching the output of
-  `xpm run xcdl-export` (they are never edited by hand).
+  name; every source file listed in the CMake files.
 
 ### 4. Naming and consistency
 

@@ -71,10 +71,6 @@ specifically, with file and line references.
   `include/micro-os-plus/<name>.h`); the internal headers are located
   in a subfolder named after the public header (for example
   `include/micro-os-plus/<name>/`).
-- New source files are registered in `xcdl-package.jsonc`, and the
-  top-level `CMakeLists.txt` and `meson.build` are regenerated from it
-  with `xpm run xcdl-export`; the generated files are not edited by hand
-  (see the `xcdl` skill).
 
 ### Documentation (Doxygen)
 

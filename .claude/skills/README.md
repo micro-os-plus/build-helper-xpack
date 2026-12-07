@@ -68,8 +68,6 @@ explains which is which, and where each kind of rule goes.
 - `github-commit` — prepare a commit, and the closing comment of the
   GitHub issue;
 - `rewrite-bash-to-javascript` — convert a `.sh` script to `.mjs`;
-- `xcdl` — how `xcdl-package.jsonc` generates the CMake and meson
-  files.
 
 ## Where to Put a Rule
 

@@ -80,8 +80,7 @@
       "xpm-link": "xpm link",
       "clang-format": "node maintenance/scripts/clang-format.mjs --ignore \"templates/**\" --skip",
       "cmake-format": "node maintenance/scripts/cmake-format.mjs --ignore \"templates/**\" --skip",
-      "jsonc-format": "node maintenance/scripts/jsonc-format.mjs --ignore \"templates/**\" --skip",
-      "xcdl-export": "node maintenance/scripts/xcdl-export.mjs --ignore \"templates/**\" --skip"
+      "jsonc-format": "node maintenance/scripts/jsonc-format.mjs --ignore \"templates/**\" --skip"
     },
     "buildConfigurations": {}
   },

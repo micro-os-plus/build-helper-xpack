@@ -61,9 +61,8 @@ version is still used).
 ### 1. Functional consistency
 
 Problems that make something fail, or would make it fail.
-- **Build system integration**: the source files listed in
-  `xcdl-package.jsonc`, `CMakeLists.txt`, and `meson.build` match the
-  files in `src/`; the include folders exist.
+- **Build system integration**: the source files and the include
+  folders listed in the CMake files exist.
 - **Editor and debugger configurations** (for example
   `.vscode/launch.json`, `.vscode/tasks.json`): paths, build folder
   names, configuration names, and executable names match the current

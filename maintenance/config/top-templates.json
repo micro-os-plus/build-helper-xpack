@@ -8,7 +8,6 @@
   "clangFormatPatterns": [],
   "cmakeFormatPatterns": [],
   "jsoncFormatPatterns": [],
-  "xcdlExportPatterns": [],
   "githubActionsNodeVersions": [
     "24"
   ],
