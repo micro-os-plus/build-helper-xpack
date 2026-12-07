@@ -49,7 +49,6 @@
   "scripts": {
     "generate-top-commons": "node node_modules/@xpack/npm-packages-helper/maintenance/scripts/generate-top-commons.mjs --micro-os-plus",
     "npm-install": "npm install",
-    "npm-link-helpers": "npm link @xpack/npm-packages-helper @xpack/docusaurus-template-liquid",
     "npm-outdated": "npm outdated",
     "npm-pack": "npm pack",
     "npm-link": "npm link",
@@ -79,17 +78,12 @@
         "xpm run test-cmake"
       ],
       "xpm-link": "xpm link",
-      "clang-format": "node maintenance/scripts/clang-format.mjs",
-      "cmake-format": "node maintenance/scripts/cmake-format.mjs",
-      "jsonc-format": "node maintenance/scripts/jsonc-format.mjs",
-      "xcdl-export": "node maintenance/scripts/xcdl-export.mjs \"xcdl-package.json*\""
+      "clang-format": "node maintenance/scripts/clang-format.mjs --ignore \"templates/**\" --skip",
+      "cmake-format": "node maintenance/scripts/cmake-format.mjs --ignore \"templates/**\" --skip",
+      "jsonc-format": "node maintenance/scripts/jsonc-format.mjs --ignore \"templates/**\" --skip",
+      "xcdl-export": "node maintenance/scripts/xcdl-export.mjs --ignore \"templates/**\" --skip"
     },
     "buildConfigurations": {}
-  },
-  "topConfig": {
-    "descriptiveName": "µOS++ build helper",
-    "permalinkName": "build-helper",
-    "hasTestAll": "false"
   },
   "engines": {
     "node": ">=22.12"

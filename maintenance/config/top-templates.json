@@ -2,6 +2,13 @@
   "descriptiveName": "µOS++ build helper",
   "permalinkName": "build-helper",
   "preferredName": "µOS++ build helper",
+  "scriptsIgnore": [
+    "templates/**"
+  ],
+  "clangFormatPatterns": [],
+  "cmakeFormatPatterns": [],
+  "jsoncFormatPatterns": [],
+  "xcdlExportPatterns": [],
   "githubActionsNodeVersions": [
     "24"
   ],
