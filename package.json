@@ -49,15 +49,18 @@
   "scripts": {
     "generate-top-commons": "node node_modules/@xpack/npm-packages-helper/maintenance/scripts/generate-top-commons.mjs --micro-os-plus",
     "npm-install": "npm install",
+    "npm-link-helper": "npm link @xpack/npm-packages-helper",
     "npm-outdated": "npm outdated",
+    "npm-ci": "npm ci",
     "npm-pack": "npm pack --dry-run",
     "npm-link": "npm link",
     "git-log": "git log --pretty='%cd * %h %s' --date=short",
-    "deep-clean": "del-cli node_modules xpacks package-lock.json *.tgz",
-    "postversion": "git push origin --all && git push origin --tags",
-    "npm-link-helper": "npm link @xpack/npm-packages-helper",
-    "npm-ci": "npm ci",
-    "update-changelog": "node maintenance/scripts/update-changelog.mjs CHANGELOG.md"
+    "clang-format": "node maintenance/scripts/clang-format.mjs --ignore \"templates/**\" --skip",
+    "cmake-format": "node maintenance/scripts/cmake-format.mjs --ignore \"templates/**\" --skip",
+    "jsonc-format": "node maintenance/scripts/jsonc-format.mjs --ignore \"templates/**\" --skip",
+    "update-changelog": "node maintenance/scripts/update-changelog.mjs CHANGELOG.md",
+    "deep-clean": "del-cli node_modules package-lock.json *.tgz",
+    "postversion": "git push origin --all && git push origin --tags"
   },
   "xpack": {
     "minimumXpmRequired": "0.23.2",
@@ -69,17 +72,8 @@
     },
     "properties": {},
     "actions": {
-      "install-ci": [
-        "xpm install"
-      ],
-      "test-cmake": "cmake -S tests -B build/tests-cmake -G Ninja{% if os.platform == 'win32' %} -D CMAKE_MAKE_PROGRAM=ninja.cmd{% endif %} --log-level=VERBOSE",
-      "test-ci": [
-        "xpm run test-cmake"
-      ],
-      "xpm-link": "xpm link",
-      "clang-format": "node maintenance/scripts/clang-format.mjs --ignore \"templates/**\" --skip",
-      "cmake-format": "node maintenance/scripts/cmake-format.mjs --ignore \"templates/**\" --skip",
-      "jsonc-format": "node maintenance/scripts/jsonc-format.mjs --ignore \"templates/**\" --skip"
+      "xpm-install": "xpm install",
+      "xpm-link": "xpm link"
     },
     "buildConfigurations": {}
   },
