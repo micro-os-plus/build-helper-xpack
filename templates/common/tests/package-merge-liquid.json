@@ -189,9 +189,58 @@
       "@xpack-dev-tools/qemu-riscv": "9.2.4-1.1"
     },
 {% endif %}
-{% raw %}
     "properties": {
+      "$configs-boards": [
+        "Template, define configs-boards and select only the platforms in use",
+        "nucleo-f411re",
+        "nucleo-f411re-cubemx",
+        "nucleo-f411re-cubemx-startup",
+        "nucleo-f767zi",
+        "nucleo-f767zi-cubemx",
+        "nucleo-f767zi-cubemx-startup",
+        "nucleo-h533re",
+        "nucleo-h533re-cubemx",
+        "nucleo-h533re-cubemx-startup",
+        "nucleo-h745zi-cm7",
+        "nucleo-h745zi-cm7-cubemx",
+        "nucleo-h745zi-cm7-cubemx-startup",
+        "nucleo-h745zi-cm4",
+        "nucleo-h745zi-cm4-cubemx",
+        "nucleo-h745zi-cm4-cubemx-startup",
+        "raspberry-pi-pico",
+        "raspberry-pi-pico-sdk",
+        "raspberry-pi-pico-2-arm",
+        "raspberry-pi-pico-2-arm-sdk",
+        "raspberry-pi-pico-2-riscv",
+        "raspberry-pi-pico-2-riscv-sdk"
+      ],
+      "$configs-platforms-vectors": {
+        "Template": "define configs-platforms-vectors and select only the boards in use",
+        "nucleo-f411re-cubemx": "stm32f411xe",
+        "nucleo-f767zi-cubemx": "stm32f767xx",
+        "nucleo-h533re-cubemx": "stm32h533xx",
+        "nucleo-h745zi-cm7-cubemx": "stm32h745xx",
+        "nucleo-h745zi-cm4-cubemx": "stm32h745xx"
+      },
+      "$configs-platforms-device-folders": {
+        "Template": "define configs-platforms-device-folders for the vectors platforms whose device folder is not named 'device'",
+        "nucleo-f411re-cubemx": "device-stm32f411re",
+        "nucleo-f767zi-cubemx": "device-stm32f767zi",
+        "nucleo-h533re-cubemx": "device-stm32h533re",
+        "nucleo-h745zi-cm7-cubemx": "device-stm32h745zi",
+        "nucleo-h745zi-cm4-cubemx": "device-stm32h745zi"
+      },
+      "$configs-platforms-vectors-sources": {
+        "Template": "define configs-platforms-vectors-sources for the vectors platforms whose startup file is not in the 'stm32cubemx' sub-folder of the device folder; the path is relative to the tests folder",
+        "nucleo-f411re-cubemx": "xpacks/@micro-os-plus/device-stm32f411ret6-cubemx/stm32cubemx/startup_stm32f411xe.s",
+        "nucleo-f767zi-cubemx": "xpacks/@micro-os-plus/device-stm32f767zit6-cubemx/stm32cubemx/startup_stm32f767xx.s",
+        "nucleo-h533re-cubemx": "xpacks/@micro-os-plus/device-stm32h533ret6-cubemx/stm32cubemx/startup_stm32h533xx.s",
+        "nucleo-h745zi-cm7-cubemx": "xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM7/Core/Startup/startup_stm32h745xx_CM7.s",
+        "nucleo-h745zi-cm4-cubemx": "xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM4/Core/Startup/startup_stm32h745xx_CM4.s"
+      },
+      "$comment": "vvv generated vvv",
       "buildVerbose": "false",
+{% raw %}
       "buildFolderRelativePath": "{{ 'build' | path_join: configuration.name | to_filename | downcase }}",
       "buildFolderRelativePathPosix": "{{ 'build' | path_posix_join: configuration.name | downcase }}",
       "commandClearBuildFolder": "node scripts/clear-build-folder.mjs {{ properties.buildFolderRelativePathPosix }}",
@@ -216,13 +265,13 @@
       "commandXcdlBuild": "echo xcdl build -C {{ properties.buildFolderRelativePathPosix }}{% if properties.buildVerbose == 'true' %} --verbose{% endif %}",
       "commandXcdlClean": "echo xcdl build -C {{ properties.buildFolderRelativePathPosix }} --target clean",
       "commandXcdlPerformTests": "echo xcdl test -C {{ properties.buildFolderRelativePathPosix }} --verbose"{% endraw %}{% endif %}{% raw %},
-      "configs-ci-non-darwin": [
-        "synthetic-posix-cmake-gcc"
-      ],
-{% endraw %}
+ {% endraw %}
       "configs-ci-native": [
         "synthetic-posix-cmake-clang"{% if testsConfig.skipMeson == false %},
         "synthetic-posix-meson-clang"{% endif %}
+      ],
+      "configs-ci-non-darwin": [
+        "synthetic-posix-cmake-gcc"
       ],
       "configs-ci": [
         "qemu-cortex-m0-cmake-gcc",
@@ -250,54 +299,6 @@
         "qemu-riscv-rv64imafdc-cmake-gcc"{% endif %}
       ],
 {% raw %}
-      "$configs-boards": [
-        "Template, define configs-boards and select only the platforms in use",
-        "nucleo-f411re",
-        "nucleo-f411re-cubemx",
-        "nucleo-f411re-cubemx-startup",
-        "nucleo-f767zi",
-        "nucleo-f767zi-cubemx",
-        "nucleo-f767zi-cubemx-startup",
-        "nucleo-h745zi-cm7",
-        "nucleo-h745zi-cm7-cubemx",
-        "nucleo-h745zi-cm7-cubemx-startup",
-        "nucleo-h745zi-cm4",
-        "nucleo-h745zi-cm4-cubemx",
-        "nucleo-h745zi-cm4-cubemx-startup",
-        "nucleo-h533re",
-        "nucleo-h533re-cubemx",
-        "nucleo-h533re-cubemx-startup",
-        "raspberry-pi-pico",
-        "raspberry-pi-pico-sdk",
-        "raspberry-pi-pico-2-arm",
-        "raspberry-pi-pico-2-arm-sdk",
-        "raspberry-pi-pico-2-riscv",
-        "raspberry-pi-pico-2-riscv-sdk"
-      ],
-      "$configs-platforms-vectors": {
-        "Template": "define configs-platforms-vectors and select only the boards in use",
-        "nucleo-f411re-cubemx": "stm32f411xe",
-        "nucleo-f767zi-cubemx": "stm32f767xx",
-        "nucleo-h745zi-cm7-cubemx": "stm32h745xx",
-        "nucleo-h745zi-cm4-cubemx": "stm32h745xx",
-        "nucleo-h533re-cubemx": "stm32h533xx"
-      },
-      "$configs-platforms-device-folders": {
-        "Template": "define configs-platforms-device-folders for the vectors platforms whose device folder is not named 'device'",
-        "nucleo-f411re-cubemx": "device-stm32f411re",
-        "nucleo-f767zi-cubemx": "device-stm32f767zi",
-        "nucleo-h745zi-cm7-cubemx": "device-stm32h745zi",
-        "nucleo-h745zi-cm4-cubemx": "device-stm32h745zi",
-        "nucleo-h533re-cubemx": "device-stm32h533re"
-      },
-      "$configs-platforms-vectors-sources": {
-        "Template": "define configs-platforms-vectors-sources for the vectors platforms whose startup file is not in the 'stm32cubemx' sub-folder of the device folder; the path is relative to the tests folder",
-        "nucleo-f411re-cubemx": "xpacks/@micro-os-plus/device-stm32f411ret6-cubemx/stm32cubemx/startup_stm32f411xe.s",
-        "nucleo-f767zi-cubemx": "xpacks/@micro-os-plus/device-stm32f767zit6-cubemx/stm32cubemx/startup_stm32f767xx.s",
-        "nucleo-h745zi-cm7-cubemx": "xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM7/Core/Startup/startup_stm32h745xx_CM7.s",
-        "nucleo-h745zi-cm4-cubemx": "xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM4/Core/Startup/startup_stm32h745xx_CM4.s",
-        "nucleo-h533re-cubemx": "xpacks/@micro-os-plus/device-stm32h533ret6-cubemx/stm32cubemx/startup_stm32h533xx.s"
-      },
       "configs-platforms-vectors-names": [
         "{{ properties.configs-platforms-vectors | keys | join_lines }}"
       ],
@@ -1133,6 +1134,37 @@
       "clean-nucleo-f767zi-cubemx-startup-cmake-gcc": [
         "xpm run clean --config nucleo-f767zi-cubemx-startup-cmake-gcc-debug --ignore-errors",
         "xpm run clean --config nucleo-f767zi-cubemx-startup-cmake-gcc-release --ignore-errors"
+      ],
+{% endraw %}
+{% endif %}
+{% if testsConfig.platforms contains 'nucleo-h745zi' %}
+{% raw %}
+      "clear-nucleo-h745zi-cmake-gcc": [
+        "xpm run clear --config nucleo-h745zi-cmake-gcc-debug --ignore-errors",
+        "xpm run clear --config nucleo-h745zi-cmake-gcc-release --ignore-errors"
+      ],
+      "install-nucleo-h745zi-cmake-gcc": [
+        "xpm install --config nucleo-h745zi-cmake-gcc-debug",
+        "xpm install --config nucleo-h745zi-cmake-gcc-release"
+      ],
+      "build-nucleo-h745zi-cmake-gcc": [
+        "xpm run setup --config nucleo-h745zi-cmake-gcc-debug",
+        "xpm run build --config nucleo-h745zi-cmake-gcc-debug",
+        "xpm run setup --config nucleo-h745zi-cmake-gcc-release",
+        "xpm run build --config nucleo-h745zi-cmake-gcc-release"
+      ],
+      "test-nucleo-h745zi-cmake-gcc": [
+        "xpm run setup --config nucleo-h745zi-cmake-gcc-debug",
+        "xpm run build --config nucleo-h745zi-cmake-gcc-debug",
+        "xpm run test --config nucleo-h745zi-cmake-gcc-debug",
+        "xpm run setup --config nucleo-h745zi-cmake-gcc-release",
+        "xpm run build --config nucleo-h745zi-cmake-gcc-release",
+        "xpm run test --config nucleo-h745zi-cmake-gcc-release",
+        "{% if os.platform == 'darwin' %}say done{% endif %}"
+      ],
+      "clean-nucleo-h745zi-cmake-gcc": [
+        "xpm run clean --config nucleo-h745zi-cmake-gcc-debug --ignore-errors",
+        "xpm run clean --config nucleo-h745zi-cmake-gcc-release --ignore-errors"
       ],
 {% endraw %}
 {% endif %}
@@ -2958,6 +2990,22 @@
         }
       },
 {% endif %}
+{% if testsConfig.platforms contains 'nucleo-h745zi' %}
+      "nucleo-h745zi-cmake-gcc-debug": {
+        "inherits": [
+          "short-win-paths-properties",
+          "cmake-cross-actions",
+          "cortexm-actions",
+          "cross-arm-none-eabi-gcc-dependencies"
+        ],
+        "properties": {
+          "buildType": "Debug",
+          "platformName": "nucleo-h745zi",
+          "shortConfigurationName": "n745cgd",
+          "toolchainFileName": "arm-none-eabi-gcc.cmake"
+        }
+      },
+{% endif %}
 {% if testsConfig.platforms contains 'nucleo-h745zi-cm4' %}
       "nucleo-h745zi-cm4-cmake-gcc-debug": {
         "inherits": [
@@ -2971,6 +3019,17 @@
           "platformName": "nucleo-h745zi-cm4",
           "shortConfigurationName": "n745m4cgd",
           "toolchainFileName": "arm-none-eabi-gcc.cmake"
+        }
+      },
+{% endif %}
+{% if testsConfig.platforms contains 'nucleo-h745zi' %}
+      "nucleo-h745zi-cmake-gcc-release": {
+        "inherits": [
+          "nucleo-h745zi-cmake-gcc-debug"
+        ],
+        "properties": {
+          "buildType": "MinSizeRel",
+          "shortConfigurationName": "n745cgr"
         }
       },
 {% endif %}
