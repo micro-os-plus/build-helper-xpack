@@ -16,14 +16,17 @@
 
 #include "micro-os-plus/platform.h"
 #include "micro-os-plus/startup.h"
+#include "micro-os-plus/stm32h745zi/system-clock.h"
 #include "micro-os-plus/diag/trace.h"
 
 // ----------------------------------------------------------------------------
 
 // The onboard green LED, used to signal general board activity.
 // `micro_os_plus_startup_initialise_hardware_hook()` below already
-// calls the CubeMX-generated `cubemx_main()`, which brings up the
-// clocks and configures the LD1 pin, so there is no
+// calls the CubeMX-generated `cubemx_main()`, which configures the LD1
+// pin; the CubeMX project of the Cortex-M4 core has no clock configuration
+// (the Cortex-M7 core does it), so the clock tree is configured there by
+// `device::system_clock`, before it, and there is no
 // `initialise_hardware_early_hook` here.
 platform::led_green activity_led;
 
@@ -44,6 +47,14 @@ cubemx_main (void);
 int
 micro_os_plus_startup_initialise_hardware_hook (void)
 {
+  // The Cortex-M7 core stays halted in the tests, so configure the shared
+  // clock tree here (200 MHz AHB, the maximum of the Cortex-M4 core), before
+  // `HAL_Init()`, called by `cubemx_main()`, uses `SystemCoreClock` to set up
+  // the SysTick timer. The configuration is skipped when the Cortex-M7 core
+  // has already done it.
+  device::system_clock system_clock;
+  SystemCoreClock = system_clock.initialise ();
+
   cubemx_main ();
 
   micro_os_plus::trace::printf ("SystemCoreClock: %lu Hz\n", SystemCoreClock);

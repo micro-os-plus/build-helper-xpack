@@ -37,7 +37,7 @@ target_include_directories (
 
 target_sources (
   micro-os-plus-device-stm32h745zi-interface
-  INTERFACE "src/vectors-stm32h745xx.c"
+  INTERFACE "src/vectors-stm32h745xx.c" "src/system-clock.cpp"
 )
 
 target_compile_options (

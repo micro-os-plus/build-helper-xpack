@@ -27,14 +27,15 @@
 
 namespace device
 {
-  // Driver reading back the STM32H745 system clock configuration, for the
+  // Driver configuring and reading back the STM32H745 system clock, for the
   // Cortex-M4 core; implemented directly on the CMSIS `RCC` register
   // struct (no HAL calls).
   //
   // The supply, the voltage scaling, the oscillators, the PLLs, and the bus
-  // dividers are shared by both cores, and are configured by the Cortex-M7
-  // core (see the nucleo-h745zi-cm7 platform), which then releases the
-  // Cortex-M4 core.
+  // dividers are shared by both cores. The Cortex-M4 core uses the AHB
+  // clock, 200 MHz at most; when the Cortex-M7 core is halted, as in the
+  // tests, initialise() configures them, with the same sequence as the
+  // Cortex-M7 core (see the nucleo-h745zi-cm7 platform).
   class system_clock
   {
   public:
@@ -47,8 +48,9 @@ namespace device
 
     ~system_clock () = default;
 
-    // Nothing to configure; returns the CPU clock frequency (the AHB
-    // clock), in Hz, as set by the Cortex-M7 core.
+    // Configure the clock tree (HSE bypass, PLL1, 200 MHz AHB), unless the
+    // Cortex-M7 core has already switched SYSCLK to PLL1; returns the CPU
+    // clock frequency (the AHB clock), in Hz.
     std::uint32_t
     initialise (void);
 

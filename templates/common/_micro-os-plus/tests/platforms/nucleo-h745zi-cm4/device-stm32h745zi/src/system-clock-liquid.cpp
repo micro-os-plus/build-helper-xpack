@@ -14,6 +14,8 @@
 
 // ----------------------------------------------------------------------------
 
+#include "micro-os-plus/stm32h745zi/system-clock.h"
+
 #include "micro-os-plus/device.h"
 
 // ----------------------------------------------------------------------------
@@ -33,6 +35,16 @@ namespace device
   // PH0/OSC_IN (HSE, external clock, bypass mode).
   static constexpr std::uint32_t hse_hz = 8'000'000;
 
+  // PLL1, as configured by the nucleo-h745zi-cm7 platform: 8 MHz / 4 = 2 MHz
+  // VCO input * 400 = 800 MHz VCO (wide range) / 2 = 400 MHz SYSCLK. The
+  // AHB clock, which is the clock of the Cortex-M4 core, is the SYSCLK
+  // divided by 2, 200 MHz, the maximum of the Cortex-M4 core.
+  static constexpr std::uint32_t pll_m = 4;
+  static constexpr std::uint32_t pll_n = 400;
+  static constexpr std::uint32_t pll_p = 2;
+  static constexpr std::uint32_t pll_q = 2;
+  static constexpr std::uint32_t pll_r = 2;
+
   // Nominal frequencies of the internal oscillators (HSI before its
   // divider, CSI).
   static constexpr std::uint32_t hsi_hz = 64'000'000;
@@ -41,10 +53,95 @@ namespace device
   std::uint32_t
   system_clock::initialise (void)
   {
-    // The Cortex-M7 core configures the supply, the voltage scaling, the
-    // oscillators, the PLLs, and the bus dividers, which are shared by
-    // both cores, and only then releases the Cortex-M4 core; there is
-    // nothing to configure here, only to read back.
+    // The supply, the voltage scaling, the oscillators, the PLLs, and the
+    // bus dividers are shared by both cores. When the Cortex-M7 core has
+    // already switched SYSCLK to PLL1, there is nothing to configure, only
+    // to read back; otherwise, for example when the Cortex-M7 core is
+    // halted, as in the tests, configure them here, with the same sequence
+    // as the Cortex-M7 core (a core must not run this while the other one
+    // runs from the clock being reconfigured, which the check above
+    // avoids).
+    if ((RCC->CFGR & RCC_CFGR_SWS_Msk) == RCC_CFGR_SWS_PLL1)
+      {
+        return clock_get_frequency_hz ();
+      }
+
+    // Supply configuration: the Nucleo-H745ZI-Q board feeds the core
+    // domains directly from the SMPS (`PWR_DIRECT_SMPS_SUPPLY`, as in the
+    // CubeMX project). The supply configuration can be written only once
+    // after power up.
+    PWR->CR3 = (PWR->CR3
+                & ~(PWR_CR3_SMPSLEVEL | PWR_CR3_SMPSEXTHP | PWR_CR3_SMPSEN
+                    | PWR_CR3_LDOEN | PWR_CR3_BYPASS))
+               | PWR_CR3_SMPSEN;
+    while (!(PWR->CSR1 & PWR_CSR1_ACTVOSRDY))
+      {
+        // Busy wait for the supply configuration to be applied.
+      }
+
+    // Select voltage scale 1 (required for the 400 MHz SYSCLK of the PLL, of which the
+    // Cortex-M4 core uses the half, the 200 MHz AHB clock) and wait
+    // for the regulator to settle.
+    PWR->D3CR = (PWR->D3CR & ~PWR_D3CR_VOS_Msk) | PWR_D3CR_VOS;
+    while (!(PWR->D3CR & PWR_D3CR_VOSRDY))
+      {
+        // Busy wait for the voltage scaling to be ready.
+      }
+
+    // Bring up HSE in bypass mode (an external clock signal is being
+    // fed in, not a resonator); HSEBYP may only be written while
+    // HSEON is cleared, which it already is, at reset.
+    RCC->CR |= RCC_CR_HSEBYP;
+    RCC->CR |= RCC_CR_HSEON;
+    while (!(RCC->CR & RCC_CR_HSERDY))
+      {
+        // Busy wait for HSE to stabilise (or, if the clock signal is
+        // not actually present on this board, forever).
+      }
+
+    // Configure PLL1, sourced from HSE: input divider, then multiplier
+    // and output dividers. DIVx fields hold the value minus 1.
+    RCC->PLLCKSELR
+        = (RCC->PLLCKSELR & ~(RCC_PLLCKSELR_PLLSRC_Msk | RCC_PLLCKSELR_DIVM1_Msk))
+          | RCC_PLLCKSELR_PLLSRC_HSE | (pll_m << RCC_PLLCKSELR_DIVM1_Pos);
+
+    // VCO input range 2-4 MHz, wide VCO range (192-836 MHz), no
+    // fractional part, only the DIVP1 output enabled.
+    RCC->PLLCFGR
+        = (RCC->PLLCFGR
+           & ~(RCC_PLLCFGR_PLL1RGE_Msk | RCC_PLLCFGR_PLL1VCOSEL_Msk
+               | RCC_PLLCFGR_PLL1FRACEN_Msk))
+          | RCC_PLLCFGR_PLL1RGE_1 | RCC_PLLCFGR_DIVP1EN;
+
+    RCC->PLL1DIVR = ((pll_n - 1) << RCC_PLL1DIVR_N1_Pos)
+                    | ((pll_p - 1) << RCC_PLL1DIVR_P1_Pos)
+                    | ((pll_q - 1) << RCC_PLL1DIVR_Q1_Pos)
+                    | ((pll_r - 1) << RCC_PLL1DIVR_R1_Pos);
+
+    RCC->CR |= RCC_CR_PLL1ON;
+    while (!(RCC->CR & RCC_CR_PLL1RDY))
+      {
+        // Busy wait for PLL1 to lock.
+      }
+
+    // Raise the flash latency for the target AXI frequency (200 MHz,
+    // voltage scale 1) before switching to it below.
+    FLASH->ACR = FLASH_ACR_LATENCY_2WS | FLASH_ACR_WRHIGHFREQ_1;
+
+    // SYSCLK/CPU undivided (400 MHz); AHB (HCLK) and all the APBs
+    // divided by 2 (200 MHz and 100 MHz).
+    RCC->D1CFGR = RCC_D1CFGR_D1CPRE_DIV1 | RCC_D1CFGR_HPRE_DIV2
+                  | RCC_D1CFGR_D1PPRE_DIV2;
+    RCC->D2CFGR = RCC_D2CFGR_D2PPRE1_DIV2 | RCC_D2CFGR_D2PPRE2_DIV2;
+    RCC->D3CFGR = RCC_D3CFGR_D3PPRE_DIV2;
+
+    // Switch SYSCLK to PLL1.
+    RCC->CFGR = (RCC->CFGR & ~RCC_CFGR_SW_Msk) | RCC_CFGR_SW_PLL1;
+    while ((RCC->CFGR & RCC_CFGR_SWS_Msk) != RCC_CFGR_SWS_PLL1)
+      {
+        // Busy wait for the glitchless mux to settle on PLL1.
+      }
+
     return clock_get_frequency_hz ();
   }
 
@@ -71,7 +168,7 @@ namespace device
       case RCC_CFGR_SWS_PLL1:
         {
           // Assumes PLL1 is fed from HSE, as programmed by the
-          // Cortex-M7 core.
+          // Cortex-M7 core, or by initialise().
           std::uint32_t m = (RCC->PLLCKSELR & RCC_PLLCKSELR_DIVM1_Msk)
                             >> RCC_PLLCKSELR_DIVM1_Pos;
           std::uint32_t n

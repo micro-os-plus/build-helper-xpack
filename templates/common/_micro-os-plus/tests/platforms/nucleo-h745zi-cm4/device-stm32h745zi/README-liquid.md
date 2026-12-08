@@ -37,11 +37,12 @@ and adds the sources below.
 ## `system-clock.cpp`
 
 `device::system_clock` (declared in
-`include/micro-os-plus/stm32h745zi/system-clock.h`), reading back the clock
-configuration (the AHB clock, which is the clock of the Cortex-M4 core). The
-configuration itself is done by the Cortex-M7 core; see the
-nucleo-h745zi-cm7 platform. See `src/hooks.cpp` for where it is
-instantiated and called.
+`include/micro-os-plus/stm32h745zi/system-clock.h`), configuring the clock
+tree (HSE bypass, PLL1 at 400 MHz, and the AHB clock at 200 MHz, which is the
+clock of the Cortex-M4 core), with the same sequence as the Cortex-M7 core
+(see the nucleo-h745zi-cm7 platform), and reading it back. The configuration
+is skipped when the Cortex-M7 core has already switched SYSCLK to PLL1. See
+`src/hooks.cpp` for where it is instantiated and called.
 
 ## `vectors-stm32h745xx.c`
 
