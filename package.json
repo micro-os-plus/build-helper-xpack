@@ -57,8 +57,7 @@
     "postversion": "git push origin --all && git push origin --tags",
     "npm-link-helper": "npm link @xpack/npm-packages-helper",
     "npm-ci": "npm ci",
-    "update-changelog": "node maintenance/scripts/update-changelog.mjs CHANGELOG.md",
-    "git-pull-helper": "git -C ${HOME}/Work/micro-os-plus/build-helper-xpack.git pull"
+    "update-changelog": "node maintenance/scripts/update-changelog.mjs CHANGELOG.md"
   },
   "xpack": {
     "minimumXpmRequired": "0.23.2",
