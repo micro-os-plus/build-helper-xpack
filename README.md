@@ -1,170 +1,148 @@
-[![GitHub package.json version](https://img.shields.io/github/package-json/v/micro-os-plus/build-helper-xpack)](https://github.com/micro-os-plus/build-helper-xpack/blob/xpack/package.json)
+[![GitHub package.json version](https://img.shields.io/github/package-json/v/micro-os-plus/build-helper-xpack)](https://github.com/micro-os-plus/build-helper-xpack/blob/master/package.json)
 [![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/micro-os-plus/build-helper-xpack)](https://github.com/micro-os-plus/build-helper-xpack/tags/)
 [![npm (scoped)](https://img.shields.io/npm/v/@micro-os-plus/build-helper.svg?color=blue)](https://www.npmjs.com/package/@micro-os-plus/build-helper/)
-[![license](https://img.shields.io/github/license/micro-os-plus/build-helper-xpack)](https://github.com/micro-os-plus/build-helper-xpack/blob/xpack/LICENSE)
-[![CI on Push](https://github.com/micro-os-plus/build-helper-xpack/actions/workflows/ci.yml/badge.svg)](https://github.com/micro-os-plus/build-helper-xpack/actions/workflows/ci.yml)
+[![license](https://img.shields.io/github/license/micro-os-plus/build-helper-xpack)](https://github.com/micro-os-plus/build-helper-xpack/blob/master/LICENSE)
+[![Test on Push](https://github.com/micro-os-plus/build-helper-xpack/actions/workflows/test-ci.yml/badge.svg)](https://github.com/micro-os-plus/build-helper-xpack/actions/workflows/test-ci.yml)
 
-# A source code project with files to help µOS++ builds
+# The µOS++ build helper
 
-This project provides various support files to be included during builds.
+This project generates the `tests` folders of the µOS++ projects, from
+Liquid templates, so that all the projects share the same test
+platforms, CMake configurations, scripts, and `xpm` actions.
+
+It is a development tool, addressed to those who maintain the µOS++
+subprojects (the RTOS, the architecture ports, the devices, and µTest++).
+Applications that use µOS++ do not need it, and do not depend on it.
 
 The project is hosted on GitHub as
 [micro-os-plus/build-helper-xpack](https://github.com/micro-os-plus/build-helper-xpack).
 
-## Maintainer info
+For the release procedure, see the
+[README-MAINTAINER](maintenance/docs/README-MAINTAINER.md) file.
 
-This page is addressed to developers who plan to include this source
-library into their own projects.
+## What it generates
 
-For maintainer info, please see the
-[README-MAINTAINER](maintainer/docs/README-MAINTAINER.md) file.
+The generator renders the files under `templates/` into the `tests` folder
+of the project that runs it:
 
-## Install
+- `templates/common/tests/`: the files common to all projects, such as
+  `CMakeLists.txt`, the CMake helpers, the scripts, and the
+  `package.json` of the tests (merged with the existing one);
+- `templates/common/_micro-os-plus/tests/` and
+  `templates/common/_micro-os-plus-iii/tests/`: the files specific to each
+  kind of project, mainly the platforms (`tests/platforms/<name>`), with
+  their startup code, device libraries, and linker scripts;
+- `templates/first-time/`: the files created only the first time, which
+  the project is then free to edit;
+- `templates/partials/`: the fragments included by the other templates.
 
-This project can be integrated into another project
-in the traditional way,
-by either copying the relevant files into the target project, or by linking
-the entire project as a Git submodule.
+The generated files carry a `DO NOT EDIT!` notice that names the template;
+a problem in such a file is fixed in the template, here, and the file is
+regenerated, never edited in place.
 
-However, the workflow can be further automated and the most convenient way is
-to **add it as a dependency** to the project via **xpm**.
+The two kinds of project are selected by the option given to the
+generator:
 
-### Install with xpm/npm
+| Option                | Templates            | Used by                                                              |
+| --------------------- | -------------------- | -------------------------------------------------------------------- |
+| `--micro-os-plus`     | `_micro-os-plus`     | the projects shared by µOS++ IIIe and the future µOS++ IVe (µTest++) |
+| `--micro-os-plus-iii` | `_micro-os-plus-iii` | the µOS++ IIIe projects (the RTOS)                                   |
 
-Along with the source files, this project also includes a
-`package.json` file with the metadata that allows it to be identified as an
-**xpm/npm** package so that it can be directly installed from GitHub or
-from the [npmjs.com](https://www.npmjs.com) registry as
-[`@micro-os-plus/build-helper`](https://www.npmjs.com/package/@micro-os-plus/build-helper).
+## Usage
 
-#### Prerequisites
+The helper is not installed in the projects; it is cloned once, and linked
+into the `tests` folder of each project that uses it.
 
-A recent [xpm](https://xpack.github.io/xpm/),
-which is a portable [Node.js](https://nodejs.org/) command line application
-that complements [npm](https://docs.npmjs.com)
-with several extra features specific to
-**C/C++ projects**.
-
-It is recommended to update to the latest version with:
-
-```sh
-npm install --global xpm@latest
-```
-
-For details please follow the instructions in the
-[xPack install](https://xpack.github.io/install/) page.
-
-Warning: Be sure **xpm** is not installed with administrative/root rights.
-
-#### xpm
-
-This project can be installed as a package from the
-`npmjs.com` registry with:
+Clone the repository, and link it to the central xPack store and to the npm
+global folder (the generator also needs
+[npm-packages-helper](https://github.com/xpack/npm-packages-helper), linked
+the same way):
 
 ```sh
-cd my-project
-xpm init # Add a package.json if not already present
-
-xpm install @micro-os-plus/build-helper@latest
-
-ls -l xpacks/@micro-os-plus/build-helper
+git clone https://github.com/micro-os-plus/build-helper-xpack.git \
+  ~/Work/micro-os-plus/build-helper-xpack.git
+(cd ~/Work/micro-os-plus/build-helper-xpack.git; npm install; npm link)
 ```
 
-Note: On Windows use `dir` and back-slashes.
-
-#### npm
-
-The package can also be installed with [npm](https://docs.npmjs.com)
-or related, but the content will end in the `node_modules` folder,
-along with JavaScript code;
-therefore it is recommended to install C/C++ packages via **xpm**.
-
-### Add as a Git submodule
-
-If, for any reason, xpm/npm are not available, it is always possible
-to manually copy the relevant files into the target
-project. However, this will need extra maintenance to keep the
-project up to date.
-
-A more convenient
-solution is to link the entire project as a **Git submodule**,
-for example below an `xpacks` folder:
+In the `tests` folder of the project, link the helpers, and run the
+generator, through the `package.json` scripts of the project:
 
 ```sh
-cd my-project
-git init # Unless already a Git project
-mkdir -p xpacks
-
-git submodule add https://github.com/micro-os-plus/build-helper-xpack.git \
-  xpacks/@micro-os-plus/build-helper
+npm run npm-link-helpers
+npm run generate-tests-commons
 ```
 
-## Branches
+The `generate-tests-commons` script of a project runs
+`maintenance/scripts/generate-tests-commons.mjs` with the option of its kind,
+for example:
 
-Apart from the unused `master` branch, there are two active branches:
+```json
+"generate-tests-commons": "node node_modules/@micro-os-plus/build-helper/maintenance/scripts/generate-tests-commons.mjs --micro-os-plus-iii"
+```
 
-- `xpack`, with the latest stable version (default)
-- ``, with the current development version
-
-All development is done in the `` branch, and contributions via
-Pull Requests should be directed to this branch.
-
-When new releases are published, the `` branch is merged
-into `xpack`.
+The generator reads the configuration of the project from
+`tests/config/tests-templates.json` (or from the `testsConfig` property of
+`tests/package.json`), which selects the boards and the optional parts
+(`boards`, `boardConfigurations`, `hasUnitCommon`, `hasFootprintBenchmarks`,
+`skipMeson`, and `skipXcdl`). To preview the changes without writing the
+files, add the `--dry-run` option.
 
 ## Developer info
 
-### Overview
+- the templates are in `templates/`;
+- the generator and the formatters are in `maintenance/scripts/`; the
+  formatter actions of `package.json` skip `templates/`, since the
+  templates are not valid source files before they are rendered;
+- the folders `cmake/`, `dev-scripts/`, `doxygen/`, and `vscode/` hold
+  older material, used by other projects, which is not part of the
+  generated tests;
+- the project is tested by `xpm run test-ci`, which configures the
+  CMake project in `tests/`.
 
-The xPack Build Framework is neutral to the actual system build generator
-used.
+After a change to a template, regenerate the `tests` folder of at least one
+project of each kind, build it, and check the result with the tests of that
+project, before committing; then regenerate the other projects.
 
-Currently all µOS++ source libraries support both **CMake** and **meson**,
-and an internal `xcdl` builder is planned.
+## Branches
 
-### Build & integration info
-
-TBD
-
-### Known problems
-
-- none
-
-### Examples
-
-TBD
-
-### Toolchains
-
-µOS++ sources should comply with **C++ 20** and **C 11**
-
-- GCC: `-std=c++-20` or `-std=c11`
-- clang: `-std=c++-20` or `-std=c11`
-
-It should be possible to compile them with:
-
-- GCC 8 or newer (https://gcc.gnu.org/projects/cxx-status.html)
-- LLVM clang 7 or newer (https://clang.llvm.org/cxx_status.html)
-
-The recommended versions are GCC 12, AppleClang 15.
+All the development is done in the `master` branch.
 
 ## Change log - incompatible changes
 
 According to [semver](https://semver.org) rules:
 
 > Major version X (X.y.z | X > 0) MUST be incremented if any
-backwards incompatible changes are introduced to the public API.
+> backwards incompatible changes are introduced to the public API.
+
+For this project, the public API is the set of files that the generator
+writes in the `tests` folder of a project, and the options that it accepts.
 
 The incompatible changes, in reverse chronological order,
 are:
 
+- v6.x: the test platforms of the STM32CubeMX devices use
+  the `@micro-os-plus/device-stm32*-cubemx` xPacks, instead of their own
+  copies of the CubeMX code; the generated `package.json` files no longer
+  have the `git-pull-helper` script
+- v5.x: add the `--micro-os-plus-iii` option and the µOS++ IIIe templates;
+  the generated tests use the µOS++ IIIe tests and devices xPacks; remove
+  the `xcdl-export` script and the `CMakeLists-rawliquid.txt` and
+  `meson-rawliquid.build` templates from the generated tests
+- v4.x: the generator is a Node.js script (`generate-tests-commons.mjs`),
+  instead of the bash script; the platform build files are generated from
+  the common templates
+- v3.x: the support code (the CMake and Meson helpers and toolchain files)
+  moved from this project into the templates, and is generated in the `tests`
+  folder of each project
 - v2.x: add `xpack_` prefix
 - v1.x: initial version
+
+The complete list of changes, including the compatible ones, with the commits
+that made them, is in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
 Unless otherwise stated, the content is released under the terms of the
-[MIT License](https://opensource.org/licenses/mit)
-,
+[MIT License](https://opensource.org/licenses/mit),
 with all rights reserved to
 [Liviu Ionescu](https://github.com/ilg-ul).

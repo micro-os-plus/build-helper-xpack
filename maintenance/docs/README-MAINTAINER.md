@@ -1,4 +1,4 @@
-[![license](https://img.shields.io/github/license/micro-os-plus/build-helper-xpack)](https://github.com/micro-os-plus/build-helper-xpack/blob/xpack/LICENSE)
+[![license](https://img.shields.io/github/license/micro-os-plus/build-helper-xpack)](https://github.com/micro-os-plus/build-helper-xpack/blob/master/LICENSE)
 [![GitHub issues](https://img.shields.io/github/issues/micro-os-plus/build-helper-xpack.svg)](https://github.com/micro-os-plus/build-helper-xpack/issues/)
 [![GitHub pulls](https://img.shields.io/github/issues-pr/micro-os-plus/build-helper-xpack.svg)](https://github.com/micro-os-plus/build-helper-xpack/pulls)
 
@@ -10,24 +10,13 @@ The project is hosted on GitHub:
 
 - <https://github.com/micro-os-plus/build-helper-xpack.git>
 
-To clone the stable branch (`xpack`), run the following commands in a
-terminal (on Windows use the _Git Bash_ console):
+All the development is done in the `master` branch. To clone it, run the
+following commands in a terminal (on Windows use the _Git Bash_ console):
 
 ```sh
 rm -rf ~/Work/micro-os-plus/build-helper-xpack.git && \
 mkdir -p ~/Work/micro-os-plus && \
 git clone \
-  https://github.com/micro-os-plus/build-helper-xpack.git \
-  ~/Work/micro-os-plus/build-helper-xpack.git
-```
-
-For development purposes, clone the development branch (`xpack-development`):
-
-```sh
-rm -rf ~/Work/micro-os-plus/build-helper-xpack.git && \
-mkdir -p ~/Work/micro-os-plus && \
-git clone \
-  --branch xpack-development \
   https://github.com/micro-os-plus/build-helper-xpack.git \
   ~/Work/micro-os-plus/build-helper-xpack.git
 ```
@@ -43,6 +32,17 @@ xpm link -C ~/Work/micro-os-plus/build-helper-xpack.git
 A recent [xpm](https://xpack.github.io/xpm/), which is a portable
 [Node.js](https://nodejs.org/) command line application.
 
+## Generated files
+
+Some of the files of this project are generated from the templates of
+`npm-packages-helper`; do not edit them. How to link the helper and
+regenerate them is described in
+[`README-TOP-COMMONS.md`](README-TOP-COMMONS.md).
+
+Do not confuse them with the templates of this project, in `templates/`,
+which are rendered by this project into the `tests` folders of other
+projects, as described in the top [`README.md`](../../README.md).
+
 ## How to make new releases
 
 ### Release schedule
@@ -51,18 +51,23 @@ There are no fixed releases.
 
 ### Check Git
 
-In the `micro-os-plus/build-helper` Git repo:
+In the `micro-os-plus/build-helper-xpack` Git repo:
 
-- switch to the `xpack-development` branch
-- if necessary, rebase `xpack-development` on top of the `xpack` branch
+- switch to the `master` branch
+- check that there are no uncommitted changes, and that the branch is up to
+  date with `origin`
 
 No need to add a tag here, it'll be added when the release is created.
 
 ### Increase the version
 
-Update the`package.json` file; add an extra field in the
-pre-release field, and initially also add `.pre`,
-for example `4.0.0-pre`.
+Update the `package.json` file: set the version of the next release, with
+the `-pre` suffix, for example `6.0.0-pre`; the final version is set later,
+by `npm version` (see below).
+
+A major version is required when the generated files are no longer
+compatible with the projects that use them (see "Change log - incompatible
+changes" in the top `README.md`).
 
 ### Fix possible open issues
 
@@ -70,22 +75,42 @@ Check GitHub issues and pull requests:
 
 - <https://github.com/micro-os-plus/build-helper-xpack/issues/>
 
-and fix them; assign them to a milestone (like `4.0.0`).
+and fix them; assign them to a milestone (like `6.0.0`).
 
-### Update `README-MAINTAINER.md`
+### Test
+
+Test the templates, before the release:
+
+- run `xpm run install-ci` and `xpm run test-ci`, which configure the CMake
+  project in `tests/`
+- link the helper into at least one project of each kind (the RTOS tests,
+  generated with `--micro-os-plus-iii`, and the µTest++ tests, generated
+  with `--micro-os-plus`), run `npm run generate-tests-commons` in their
+  `tests` folders, and check that the generated files build and that the
+  tests pass; see the top `README.md` for the commands
+- commit the regenerated files in those projects separately, in their own
+  repositories
+
+### Update the `README*.md` files
 
 Update the following files to reflect the changes
 related to the new version:
 
 - `README-MAINTAINER.md`
-- `README.md`
+- `README.md`; in a major version, add the incompatible changes to the
+  "Change log - incompatible changes" section
 
 ### Update `CHANGELOG.md`
 
-- open the `CHANGELOG.md` file
-- check if all previous fixed issues are in
-- add a new entry like _* v4.0.0_
-- commit with a message like _prepare v4.0.0_
+- run `npm run update-changelog`, which adds to `CHANGELOG.md` the commits
+  more recent than the latest one already listed, as `- <hash> <subject>`
+  items, under a `## <date>` heading
+- open the `CHANGELOG.md` file, and check if all previous fixed issues are
+  in; edit the items if needed
+- commit with a message like _prepare v6.0.0_
+
+The commit created by `npm version` (see below) is listed in the next run,
+as the item that marks the release.
 
 ### Push changes
 
@@ -93,27 +118,12 @@ related to the new version:
 
 ### Commit the new version
 
-- select the `xpack-development` branch
+- select the `master` branch
 - commit all changes
-- `npm pack` and check the content of the archive, which should list
-  only `package.json`, `README.md`, `LICENSE`, `CHANGELOG.md`,
-  the `doxygen-awesome-*.js` and `doxygen-custom/*` files;
-  possibly adjust `.npmignore`
-- `npm version 4.0.0`
-- push the `xpack-development` branch to GitHub
-- the `postversion` npm script should also update tags via `git push origin --tags`
-- wait for the CI job to complete
-  (<https://github.com/micro-os-plus/build-helper-xpack/actions/workflows/test-ci.yml>)
+- `npm version 6.0.0`
+- the `postversion` npm script pushes the branches and the tags (via
+  `git push origin --all` and `git push origin --tags`)
 
-## Test
-
-Test the package.
-
-## Update the repo
-
-When the package is considered stable:
-
-- with a Git client (VS Code is fine)
-- rebase `xpack` on top of `xpack-development`
-- push to GitHub
-- select `xpack-development`
+The GitHub workflow `test-ci.yml` runs only on the `xpack` and
+`xpack-development` branches, so it does not run on `master`; the tests of
+the "Test" section must be run locally.

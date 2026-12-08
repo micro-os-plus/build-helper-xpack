@@ -6,8 +6,176 @@ Please check
 [GitHub](https://github.com/micro-os-plus/build-helper-xpack/issues/)
 and close existing issues and pull requests.
 
+## 2026-12-08
+
+- 20c53a5 package-merge-liquid.json: pin the cubemx devices
+- 4d10f78 configure the clock tree on the h745 CM4 core
+- 19c35d8 package.json: remove git-pull-helper
+
+## 2026-12-07
+
+- 27a9544 remove the xcdl files, re-generate top commons
+- 08f63a8 xcdl-export.mjs: re-generate top commons
+- 9dcea3e package.json: re-generate top commons
+- 3ee6f8f configure the format actions
+- 2aad2cd re-generate top commons
+- b1838e7 use the cubemx device xpacks in the nucleo platforms
+- 21beb0b package.json: remove the npm-packages-helper devDependency
+- 0a7ba15 tests templates: add the cubemx devices and document xcdl-export
+- d393828 tests/platforms: clarify the note on the stm32cubemx library
+- a6f7465 nucleo-f411re-cubemx-startup: regenerate with STM32CubeMX 6.19.0
+
+## 2026-12-06
+
+- 6ced318 add CLAUDE.md and the github-commit skill
+- a38ab2f use the cubemx device xpacks in the test platforms
+
+## 2026-12-04
+
+- ee6f337 5.0.0
+- c18eba9 package-merge-liquid.json: update iii devices-qemu-cortexm to v1.1.0
+- 22e933a package-merge-liquid.json: fix the iii-cortexm package name in the guard
+- 2aa6252 package-merge-liquid.json: add the iii devices-qemu-cortexm xpack
+- 47af100 templates/common/_micro-os-plus-iii/tests/platforms: qemu-cortex-m*: use the iii devices xpack
+- 11df512 templates/common/_micro-os-plus-iii/tests/platforms: qemu-cortex-m*: report hrclock backwards steps
+
+## 2026-12-02
+
+- f4cb22f templates/common/tests: use the iii tests xpack
+- 384388b templates/common/tests/scripts: remove xcdl-export-liquid and templates
+- d03ca73 package-lock.json: update for 4.1.0, glob 15
+- 2c017d5 package.json: bump version 4.1.0
+- 118625f package.json: bump version 4.0.1, glob ^15
+- b044423 package-merge-liquid.json: rename posix-arch package
+- 9e2c298 package-merge-liquid.json: skip native builds in the CI configs on Windows
+- c5ee430 package-merge-liquid.json: fix undefined properties reported by xpm
+- 99777fa generate-tests-commons.mjs: skip xcdl folders when skipXcdl is set
+- a9cc406 package-merge-liquid.json: add platform guards to actions and build configurations
+
+## 2026-12-01
+
+- db1797a templates: use CMAKE_SOURCE_DIR for xpacks dependencies-folders in test platforms
+- 61869b4 generate-tests-commons.mjs: support _micro-os-plus-iii, skip meson, reformat
+- 3d6e863 maintenance: add formatter configs, update package.json and VS Code settings
+- 77422f2 templates: rename _micro-os-plus-iii cmake files to -liquid
+
+## 2026-11-30
+
+- 0669452 templates: add _micro-os-plus-iii
+- 2cb89c3 reorganise _micro-os-plus
+
+## 2026-11-15
+
+- 99f6d04 package-merge-liquid.json: xcdl-export update
+- d9c9927 package-merge-liquid.json: deep-clean footprint benchmark
+- 93be7eb cmake/project-definitions-liquid.cmake: add XPACK_ENABLE_FOOTPRINT_BENCHMARKS_TEST
+- e553fcb xcdl-export-liquid: update glob logic
+- 812a197 tests/.npmrc added
+- 4e4b868 MICRO_OS_PLUS_SEMIHOSTING_STARTUP_CMDLINE_BUFFER_ARRAY_SIZE_INTEGER for f411re-cubemx-startup
+- 02bc619 project-definitions-liquid.cmake: disable CREATE_LISTING
+- b6084ca package-merge-liquid.json: add more 'say' commands
+- 64c2cb1 package-merge-liquid.json: bump semihosting
+
+## 2026-11-09
+
+- 3bea9d5 maintenance/docs/README*
+- 7d8532f package-merge-liquid.jon add glob
+- 9bdac07 synthetic-posix gcc-ar
+- 05bac4e test-main-liquid.cmake include definitions.cmake
+- 45d1a76 partials/platforms updates
+- 6e4f122 scripts/templates updates
+- 8d86099 sources/unit-common
+
+## 2026-10-29
+
+- b784206 restore plurals for target_link_cross_tests_libraries
+- 04d7afe trmplates meson define-executables update
+
+## 2026-10-28
+
+- ecf0ae8 re-format semihosting-defines-liquid.h
+
+## 2026-10-26
+
+- 4a37de7 platforms first-time add artefacts
+- d8ddfeb generate-tests-commons update
+
+## 2026-10-23
+
+- 5978b13 template semihosting-defines.h cmdline buffer 120
+- b0c3636 templates nucleo f411 & h533 -Og
+- 9fa5d21 templates cmake & meson cosmetics
+- 7370285 scripts/templates cosmetics
+- f9da06e add capture-stdout-liquid.cmake
+- dd8c69e package-merge-liquid.json update selected, no clang16
+- a624c3b templates revert to -O0
+
+## 2026-10-18
+
+- 8d4e130 Normalise the lineNumber field in compare-files
+
+## 2026-10-13
+
+- 10f8147 Raise the startup stack size of the test platforms
+
+## 2026-10-12
+
+- 0c8a9a7 update device-raspberry-pi references
+- f9aee46 package-merge-liquid.json consistency updates
+- ea6626b templates/platforms README-liquid.md updates
+- 26f08da template cleanups
+- a7d152c update templates READMEs
+- e2148d1 tests/package.json add missing link-dependencies-raspberry-pi*
+- c7bcc1f package-merge-liquid.json: fix zero-2-w
+- ecf4ec5 rename platforms qemu-aarch32/64
+- 4f21bcc update for specific device names
+
+## 2026-10-11
+
+- 4812988 package-merge-liquid.json update
+- 349b59e xcdl/micro-os-plus-liquid.jsonc update for device
+- 6f1d346 scripts/convert-startup-*.mjs update
+- 10daaf0 update templates for device (singular)
+- 342156a update to singular architecture
+
+## 2026-10-08
+
+- 1f71b58 pacakge-merge-liquid: rename synthetic-posix
+- 32b2e1e meson define-executable fix 'native'
+- a196a9a add empty platform synthetic-windows
+- 31fc41f rename platform synthetic-posix
+
+## 2026-10-07
+
+- f347b32 update tests scripts & README
+- 40d9ed6 meson cosmetics
+- 92ce960 templates/platforms add all platforms
+- 8b0eb48 add {{currentYear}}
+- 2fc8fca platforms updates
+
+## 2026-10-06
+
+- ecdd8ba common updates
+- 0d0634f README update
+- 11c2aa0 cleanup convert-arm-asm-to-c.sh
+- ef6d988 maintenance/scripts
+
+## 2026-08-12
+
+- c458afa xcdl-export-liquid.mjs cosmetics
+- 8457fd5 meson-liquid.build comment cosmetics
+- b6ebbd9 cmake helper verbosity tweak
+- df966e6 common-functions-liquid.cmake: compare files paths
+- 675c6f7 common-functions-liquid.cmake platform-bin/${name}-map.txt
+- 3a4e05d tests-main-liquid.cmake more verbose
+- 7f741db convert-arm-asm-to-c.sh update
+- 243e57c cmake platform library as CMakeLists.txt
+- 04929f9 verbosity cosmetics '...'
+
 ## 2026-08-07
 
+- 75dc70f 4.0.0
+- b94ca3d prepare v4.0.0
 * v4.0.0
 * af402b5 templates check get-libraries-paths.mjs result
 * 8c306b9 package-merge-liquid.json bump diag-trace version
