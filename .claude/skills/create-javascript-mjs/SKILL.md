@@ -21,9 +21,12 @@ see .github/skills/README.md.
 - There is no existing `.sh` script to convert; otherwise use
   [rewrite-bash-to-javascript](../rewrite-bash-to-javascript/SKILL.md).
 
-Read `.github/skills/project-defaults.md`, `.github/skills/project.md` first, and `project.md` in this
-folder, if it exists; their rules extend these, and take precedence
-where they differ.
+Read the project facts first: `.github/skills/project-defaults.md` (the
+defaults), `.github/skills/project.md` (the differences of the project),
+and `project.md` in this folder, if it exists. A heading that is absent
+from `project.md` keeps the default; where the files disagree, the later
+one in this list takes precedence, and all of them take precedence over
+this file.
 
 ## Conventions
 
@@ -37,12 +40,18 @@ The reference scripts are
   permission notice, as in the reference scripts. Add the "DO NOT EDIT!
   Automatically generated from template file" line only if the script
   is really generated from a Liquid template.
-- **Ends and sections**: separate the header and the end of the file with
+- **Separator lines**: separate the header and the end of the file with
   `// ---...` lines, as the existing scripts do.
-- **Imports**: Node built-ins first, then npm packages; use the
-  `fs`, `path`, and `child_process` modules.
-- **Script location**: use `fileURLToPath(import.meta.url)` and
-  `path.dirname(...)`; never rely on the current folder.
+- **Imports**: Node built-ins first, then npm packages; use the plain
+  names of the built-in modules (`fs`, `path`, `child_process`, `util`,
+  `url`), without the `node:` prefix.
+- **Script location**: a script that needs a file beside itself (a
+  template, a data file) locates it with
+  `fileURLToPath(import.meta.url)` and `path.dirname(...)`, not with
+  the current folder. The scripts that are run from the root of the
+  project by an npm script (the formatters, `xcdl-export`) take their
+  files and configuration relative to the current folder, and say so in
+  the header comment.
 - **Arguments**: read them from `process.argv`; on missing or invalid
   arguments, print `Error: ...` and a `Usage: ...` line with
   `console.error(...)`, then return the status 1 from `main()`.
@@ -54,6 +63,8 @@ The reference scripts are
   from the expected errors:
 
   ```js
+  // --------------------------------------------------------------------------
+
   try {
     process.exitCode = main()
   } catch (err) {
@@ -62,9 +73,11 @@ The reference scripts are
   }
   ```
 
-  Do not call `process.exit()` on the normal path, nor at the end of
-  the script, since it may truncate the output that is still pending
-  on a pipe; set `process.exitCode` and let Node.js exit.
+  Never call `process.exit()`, not even on an error path: it ends the
+  process at once, and may truncate the output that is still pending
+  on a pipe (for example the last error message). Return the status
+  from `main()` (or from the function that detects the error, up to
+  `main()`), assign it to `process.exitCode`, and let Node.js exit.
 - **Style**: arrow functions instead of the `function` keyword;
   synchronous APIs (`readFileSync`, `execFileSync`, `spawnSync`) instead
   of async ones; `console.log`/`console.error` for output.
@@ -86,13 +99,13 @@ The reference scripts are
 
 ## Wiring
 
-Add or update the action under `xpack.actions` in the
-`package.json` of the folder that owns the script, invoking it directly
-with `node`, for example
+Add or update the entry in the `package.json` of the folder that owns
+the script, invoking it directly with `node`. The top-level
+`package.json` has npm scripts, in `scripts`, for example
 `"jsonc-format": "node maintenance/scripts/jsonc-format.mjs"`.
 
 The scripts that carry a `DO NOT EDIT!` header are regenerated from
-their templates (see "Generated Files" in `.github/skills/project.md`);
+their templates (see "Generated Files" in the project facts);
 for a script that must survive the regeneration, also add its template
 to the package that generates it.
 
@@ -100,4 +113,4 @@ to the package that generates it.
 
 - Run `node <path>/<name>.mjs ...` directly, including the error paths
   (missing arguments).
-- Run the corresponding `xpm run <action>` to confirm the wiring.
+- Run the corresponding `npm run <script>` to confirm the wiring.

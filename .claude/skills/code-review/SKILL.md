@@ -27,10 +27,15 @@ reviewed by the `design-review` skill, and the Doxygen comments in
 depth by `doxygen-review`; suggest them when a question of that kind
 arises, rather than extending this review.
 
-Read `.github/skills/review-common.md` (the rules shared by the review
-skills) and `.github/skills/project-defaults.md`, `.github/skills/project.md` first, and `project.md` in this
-folder, if it exists (for the project-specific checks); their rules
-extend these, and take precedence where they differ.
+Read first `.github/skills/review-common.md` (the rules shared by the
+review skills), and then the project facts:
+`.github/skills/project-defaults.md` (the defaults),
+`.github/skills/project.md` (the differences of the project), and
+`project.md` in this folder, if it exists (for the project-specific
+checks). A heading that is absent from `project.md` keeps the default;
+where the project facts disagree, the later file in this list takes
+precedence, and the project facts take precedence over the other files
+and over this one.
 
 ## Review Scope
 
@@ -53,20 +58,24 @@ specifically, with file and line references.
 
 ### Naming and style
 
-- C/C++ identifiers use `snake_case` (types, functions, variables, members).
+- C/C++ identifiers use `snake_case` (types, functions, variables,
+  members); macros are in upper case.
 - File names are lower-case words separated by dashes (for example
   `<name>-inlines.h`).
 - Formatting matches `maintenance/config/.clang-format` (see "Tooling
   Verification").
-- No lines exceed 80 characters, including comments, except the file
-  path in a `DO NOT EDIT` generated-file comment, and link URLs.
+- No line is longer than 79 characters (the `ColumnLimit` of
+  `.clang-format`), including comments, except the file path in a
+  `DO NOT EDIT` generated-file comment, and link URLs.
 - The change follows the patterns already used elsewhere in the code
   base, or has a visible reason not to.
 
 ### Folder structure
 
 - Declarations live in `include/`, out-of-line definitions in `src/`,
-  inline (header-only) definitions in `inlines/`.
+  inline (header-only) definitions in the `inlines/` folders under
+  `include/` (for example
+  `include/micro-os-plus/<name>/inlines/<file>-inlines.h`).
 - Usually there is only one public header (for example
   `include/micro-os-plus/<name>.h`); the internal headers are located
   in a subfolder named after the public header (for example
@@ -74,8 +83,8 @@ specifically, with file and line references.
 
 ### Documentation (Doxygen)
 
-- Every class, method, property, parameter, and return value has a
-  Doxygen comment, including `private` and `protected` members, as
+- Every class, member function, data member, parameter, and return value
+  has a Doxygen comment, including `private` and `protected` members, as
   required by the rules of the `doxygen-review` skill.
 - Each declaration/definition has both `@brief` and `@details`.
 - `@details` expands on `@brief` rather than repeating it; it is located
@@ -108,7 +117,7 @@ specifically, with file and line references.
   exact expression from its paired `#if`/`#if defined`/`#if !defined`,
   so nested and distant guards remain traceable.
 - The above applies to pragmas where `#if defined(__GNUC__)`,
-  `#if defined(__clang__)` or similar are used.
+  `#if defined(__clang__)`, or similar are used.
 
 ### Modern C++
 
@@ -154,18 +163,17 @@ specifically, with file and line references.
 ### Tests
 
 - Changes to behaviour are covered by tests in `tests/`.
-- Note which of the tests listed under "Tests" in
-  `.github/skills/project.md` should be re-run.
+- Note which of the tests listed under "Tests" in the project facts
+  should be re-run.
 
 ## Tooling Verification
 
 Where feasible, verify claims by actually building rather than reading
 only:
 
-- run the tests listed under "Tests" in `.github/skills/project.md`
-  (they build with `-Wall -Wextra -Wpedantic` and stricter warnings),
-  and report any warnings, rather than only flagging style issues that
-  look suspicious;
+- run the tests listed under "Tests" in the project facts (they build
+  with `-Wall -Wextra -Wpedantic` and stricter warnings), and report any
+  warnings, rather than only flagging style issues that look suspicious;
 - check the formatting without modifying the files:
 
   ```sh
@@ -205,7 +213,7 @@ actionable recommendations.>
 
 ## Naming and style
 
-- **#1 — <short title>.** [internal] **[confirmed]**
+- **#1 — <short title>.** **[internal]** **[confirmed]**
   `<file>` line <n>: <what is wrong, the evidence, and the suggested
   change>
 
@@ -243,5 +251,5 @@ actionable recommendations.>
    `.github/skills/review-common.md`), and write the report.
 7. Give the user a short summary: the counts and the most serious
    problems by number.
-8. Do not fix the issues unless the user asks for that separately; see
+8. Do not fix the items unless the user asks for that separately; see
    "Acting on an Item" in `.github/skills/review-common.md`.

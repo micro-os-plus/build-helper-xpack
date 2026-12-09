@@ -16,7 +16,7 @@ see .github/skills/README.md.
 
 ## When to Use
 
-- The user asks to verify, review, update or fix the Doxygen comments,
+- The user asks to verify, review, update, or fix the Doxygen comments,
   or the API documentation in general.
 - After significant code changes, to bring the documentation back in line
   with the code.
@@ -25,31 +25,37 @@ This skill fixes documentation only. Code defects found while reading the
 code are reported to the user, not fixed, unless the user asks for that
 separately.
 
-Read `.github/skills/project-defaults.md`, `.github/skills/project.md` first, and `project.md` in this
-folder, if it exists (for the exceptions to the rules below, and the
-known inaccuracies of this project); their rules extend these, and take
-precedence where they differ.
+Read the project facts first: `.github/skills/project-defaults.md` (the
+defaults), `.github/skills/project.md` (the differences of the project),
+and `project.md` in this folder, if it exists (for the exceptions to the
+rules below, and the known inaccuracies of this project). A heading that
+is absent from `project.md` keeps the default; where the files disagree,
+the later one in this list takes precedence, and all of them take
+precedence over this file.
 
 ## Scope
 
 If the user specifies a path, review only that path. Otherwise review
-`include/` (including `inlines/`) and `src/`. Generated files (those with a
-`DO NOT EDIT` header) are fixed in their templates, not in place.
+`include/` (including its `inlines/`
+folders) and `src/`.
+Generated files (those with a `DO NOT EDIT` header) are fixed in their
+templates, not in place.
 
 ## The Rules
 
-The documentation rules are defined here; `.github/copilot-instructions.md`
-points to this skill and requires them to be applied with every code
+The documentation rules are defined here; they detail the
+"Documentation" section of `CLAUDE.md`, which applies to every code
 change. The language rules are shared with its "Language and Tone"
 section; if they differ, ask the user which one is right:
 
 - The comments are comprehensive, in the Doxygen format, and cover
-  every class, method, data member, type alias, macro, parameter, and
+  every class, member function, data member, type alias, macro, parameter, and
   return value, including `private` and `protected` members, deleted
   and defaulted special members, and deduction guides.
 - The documentation is placed where the code is: the declarations and
   their comments are in the headers, the non-inline definitions in
-  `src/`, and the inline and template definitions in `inlines/`.
+  `src/`, and the inline and template definitions in the `inlines/`
+  folders under `include/`.
 - Every entity has both a `@brief` and a `@details`. Declarations carry
   the `@brief` (plus `@param`, `@tparam`, `@return`); when the
   definition is in a separate file (`inlines/` or `src/`), its comment
@@ -149,8 +155,9 @@ the `@brief`, and declaration comments in the public headers without a
 
 The automatic checks find missing text, not wrong text; most real
 problems are inaccurate descriptions. For each header, read it together
-with its `inlines/<name>-inlines.h` and `src/<name>.cpp`, and the code
-they describe, and check every comment against the implementation.
+with its `inlines/<file>-inlines.h` and `src/<file>.cpp`,
+and the code they describe, and check every comment against the
+implementation.
 
 Known sources of inaccuracy, to be checked explicitly (`project.md` in
 this folder may list the examples found in this project):
@@ -163,10 +170,11 @@ this folder may list the examples found in this project):
   "automatically", "always", "never", "owns", "does not own",
   "allocation-free", "safe", "zero-initialises", "clears", "flushes".
   Confirm each one in the code; follow the call chain if needed (for
-  example whether a method runs something now or only registers it for
+  example whether a member function runs something now or only registers it for
   later).
 - **Copied documentation.** Sibling classes often share copied comments
-  that describe only one of them (symbols, colours, output format).
+  that describe only one of them (for example a unit, a type, or an
+  output format).
 - **Shared enumerations and options.** Describe the behaviour of every
   implementation, not of one.
 - **Platform statements.** Claims about compilers, libraries, and
@@ -174,16 +182,16 @@ this folder may list the examples found in this project):
   x86-64).
 - **Examples.** Every `@code` example must compile and be correct.
 - **Return values and parameters.** The described type and meaning must
-  match the signature (for example a function returning a comparator
-  object does not return "an output stream").
+  match the signature (for example a function returning a handle does
+  not return "an output stream").
 - **Numbers and complexity.** Re-derive any stated formula, scale, or
   complexity from the code.
 - **Undefined behaviour.** Never document an undefined behaviour as a
   feature (for example modifying a `const` object through
   `const_cast`); add a `@warning` instead.
 - **Padding.** Remove filler phrases that add no information (for
-  example "across all test cases and folders", "enhancing the
-  professionalism of the reports").
+  example "in order to be able to", "enhancing the professionalism of
+  the reports").
 
 When a claim cannot be verified, ask the user rather than guess.
 
@@ -208,18 +216,18 @@ When a claim cannot be verified, ask the user rather than guess.
 
 1. Re-run the checks of Step 1; Doxygen and the merged check, when they
    can be run, must report no problems. Any remaining style problems
-   must be justified
-   (for example long `#endif` comments that repeat a long condition).
+   must be justified (for example long `#endif` comments that repeat a
+   long condition).
 2. Check that `clang-format` would not change any of the edited files:
 
    ```sh
    xpacks/.bin/clang-format --style=file:maintenance/config/.clang-format <file> | diff <file> -
    ```
 
-3. Build and run the tests listed under "Tests" in
-   `.github/skills/project.md`, at least with the system compiler, with
-   clang (whose `-Wdocumentation` checks the comments), and with one
-   cross target, when the project has them.
+3. Build and run the tests listed under "Tests" in the project facts,
+   at least with the system compiler, with Clang (whose
+   `-Wdocumentation` checks the comments), and with one cross target,
+   when the project has them.
 
 ## Step 5 — Report
 

@@ -28,87 +28,96 @@ This is the **µOS++ build helper** project, part of
   identify the most appropriate one, rather than assuming a single
   correct answer.
 - This applies to every response.
+- Avoid running `find /` commands that search the entire filesystem, as
+  this always times out.
 
 ## Language and Tone
 
 - Use British English spelling and grammar (e.g., "behaviour", "colour",
-  "organise", "analyse", "favour", "initialise", etc.)
-- Maintain a professional and formal tone in all generated content
-- Avoid colloquialisms, slang, or informal expressions
-- Avoid humour, jokes, or casual remarks
+  "organise", "analyse", "favour", "initialise", etc.).
+- Maintain a professional and formal tone in all generated content.
+- Avoid colloquialisms, slang, or informal expressions.
+- Avoid humour, jokes, or casual remarks.
 - Use clear, precise, and professional language appropriate for technical
-  documentation
-- Avoid contractions (e.g., use "do not" instead of "don't")
-- Use the Oxford comma in lists for clarity
-- Maintain consistency in terminology throughout the codebase
-- Prefer "folder" to "directory"
+  documentation.
+- Avoid contractions (e.g., use "do not" instead of "don't").
+- Use the Oxford comma in lists for clarity.
+- Maintain consistency in terminology throughout the codebase.
+- Prefer "folder" to "directory".
 
 ## Code Style
 
-- Follow the existing C++ code style defined in the .clang-format file.
-- Use consistent formatting and naming conventions based on prettier and
-  clang-format configurations.
-- For C/C++, the naming convention is snake_case.
-- For C++, write multiple level namespaces on the same line.
+- Follow the existing C++ code style, with the formatting defined in
+  `maintenance/config/.clang-format`.
+- Use consistent naming conventions; for C and C++, the naming
+  convention is snake_case.
+- For C++, write nested namespaces on the same line (for example
+  `namespace micro_os_plus::micro_test_plus`).
 
-## Includes order
+## Includes Order
 
 - Project-specific headers.
-- µOS++ headers
+- µOS++ headers.
 - Third-party library headers.
 - Standard library headers.
 - Use alphabetical order within each group.
 - Separate each group with a blank line.
-- Brace the whole group of includes by separator lines
+- Enclose the whole group of includes between separator lines.
 
-## Compiler pragmas
+## Compiler Pragmas
 
-When needed to silence warnings, use separate groups of pragmas for each compiler.
+When needed to silence warnings, use separate groups of pragmas for
+each compiler.
 
 Always use `__GNUC__` guards, and, if necessary, `__clang__` guards to apply
-compiler-specific pragmas.
+compiler-specific pragmas. Clang also defines `__GNUC__`, and warns about
+the warning options it does not know, so the pragmas of the options known
+only to Clang go in a `defined(__clang__)` branch, and those known only to
+GCC in an `#elif defined(__GNUC__)` branch that follows it, not in a plain
+`#else`, which would also apply to any other compiler. Comment each
+condition with the compilers that it matches, as in the example.
 
 ```c++
-#if defined(__GNUC__)
+#if defined(__GNUC__) // Both GCC and Clang, since Clang defines it too.
 #pragma GCC diagnostic ignored "-Waggregate-return"
-#if defined(__clang__)
+#endif // defined(__GNUC__)
+
+#if defined(__clang__) // Clang only.
 #pragma clang diagnostic ignored "-Wc++98-compat"
 #pragma clang diagnostic ignored "-Wc++98-compat-pedantic"
-#endif // defined(__clang__)
+#elif defined(__GNUC__) // GCC only, since Clang is handled above.
 #pragma GCC diagnostic ignored "-Wredundant-tags"
-#endif // defined(__GNUC__)
+#endif // defined(__clang__)
 ```
 
-Brace the whole group of pragmas by separator lines.
+Enclose the whole group of pragmas between separator lines.
 
 ## Documentation
 
-- Add comprehensive documentation comments accepted by Doxygen
-- Document all classes, methods, properties, parameters, and return types.
+- Add comprehensive documentation comments accepted by Doxygen.
+- Document all classes, member functions, data members, parameters, and
+  return types.
 - The declarations should be in the headers, the definitions in the `src`
-  folder, and the inline definitions in the `inlines` folder.
+  folder, and the inline definitions in the `inlines/` folders under
+  `include/` (for example
+  `include/micro-os-plus/<name>/inlines/<file>-inlines.h`).
 - Add @details sections to all declarations and definitions.
 - The @brief and @details sections are displayed sequentially, so ensure the
   @details section expands on the @brief without repeating it. The @brief
   should be a concise summary of the member's purpose, whilst the @details
   should provide a more in-depth explanation, including any relevant
   information about the implementation, usage, or edge cases.
-- Document private and protected members as well
-- Keep the line length below 80 characters
-- If the code already includes documentation, review and possibly improve it.
+- Document private and protected members as well.
+- Keep the line length below 80 characters.
+- If the code already includes documentation, review and possibly
+  improve it.
 
 ## Folder Structure
 
-- `/src`: Contains the C++ source code
-- `/include`: Contains the C++ header files
-- `/tests`: Contains the test suites and test cases
-- `/maintenance`: Contains the project maintenance resources, which are
+- `/maintenance`: contains the project maintenance resources, which are
   not published with the package: `/maintenance/config` (the formatter
   configuration files), `/maintenance/scripts` (the maintenance scripts
-  and their templates), and `/maintenance/docs` (the developer notes)
-
-Avoid running `find /` commands that search the entire filesystem, as this
-always times out.
+  and their templates), and `/maintenance/docs` (the developer notes).
 
 ## Tool Binaries
 
@@ -119,30 +128,7 @@ JavaScript tools are in the `node_modules/.bin` folders.
 
 ## Testing
 
-After making major changes, run in a terminal:
-
-- `xpm run test-selected -C tests` -- to execute a minimal selection of tests
-
-After minor changes, take a shortcut and run only:
-
-- `xpm run test -C tests` -- to execute the test with the system compiler.
-
-When using linked writable projects, it is necessary to run the linking step to ensure all dependencies are correctly resolved.
-
-- `xpm run link-dependencies --config <name>`
-
-When using non-native platforms, run one by one specific actions for the given configuration.
-
-- `xpm run setup --config <name>`
-- `xpm run build --config <name>`
-
-For non-qemu platforms, running the tests can be done only after confirming that the board is
-powered up, with the command:
-
-- `xpm run test --config <name>`
-
-QEMU tests can be done directly, without confirmation that the board is
-powered up.
+The project has no tests.
 
 ## Reviews
 
@@ -158,11 +144,13 @@ instructions of the corresponding skill:
 
 The review skills share the rules in `.github/skills/review-common.md`,
 and all the skills read the facts of this project in
-`.github/skills/project.md`. Most skills are generated from the
-`npm-packages-helper` templates (`npm run generate-top-commons`), so
-the project-specific rules go in `.github/skills/project.md`, or in a
-`project.md` file in the folder of the skill, never in a generated
-`SKILL.md` (see `.github/skills/README.md`).
+`.github/skills/project-defaults.md` (the defaults) and in
+`.github/skills/project.md` (the differences of the project). Most
+skills are generated from the `npm-packages-helper` templates
+(`npm run generate-top-commons`), so the project-specific rules go in
+`.github/skills/project.md`, or in a `project.md` file in the folder of
+the skill, never in a generated `SKILL.md` (see
+`.github/skills/README.md`).
 
 ## Git Commits
 
@@ -176,9 +164,9 @@ the project-specific rules go in `.github/skills/project.md`, or in a
 
 - When asked to open an issue, follow the separate instructions in
   `.github/skills/create-github-issue/SKILL.md`.
-- After committing a fix for a GitHub issue, add the closing comment to
-  that issue, as described in `.github/skills/github-commit/SKILL.md`
-  ("Issue Comment").
+- After a commit with a `Fixes #N` trailer is pushed, add the closing
+  comment to that GitHub issue, as described in
+  `.github/skills/github-commit/SKILL.md` ("Issue Comment").
 
 ## Verbal Questions
 

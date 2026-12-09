@@ -87,7 +87,8 @@
   "xpack.exclude": [
     "**/xpacks/**",
     "**/build/**",
-    "**/tests/**",
+    "**/tests/!(sources)",
+    "**/tests/!(sources)/**",
     "**/tmp/**"
   ],
   "files.watcherExclude": {

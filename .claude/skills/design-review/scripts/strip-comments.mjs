@@ -25,7 +25,7 @@
 // The paths are files or folders, relative to the current folder; the
 // default is `include` and `src`. Only `.h`, `.hpp`, `.c`, and `.cpp`
 // files are processed. The output keeps the relative paths, e.g.
-// `<output-folder>/include/micro-os-plus/<name>.h`.
+// `<output-folder>/include/<path>/<name>.h`.
 //
 // String and character literals (including raw strings) are preserved;
 // a quote preceded by a digit or a letter is treated as a digit
@@ -36,14 +36,13 @@ import path from 'path'
 
 // ----------------------------------------------------------------------------
 
-const outputFolderPath = process.argv[2]
-if (!outputFolderPath) {
-  console.error('Usage: node strip-comments.mjs <output-folder> [path...]')
-  process.exit(2)
-}
+const commandLine = [
+  'node',
+  path.relative(process.cwd(), process.argv[1]),
+  ...process.argv.slice(2),
+].join(' ')
 
-const inputPaths =
-  process.argv.length > 3 ? process.argv.slice(3) : ['include', 'src']
+// ----------------------------------------------------------------------------
 
 const extensions = new Set(['.h', '.hpp', '.c', '.cpp'])
 
@@ -55,7 +54,7 @@ const extensions = new Set(['.h', '.hpp', '.c', '.cpp'])
  * @param {string} inputPath A file or a folder.
  * @returns {string[]} The source file paths, sorted.
  */
-function collectFiles(inputPath) {
+const collectFiles = (inputPath) => {
   const stat = fs.statSync(inputPath)
   if (stat.isFile()) {
     return extensions.has(path.extname(inputPath)) ? [inputPath] : []
@@ -75,7 +74,7 @@ function collectFiles(inputPath) {
  * @param {string} text The source text.
  * @returns {string} The text without comments.
  */
-function stripComments(text) {
+const stripComments = (text) => {
   let result = ''
   let i = 0
   const n = text.length
@@ -134,32 +133,54 @@ function stripComments(text) {
 
 // ----------------------------------------------------------------------------
 
-let filesCount = 0
-let linesCount = 0
-
-for (const inputPath of inputPaths) {
-  for (const filePath of collectFiles(inputPath)) {
-    const stripped = stripComments(fs.readFileSync(filePath, 'utf8'))
-
-    const lines = []
-    stripped.split('\n').forEach((line, index) => {
-      if (line.trim() !== '') {
-        lines.push(`${String(index + 1).padStart(5)} ${line.trimEnd()}`)
-      }
-    })
-
-    const outputFilePath = path.join(outputFolderPath, filePath)
-    fs.mkdirSync(path.dirname(outputFilePath), { recursive: true })
-    fs.writeFileSync(outputFilePath, lines.join('\n') + '\n')
-
-    filesCount++
-    linesCount += lines.length
+const main = () => {
+  const outputFolderPath = process.argv[2]
+  if (!outputFolderPath) {
+    console.error('Usage: node strip-comments.mjs <output-folder> [path...]')
+    return 1
   }
+
+  const inputPaths =
+    process.argv.length > 3 ? process.argv.slice(3) : ['include', 'src']
+
+  let filesCount = 0
+  let linesCount = 0
+
+  for (const inputPath of inputPaths) {
+    for (const filePath of collectFiles(inputPath)) {
+      const stripped = stripComments(fs.readFileSync(filePath, 'utf8'))
+
+      const lines = []
+      stripped.split('\n').forEach((line, index) => {
+        if (line.trim() !== '') {
+          lines.push(`${String(index + 1).padStart(5)} ${line.trimEnd()}`)
+        }
+      })
+
+      const outputFilePath = path.join(outputFolderPath, filePath)
+      fs.mkdirSync(path.dirname(outputFilePath), { recursive: true })
+      fs.writeFileSync(outputFilePath, lines.join('\n') + '\n')
+
+      filesCount++
+      linesCount += lines.length
+    }
+  }
+
+  console.log(
+    `${filesCount} files, ${linesCount} lines of code, written to ` +
+      `${outputFolderPath}`
+  )
+  console.log(`\n'${commandLine}' done`)
+  return 0
 }
 
-console.log(
-  `${filesCount} files, ${linesCount} lines of code, written to ` +
-    `${outputFolderPath}`
-)
+// ----------------------------------------------------------------------------
+
+try {
+  process.exitCode = main()
+} catch (err) {
+  console.error(err.stderr?.trim() || err.message || err)
+  process.exitCode = 2
+}
 
 // ----------------------------------------------------------------------------

@@ -26,6 +26,8 @@ of the project, with no other dependency:
 ```sh
 P=<scratch>/probe
 W="-Wall -Wextra -Wpedantic"
+mkdir -p "$P"
+# Write the probe program to "$P/p1.cpp" first.
 for f in src/*.cpp
 do
   c++ -std=c++20 $W -Iinclude -c "$f" -o "$P/$(basename "$f" .cpp).o"
@@ -51,8 +53,6 @@ that use this one.
   skill folders, and the skills that belong to this project only), come
   from the `npm-packages-helper` templates, and are regenerated with
   `npm run generate-top-commons`.
-- The files with a `DO NOT EDIT!` header are generated from templates
-  (named in the header) and are fixed in their templates.
 
 ## Files Not to Commit
 
@@ -65,9 +65,9 @@ that use this one.
 
 ## Breaking Changes
 
-- The public API (the
-  public headers in `include/`), the behaviour that the documentation describes,
-  and the minimum supported toolchains.
+- The public API (the public headers in
+  `include/`), the behaviour that the documentation describes, and the
+  minimum supported toolchains.
 
 ## Documentation Updates
 

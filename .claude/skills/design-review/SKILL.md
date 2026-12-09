@@ -34,21 +34,26 @@ Related skills, with different scopes:
   change (a diff or a pull request);
 - `doxygen-review`: the Doxygen comments;
 - `consistency-check`: the consistency between the code, the website,
-  and the other project files;
+  and the other project files.
 
-Read `.github/skills/review-common.md` (the rules shared by the review
-skills) and `.github/skills/project-defaults.md`, `.github/skills/project.md` first, and `project.md` in this
-folder, if it exists; their rules extend these, and take precedence
-where they differ. In particular, `project.md` in this folder lists the
-**restrictions**: the deliberate decisions of the design that must not
-be reported as problems, and the proposals that must not be made.
+Read first `.github/skills/review-common.md` (the rules shared by the
+review skills), and then the project facts:
+`.github/skills/project-defaults.md` (the defaults),
+`.github/skills/project.md` (the differences of the project), and
+`project.md` in this folder, if it exists. A heading that is absent from
+`project.md` keeps the default; where the project facts disagree, the
+later file in this list takes precedence, and the project facts take
+precedence over the other files and over this one. In particular,
+`project.md` in this folder lists the **restrictions**: the deliberate
+decisions of the design that must not be reported as problems, and the
+proposals that must not be made.
 
 ## A Fresh Review Each Time
 
 **Each review is independent of the previous ones.** Do not read the
 earlier design reviews (`maintenance/docs/DESIGN-REVIEW-*.md`, and the
 older names listed under "Review Documents" in
-`.github/skills/project.md`), the other review, comparison, and
+the project facts), the other review, comparison, and
 compatibility reports in `maintenance/docs/`, or the commit messages and
 GitHub issues that refer to their items. Judge the code as it is now,
 as if for the first time: the earlier conclusions must not decide what
@@ -69,7 +74,9 @@ If the user specifies a header, a file, or a folder, review only that
 
 - the umbrella header (for example `include/micro-os-plus/<name>.h`);
 - the public headers in the folder named after it;
-- the inline and template definitions in its `inlines/` folder;
+- the inline and template definitions in the `inlines/` folder of
+  that folder (for example
+  `include/micro-os-plus/<name>/inlines/<file>-inlines.h`);
 - the definitions in `src/`.
 
 The test programs in `tests/` are not reviewed, but read them to see
@@ -95,9 +102,9 @@ The newcomer reads only what a user reads: the user manual (on the
 website, if any), the umbrella header, and the declarations of the
 public headers, comments included (this is the only part of the review
 that reads the comments, because the users read them). The newcomer
-does not read the declarations in the `detail` namespace, the
-`inlines/` folder, `src/`, the tests, or the earlier reports. Every
-task that cannot be completed without them is a finding.
+does not read the declarations in the `detail`
+namespace, the `inlines/` folder, `src/`, the tests, or the earlier
+reports. Every task that cannot be completed without them is a finding.
 
 Write one small program per task in `<scratch>/newcomer/`, and build
 it as the probes are built (see "Confirming Findings with Probes"). The
@@ -164,7 +171,9 @@ The stripped files serve the design review only. The checks of the
 layout of the files (formatting, line length, header guards) are made
 on the original files.
 
-Check that each public header compiles on its own:
+Check that each public header compiles on its own (the `*-inlines.h`
+headers and the `inlines/` folders are skipped, since their definitions
+are included at the end of the headers that declare them):
 
 ```sh
 node .github/skills/design-review/scripts/check-headers.mjs <scratch>/headers \
@@ -185,7 +194,7 @@ xpacks/.bin/clang-format --dry-run --Werror \
 
 Follow "Confirming Findings with Probes" in
 `.github/skills/review-common.md`, and build the probes as described
-under "Probes" in `.github/skills/project.md`. In addition:
+under "Probes" in the project facts. In addition:
 
 - Build with both GCC and Clang when the question involves warnings,
   overload resolution, or name lookup. With Clang, `-Weverything`
@@ -322,7 +331,7 @@ output, as its evidence.
   not at all, value types in a traits namespace, implementation
   helpers in public namespaces.
 - **File layout**: declarations in `include/`, inline and template
-  definitions in `include/.../inlines/<name>-inlines.h`, out-of-line
+  definitions in the `inlines/` folders under `include/`, out-of-line
   definitions in `src/<name>.cpp`, one file per header of the same
   name; every source file listed in the CMake files.
 
@@ -333,13 +342,14 @@ output, as its evidence.
   example `<name>-inlines.h`).
 - **Accessors**: getters and setters are nouns and share the name
   (`name()` and `name (const char* s)`), not `get_name()` and
-  `set_name()`. Getters have no side effects; setters return `void`
-  (no chaining) and change only the value they set.
+  `set_name()`. Getters have no side effects; setters
+  return `void` (no chaining)
+  and change only the value they set.
 - **Other member functions** start with a verb that states their
   effect. Flag names that do not describe the effect (a query that
   runs something, a `flush()` that does not flush the buffer).
 - Member functions named after types, which force elaborated type
-  specifiers (`class suite&`, `enum verbosity`).
+  specifiers (such as `class name&` or `enum name`).
 - Several names for one concept, or several spellings for one entity.
   When there are many, add a consistency table to the report.
 - Naming conventions with several meanings (the trailing underscore
@@ -356,12 +366,13 @@ output, as its evidence.
   `__GXX_RTTI` instead of `__cpp_rtti`).
 - **Header guards**: the path relative to `include/`, in upper case,
   with each non-alphanumeric character replaced by an underscore, and
-  a trailing underscore (for example `MICRO_OS_PLUS_<NAME>_INLINES_<FILE>_H_`);
-  unique across the project.
+  a trailing underscore (for example
+  `MICRO_OS_PLUS_<NAME>_INLINES_<FILE>_H_`); unique across the project.
 - **Layout** (checked on the original files): the formatting matches
   `maintenance/config/.clang-format` (the command above); no line
-  exceeds 80 characters, except link URLs and the file path in a
-  `DO NOT EDIT` comment of a generated file.
+  is longer than 79 characters (the `ColumnLimit` of `.clang-format`),
+  except link URLs and the file path in a `DO NOT EDIT` comment of a
+  generated file.
 
 ### 5. Simplicity and duplication
 
@@ -447,7 +458,7 @@ names only, do not open them):
 ```markdown
 # Design review
 
-Date: <date>, on branch `<branch>`, commit `<hash>`.
+Date: <YYYY-MM-DD HH:MM>, on branch `<branch>`, commit `<hash>`.
 
 Scope: <files reviewed; that the Doxygen comments were ignored>.
 
@@ -460,16 +471,16 @@ Independence: the earlier reports in `maintenance/docs/`, and the
 commits and issues that refer to them, were deliberately not
 consulted.
 
-Summary: <n> problems (<open> open, <fixed> fixed, <withdrawn>
-withdrawn). <The most serious problems, by number, and the suggested
-order of work: defects first, then non-breaking clean-ups, then the
-breaking changes, grouped for one major release.>
+Summary: <n> problems. <The most serious problems, by number, and the
+suggested order of work: defects first, then non-breaking clean-ups,
+then the breaking changes, grouped for one major release.>
 
-<the meaning of the tags [breaking], [internal], and [confirmed]>
+<the meaning of the tags [breaking], [internal], [confirmed], and
+[deprecated]>
 
 ## 1. Defects
 
-- **#1 — <short title>.** [breaking|internal] **[confirmed]**
+- **#1 — <short title>.** **[breaking]** **[confirmed]**
   `<file>` lines <n> to <m>: <what is wrong, the evidence, and the
   suggested change>
 
@@ -493,11 +504,12 @@ breaking changes, grouped for one major release.>
 ```
 
 Paths in the report are relative to the repository root, or shorter
-when "Paths" in `.github/skills/project.md` allows it; `src/` paths are
+when "Paths" in the project facts allows it; `src/` paths are
 always written in full.
 
-Clearly mark the items related to deprecated functionality with the
-tag `[deprecated]`, and group them at the end of their section.
+Tag the items related to deprecated functionality **[deprecated]**
+(see "Judging Findings" in `.github/skills/review-common.md`), and group
+them at the end of their section.
 
 ## Procedure
 
