@@ -14,10 +14,11 @@
 
 // ----------------------------------------------------------------------------
 
-import { format, applyEdits } from 'jsonc-parser'
 import { readFileSync, writeFileSync, statSync, chmodSync, constants } from 'fs'
-import { globSync } from 'glob'
+import path from 'path'
 import { parseArgs } from 'util'
+import { globSync } from 'glob'
+import { format, applyEdits } from 'jsonc-parser'
 
 // Usage: node jsonc-format-liquid.mjs [--skip] [--ignore <glob>]... [<glob>...]
 //
@@ -26,57 +27,91 @@ import { parseArgs } from 'util'
 // --skip           Do nothing and exit successfully.
 // <glob>...        Files to format; when present, replaces the default list.
 
-const { values, positionals } = parseArgs({
-  options: {
-    ignore: { type: 'string', multiple: true },
-    skip: { type: 'boolean' },
-  },
-  allowPositionals: true,
-})
+const commandLine = [
+  'node',
+  path.relative(process.cwd(), process.argv[1]),
+  ...process.argv.slice(2),
+].join(' ')
 
-if (values.skip) {
-  console.log('Skipped by configuration, no files to process.')
-  process.exit(0)
+// ----------------------------------------------------------------------------
+
+const main = () => {
+  const usage =
+    'Usage: node jsonc-format.mjs [--skip] [--ignore <glob>]... [<glob>...]'
+
+  let parsed
+  try {
+    parsed = parseArgs({
+      options: {
+        ignore: { type: 'string', multiple: true },
+        skip: { type: 'boolean' },
+      },
+      allowPositionals: true,
+    })
+  } catch (err) {
+    console.error(`Error: ${err.message}`)
+    console.error(usage)
+    return 1
+  }
+  const { values, positionals } = parsed
+
+  if (values.skip) {
+    console.log('Skipped by configuration, no files to process.')
+    console.log(`\n'${commandLine}' done`)
+    return 0
+  }
+
+  const defaultIgnore = [
+    '**/node_modules/**',
+    '**/xpacks/**',
+    '**/builds/**',
+    '**/website/**',
+    // Project specific ignores, like the following, should be added to
+    // `jsoncFormatIgnore` in config/top-templates.json.
+    // '**/benchmarks-frameworks/**',
+    // '**/stm32cubemx/**',
+    // '**/CMSIS/**',
+    // '**/Device/**',
+  ]
+
+  // The `xcdl*.json` is included temporarily, until it'll be renamed as jsonc.
+  const defaultPatterns = ['**/*.jsonc', '**/xcdl*.json']
+
+  const patterns = positionals.length ? positionals : defaultPatterns
+
+  const ignore = [...defaultIgnore, ...(values.ignore ?? [])]
+
+  console.log()
+  console.log(`patterns: ${patterns.join(' ')}`)
+  console.log(`ignore: ${ignore.join(' ')}`)
+
+  const files = globSync(patterns, { ignore })
+
+  console.log()
+
+  for (const file of files) {
+    const mode = statSync(file).mode
+    chmodSync(file, mode | constants.S_IWUSR)
+    const text = readFileSync(file, 'utf8')
+    const edits = format(text, undefined, { tabSize: 2, insertSpaces: true })
+    const formatted = applyEdits(text, edits)
+    writeFileSync(file, formatted)
+    chmodSync(file, mode)
+
+    console.log(file)
+  }
+
+  console.log(`\n'${commandLine}' done`)
+  return 0
 }
 
-const defaultIgnore = [
-  '**/node_modules/**',
-  '**/xpacks/**',
-  '**/builds/**',
-  '**/website/**',
-  // Project specific ignores, like the following, should be added to
-  // `jsoncFormatIgnore` in config/top-templates.json.
-  // '**/benchmarks-frameworks/**',
-  // '**/stm32cubemx/**',
-  // '**/CMSIS/**',
-  // '**/Device/**',
-]
+// ----------------------------------------------------------------------------
 
-// The `xcdl*.json` is included temporarily, until it'll be renamed as jsonc.
-const defaultPatterns = ['**/*.jsonc', '**/xcdl*.json']
-
-const patterns = positionals.length ? positionals : defaultPatterns
-
-const ignore = [...defaultIgnore, ...(values.ignore ?? [])]
-
-console.log()
-console.log(`patterns: ${patterns.join(' ')}`)
-console.log(`ignore: ${ignore.join(' ')}`)
-
-const files = globSync(patterns, { ignore })
-
-console.log()
-
-for (const file of files) {
-  const mode = statSync(file).mode
-  chmodSync(file, mode | constants.S_IWUSR)
-  const text = readFileSync(file, 'utf8')
-  const edits = format(text, undefined, { tabSize: 2, insertSpaces: true })
-  const formatted = applyEdits(text, edits)
-  writeFileSync(file, formatted)
-  chmodSync(file, mode)
-
-  console.log(file)
+try {
+  process.exitCode = main()
+} catch (err) {
+  console.error(err.stderr?.trim() || err.message || err)
+  process.exitCode = 2
 }
 
 // ----------------------------------------------------------------------------
