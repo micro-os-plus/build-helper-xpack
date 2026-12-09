@@ -17,7 +17,7 @@
 // Invoked via the consuming project's `generate-tests-commons` npm script
 // (in `tests/package.json`).
 
-import { existsSync, rmSync } from 'fs'
+import { existsSync, rmSync, statSync } from 'fs'
 import path from 'path'
 import { pathToFileURL } from 'url'
 import { globSync } from 'glob'
@@ -55,6 +55,7 @@ const {
   checkIfShouldIgnorePath,
   prepareToPaths,
   computeContext,
+  ExpectedError,
   substitute,
   processFile,
 } = await import(
@@ -72,6 +73,43 @@ const templatesFolderPath = path.join(
 const partialsFolderPath = path.join(templatesFolderPath, 'partials')
 
 // ----------------------------------------------------------------------------
+
+// Removes the destination folder corresponding to a template folder
+// named `_common`, replacing the `--remove-folder` branch of the bash
+// `process-template-item.sh` script.
+const removeCommonFolder = (relativeFolderPath, projectFolderPath, options) => {
+  if (checkIfShouldIgnorePath(relativeFolderPath, options.acceptedPath)) {
+    return
+  }
+
+  const fromRelativeFolderPath = relativeFolderPath.replace(/^\.\//, '')
+  const fromAbsoluteFolderPath = path.join(
+    templatesFolderPath,
+    'common',
+    fromRelativeFolderPath
+  )
+  if (!statSync(fromAbsoluteFolderPath).isDirectory()) {
+    throw new ExpectedError(`${fromRelativeFolderPath} not a folder`)
+  }
+
+  // Note: unlike prepareToPaths(), _micro-os-plus is intentionally not
+  // substituted here, matching the original bash behaviour.
+  const toRelativeFolderPath = relativeFolderPath
+    .replace('/_xpack/', '/')
+    .replace('/_xpack-dev-tools/', '/')
+    .replace(/^\.\//, '')
+  const toAbsoluteFolderPath = path.join(
+    projectFolderPath,
+    toRelativeFolderPath
+  )
+
+  if (existsSync(toAbsoluteFolderPath)) {
+    console.log(`rm ${toRelativeFolderPath}`)
+    if (!options.doDryRun) {
+      rmSync(toAbsoluteFolderPath, { recursive: true, force: true })
+    }
+  }
+}
 
 // Removes the destination file corresponding to a template item, replacing
 // the `--remove` branch of the bash `process-template-item.sh` script.
@@ -204,151 +242,174 @@ const platformNameOf = (relativeFilePath) => {
 
 // ----------------------------------------------------------------------------
 
-const argv = process.argv.slice(2)
+const main = () => {
+  const argv = process.argv.slice(2)
 
-// Parse --init, --dry-run, --micro-os-plus.
-const options = parseOptions(argv)
+  // Parse --init, --dry-run, --micro-os-plus.
+  const options = parseOptions(argv)
 
-if (!options.isMicroOsPlus && !options.isMicroOsPlusIII) {
-  console.log('Unsupported configuration...')
-  process.exit(1)
-}
-
-// The script is invoked via the following tests npm script:
-// "generate-tests-commons": "node node_modules/@micro-os-plus/build-helper/maintenance/scripts/generate-tests-commons.mjs"
-const currentFolderPath = path.dirname(
-  path.dirname(path.dirname(path.dirname(path.dirname(scriptFolderPath))))
-)
-const projectFolderPath = path.dirname(currentFolderPath)
-const testsFolderPath = path.join(projectFolderPath, 'tests')
-
-let templatesRelativeFolderPath = templatesFolderPath.startsWith(
-  `${projectFolderPath}/`
-)
-  ? templatesFolderPath.slice(projectFolderPath.length + 1)
-  : templatesFolderPath
-templatesRelativeFolderPath = templatesRelativeFolderPath.replace(
-  /^.*?node_modules\/@xpack\//,
-  ''
-)
-templatesRelativeFolderPath = templatesRelativeFolderPath.replace(
-  /^.*?node_modules\/@micro-os-plus\//,
-  ''
-)
-
-// ----------------------------------------------------------------------------
-
-// Process package.json files and leave results in the context object.
-const context = computeContext({ projectFolderPath, testsFolderPath, options })
-
-// ----------------------------------------------------------------------------
-
-if (options.doDryRun) {
-  console.log()
-  console.log('Dry run!')
-}
-
-// ----------------------------------------------------------------------------
-
-if (options.doInit) {
-  substitute({
-    context,
-    fromAbsoluteFolderPath: path.join(
-      templatesFolderPath,
-      'common',
-      '_micro-os-plus',
-      'tests'
-    ),
-    partialsFolderPath,
-    fromRelativeFilePath: 'package-merge-liquid.json',
-    toAbsoluteFilePath: path.join(testsFolderPath, 'package.json'),
-    substitutionPrefix: '',
-    doDryRun: options.doDryRun,
-  })
-} else {
-  console.log()
-  console.log(`Processing template from ${templatesFolderPath}...`)
-  console.log()
-  console.log('Common files, cleanups...')
-
-  const commonFolderPath = path.join(templatesFolderPath, 'common')
-  // Preliminary pass to remove _common folders.
-  const commonDirs = globSync('**/_common', {
-    cwd: commonFolderPath,
-    dot: true,
-  })
-    .filter((entry) =>
-      statSync(path.join(commonFolderPath, entry)).isDirectory()
-    )
-    .sort()
-
-  for (const relativeFolderPath of commonDirs) {
-    removeCommonFolder(`./${relativeFolderPath}`, projectFolderPath, options)
+  if (!options.isMicroOsPlus && !options.isMicroOsPlusIII) {
+    console.log('Unsupported configuration...')
+    return 1
   }
 
-  console.log()
-  console.log('Common files, overridden...')
+  // The script is invoked via the following tests npm script:
+  // "generate-tests-commons": "node node_modules/@micro-os-plus/build-helper/maintenance/scripts/generate-tests-commons.mjs"
+  const currentFolderPath = path.dirname(
+    path.dirname(path.dirname(path.dirname(path.dirname(scriptFolderPath))))
+  )
+  const projectFolderPath = path.dirname(currentFolderPath)
+  const testsFolderPath = path.join(projectFolderPath, 'tests')
 
-  const commonSubstitutionPrefix = `${templatesRelativeFolderPath}/common`
+  let templatesRelativeFolderPath = templatesFolderPath.startsWith(
+    `${projectFolderPath}/`
+  )
+    ? templatesFolderPath.slice(projectFolderPath.length + 1)
+    : templatesFolderPath
+  templatesRelativeFolderPath = templatesRelativeFolderPath.replace(
+    /^.*?node_modules\/@xpack\//,
+    ''
+  )
+  templatesRelativeFolderPath = templatesRelativeFolderPath.replace(
+    /^.*?node_modules\/@micro-os-plus\//,
+    ''
+  )
 
-  const commonFiles = globSync('**/*', {
-    cwd: commonFolderPath,
-    dot: true,
-    nodir: true,
-  }).sort()
+  // --------------------------------------------------------------------------
 
-  const platforms = context.testsConfig.platforms
+  // Process package.json files and leave results in the context object.
+  const context = computeContext({
+    projectFolderPath,
+    testsFolderPath,
+    options,
+  })
 
-  for (const relativeFilePath of commonFiles) {
-    const item = `./${relativeFilePath}`
+  // --------------------------------------------------------------------------
 
-    // Process platform-specific templates only if the platform is
-    // included in the configuration.
-    if (
-      !item.includes('platforms') ||
-      platforms.includes(platformNameOf(item))
-    ) {
-      processTemplateItem(item, projectFolderPath, {
-        context,
-        options,
-        doForce: true,
-        fromAbsoluteFolderPath: commonFolderPath,
-        substitutionPrefix: commonSubstitutionPrefix,
-      })
+  if (options.doDryRun) {
+    console.log()
+    console.log('Dry run!')
+  }
+
+  // --------------------------------------------------------------------------
+
+  if (options.doInit) {
+    substitute({
+      context,
+      fromAbsoluteFolderPath: path.join(
+        templatesFolderPath,
+        'common',
+        '_micro-os-plus',
+        'tests'
+      ),
+      partialsFolderPath,
+      fromRelativeFilePath: 'package-merge-liquid.json',
+      toAbsoluteFilePath: path.join(testsFolderPath, 'package.json'),
+      substitutionPrefix: '',
+      doDryRun: options.doDryRun,
+    })
+  } else {
+    console.log()
+    console.log(`Processing template from ${templatesFolderPath}...`)
+    console.log()
+    console.log('Common files, cleanups...')
+
+    const commonFolderPath = path.join(templatesFolderPath, 'common')
+    // Preliminary pass to remove _common folders. It might not be used:
+    // the templates have no `_common` folder at present.
+    const commonDirs = globSync('**/_common', {
+      cwd: commonFolderPath,
+      dot: true,
+    })
+      .filter((entry) =>
+        statSync(path.join(commonFolderPath, entry)).isDirectory()
+      )
+      .sort()
+
+    for (const relativeFolderPath of commonDirs) {
+      removeCommonFolder(`./${relativeFolderPath}`, projectFolderPath, options)
+    }
+
+    console.log()
+    console.log('Common files, overridden...')
+
+    const commonSubstitutionPrefix = `${templatesRelativeFolderPath}/common`
+
+    const commonFiles = globSync('**/*', {
+      cwd: commonFolderPath,
+      dot: true,
+      nodir: true,
+    }).sort()
+
+    const platforms = context.testsConfig.platforms
+
+    for (const relativeFilePath of commonFiles) {
+      const item = `./${relativeFilePath}`
+
+      // Process platform-specific templates only if the platform is
+      // included in the configuration.
+      if (
+        !item.includes('platforms') ||
+        platforms.includes(platformNameOf(item))
+      ) {
+        processTemplateItem(item, projectFolderPath, {
+          context,
+          options,
+          doForce: true,
+          fromAbsoluteFolderPath: commonFolderPath,
+          substitutionPrefix: commonSubstitutionPrefix,
+        })
+      }
+    }
+
+    console.log()
+    console.log('First time proposals...')
+    console.log()
+
+    const firstTimeFolderPath = path.join(templatesFolderPath, 'first-time')
+    const firstTimeSubstitutionPrefix = `${templatesRelativeFolderPath}/first-time`
+
+    const firstTimeFiles = globSync('**/*', {
+      cwd: firstTimeFolderPath,
+      dot: true,
+      nodir: true,
+    }).sort()
+
+    for (const relativeFilePath of firstTimeFiles) {
+      const item = `./${relativeFilePath}`
+      if (
+        !item.includes('platforms') ||
+        platforms.includes(platformNameOf(item))
+      ) {
+        processTemplateItem(item, projectFolderPath, {
+          context,
+          options,
+          doForce: false,
+          fromAbsoluteFolderPath: firstTimeFolderPath,
+          substitutionPrefix: firstTimeSubstitutionPrefix,
+        })
+      }
     }
   }
 
   console.log()
-  console.log('First time proposals...')
-  console.log()
+  console.log(`'${scriptName} ${argv.join(' ')}' done`)
 
-  const firstTimeFolderPath = path.join(templatesFolderPath, 'first-time')
-  const firstTimeSubstitutionPrefix = `${templatesRelativeFolderPath}/first-time`
-
-  const firstTimeFiles = globSync('**/*', {
-    cwd: firstTimeFolderPath,
-    dot: true,
-    nodir: true,
-  }).sort()
-
-  for (const relativeFilePath of firstTimeFiles) {
-    const item = `./${relativeFilePath}`
-    if (
-      !item.includes('platforms') ||
-      platforms.includes(platformNameOf(item))
-    ) {
-      processTemplateItem(item, projectFolderPath, {
-        context,
-        options,
-        doForce: false,
-        fromAbsoluteFolderPath: firstTimeFolderPath,
-        substitutionPrefix: firstTimeSubstitutionPrefix,
-      })
-    }
-  }
+  return 0
 }
 
 // ----------------------------------------------------------------------------
 
-console.log()
-console.log(`'${scriptName} ${argv.join(' ')}' done`)
+try {
+  process.exitCode = main()
+} catch (err) {
+  if (err instanceof ExpectedError) {
+    console.error(err.message)
+    process.exitCode = 1
+  } else {
+    console.error(err.stderr?.trim() || err.message || err)
+    process.exitCode = 2
+  }
+}
+
+// ----------------------------------------------------------------------------
