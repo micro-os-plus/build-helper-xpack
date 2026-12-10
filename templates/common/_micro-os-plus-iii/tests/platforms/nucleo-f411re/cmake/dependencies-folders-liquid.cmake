@@ -33,7 +33,7 @@ message (
 set (
   xpack_dependencies_folders
   #
-  # Project dependencies.
+  # Portable dependencies.
   "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/arm-cmsis-rtos-validator"
   "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/chan-fatfs"
   #

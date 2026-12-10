@@ -61,7 +61,7 @@ target_sources (micro-os-plus-platform-interface INTERFACE)
 target_compile_definitions (
   micro-os-plus-platform-interface
   INTERFACE
-    MICRO_OS_PLUS_PLATFORM_NATIVE
+    MICRO_OS_PLUS_PLATFORM_SYNTHETIC_POSIX
     # The RTOS configuration is in `cmsis-plus/os-app-config.h`, provided
     # by each test.
     OS_USE_OS_APP_CONFIG_H

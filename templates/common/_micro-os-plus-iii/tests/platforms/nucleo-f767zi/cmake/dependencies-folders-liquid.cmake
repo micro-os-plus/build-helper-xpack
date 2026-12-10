@@ -39,6 +39,7 @@ set (
   #
   # Platform specific dependencies.
   "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-os-plus-iii-cortexm"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/device-stm32f767zit6-cubemx"
 )
 
 # -----------------------------------------------------------------------------

@@ -11,7 +11,6 @@
 # If a copy of the license was not distributed with this file, it can be
 # obtained from https://opensource.org/licenses/mit.
 #
-
 # -----------------------------------------------------------------------------
 
 # Create the platform specific library.
@@ -22,8 +21,8 @@ message (VERBOSE "Processing 'tests/platforms/${PLATFORM_NAME}/'...")
 
 # -----------------------------------------------------------------------------
 
-# TODO: update to separate device-stm32f4-extras, when ready.
-add_subdirectory ("device")
+# The device library, `micro-os-plus::device-stm32f411re`.
+add_subdirectory ("device-stm32f411re")
 
 # -----------------------------------------------------------------------------
 
@@ -34,7 +33,10 @@ target_include_directories (
   micro-os-plus-platform-interface INTERFACE "include"
 )
 
-target_sources (micro-os-plus-platform-interface INTERFACE "src/hooks.cpp")
+target_sources (
+  micro-os-plus-platform-interface INTERFACE "src/hooks.cpp"
+                                             "src/led-green.cpp"
+)
 
 target_compile_definitions (
   micro-os-plus-platform-interface
@@ -43,7 +45,9 @@ target_compile_definitions (
             # provided by each test.
             OS_USE_OS_APP_CONFIG_H
             $<$<CONFIG:Debug>:TRACE>
-            # _POSIX_C_SOURCE=200809L
+            # Full POSIX conformance:
+            # https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap02.html#tag_02_01_03
+            _POSIX_C_SOURCE=200809L
             # For S_IREAD
             _GNU_SOURCE
 )
@@ -52,12 +56,11 @@ set (
   xpack_platform_common_options
   -mcpu=cortex-m4
   -mthumb
-  # -mfloat-abi=soft
   -mfloat-abi=hard
   # -fno-move-loop-invariants
   # Embedded builds must be warning free.
   -Werror
-  # -flto fails to run on QEMU.
+  # -flto is not used, for consistency with the other platforms.
   # $<$<CONFIG:Release>:-flto>
   # $<$<CONFIG:MinSizeRel>:-flto>
   $<$<CONFIG:Debug>:-fno-omit-frame-pointer>
@@ -83,7 +86,7 @@ target_compile_options (
 target_link_options (
   micro-os-plus-platform-interface
   INTERFACE
-  -v
+  # -v
   ${xpack_platform_common_options}
   -nostartfiles
   # --specs=rdimon.specs -Wl,--start-group -lgcc -lc -lc -lm -lrdimon
@@ -104,7 +107,7 @@ endif ()
 
 target_link_libraries (
   micro-os-plus-platform-interface INTERFACE micro-os-plus::architecture
-                                             micro-os-plus::device
+                                             micro-os-plus::device-stm32f411re
 )
 
 if (COMMAND xpack_display_target_lists)

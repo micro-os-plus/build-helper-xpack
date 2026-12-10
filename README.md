@@ -82,10 +82,20 @@ for example:
 
 The generator reads the configuration of the project from
 `tests/config/tests-templates.json` (or from the `testsConfig` property of
-`tests/package.json`), which selects the boards and the optional parts
-(`boards`, `boardConfigurations`, `hasUnitCommon`, `hasFootprintBenchmarks`,
-`skipMeson`, and `skipXcdl`). To preview the changes without writing the
-files, add the `--dry-run` option.
+`tests/package.json`):
+
+- `platforms` - the platforms whose folders are generated;
+- `tests` - the test applications whose libraries are defined in the
+  generated CMake files;
+- `hasUnitCommon`, `hasFootprintBenchmarks`, `skipMeson`, and `skipXcdl` -
+  the optional parts.
+
+The `boards` and `boardConfigurations` lists are not yet read by the
+generator; they are kept for a planned use, and must be kept in step with
+the `configs-boards` property of `tests/package.json` by hand.
+
+To preview the changes without writing the files, add the `--dry-run`
+option.
 
 ## Developer info
 

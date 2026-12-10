@@ -1,0 +1,43 @@
+# device-stm32f411re
+
+This folder defines the STM32F411RET6 device on the CMSIS registers, without
+the STM32CubeMX generated code, the HAL, or the BSP. The CMSIS headers are
+provided by the `@micro-os-plus/device-stm32f411ret6-cubemx` package, via
+the `micro-os-plus::stm32cubemx-cmsis` library, which adds only the include
+folders and the definitions of the CMSIS headers, not those of the HAL.
+
+The result is the CMake interface library
+`micro-os-plus::device-stm32f411re` (target
+`micro-os-plus-device-stm32f411re-interface`), which defines the
+`MICRO_OS_PLUS_DEVICE_STM32F411RE` macro, and links:
+
+- `micro-os-plus::stm32cubemx-cmsis`, the CMSIS headers of the device
+  package
+
+## Include folders
+
+- `include`, with `<cmsis_device.h>` and `<stm32f411re/system-clock.h>` (the
+  `device::system_clock` driver)
+
+## Source files
+
+- `src/vectors-stm32f411xe.c` - the interrupt vectors, generated from the
+  CMSIS startup templates of the STM32Cube packages, in the `.isr_vector`
+  section.
+- `src/exception-handlers.cpp` - the `SysTick_Handler()`, which calls
+  `os_systick_handler()`; the HAL is not used, so there is no
+  `HAL_IncTick()` call.
+- `src/system-clock.cpp` - the `device::system_clock` driver, which brings
+  the system clock up to 96 MHz, from the 8 MHz clock of the ST-LINK, in HSE
+  bypass mode (the device maximum is 100 MHz).
+- `src/system-stm32f411xe.cpp` - it replaces the CubeMX generated
+  `system_*.c` file; it defines `SystemCoreClock` (without an initialiser,
+  in `.bss`), the `system_clock` instance, and the `SystemInit()` and
+  `SystemCoreClockUpdate()` functions, which read the frequency back from
+  the clock registers.
+
+## Linker scripts
+
+- `linker-scripts/mem.ld` - the memory map (the `FLASH` and `RAM` regions).
+- `linker-scripts/sections-flash.ld` - the sections, the same for all the
+  STM32 platforms.

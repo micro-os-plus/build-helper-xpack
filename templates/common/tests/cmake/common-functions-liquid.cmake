@@ -297,3 +297,105 @@ function (add_qemu_test)
 endfunction ()
 
 # -----------------------------------------------------------------------------
+
+# add_openocd_test(NAME <test-name> COMMAND <elf-name> [argv[1] argv[2] ...])
+#
+# Registers a test that programs the ELF into a physical board via OpenOCD,
+# and runs it with semihosting.
+#
+# <elf-name> is the base name of the ELF file (without the .elf extension) and
+# becomes argv[0] in the semihosting configuration. The remaining arguments are
+# passed as argv[1], argv[2], etc.
+#
+# The platform defines, before the calls:
+#
+# - XPACK_OPENOCD_BINARY: the OpenOCD executable (default `openocd`);
+# - XPACK_OPENOCD_ARGS: the arguments that disable the ports and select the
+#   probe and the target (`-s`, `-f`, and `-c` options);
+# - XPACK_OPENOCD_RUN_COMMANDS: optional OpenOCD commands, executed after the
+#   programming and before the semihosting setup (for example to select the
+#   core of a dual-core device);
+# - XPACK_OPENOCD_USB_SETTLE_DELAY_SECONDS: the delay between consecutive
+#   OpenOCD tests (default 2; 0 disables it).
+#
+# The program is started with `reset halt` and `resume`, not with `reset`: an
+# early semihosting call may halt the core while OpenOCD is still in the reset
+# procedure, and remain unserviced.
+#
+# Back-to-back OpenOCD sessions were observed to fail intermittently in the
+# "verify" step, with USB communication errors ("error reading USB data",
+# "Pipe error", "CMSIS-DAP command SWD_Sequence failed"), most likely because
+# the USB stack of the probe or of the host had not yet settled after the
+# previous session released the device. Thus a settle delay test is inserted
+# between consecutive OpenOCD tests, and the dependencies are chained, so that
+# ctest runs them strictly in order: previous test, delay, this test.
+
+function (add_openocd_test)
+
+  cmake_parse_arguments (PARSE_ARGV 0 arg "" "NAME" "COMMAND")
+
+  # First element is the ELF base name (argv[0] in the semihosting config).
+  list (GET arg_COMMAND 0 elf_name)
+
+  set (semihosting_cmdline "arm semihosting_cmdline")
+  foreach (a IN LISTS arg_COMMAND)
+    string (APPEND semihosting_cmdline " ${a}")
+  endforeach ()
+
+  if (DEFINED XPACK_OPENOCD_BINARY)
+    set (openocd_binary "${XPACK_OPENOCD_BINARY}")
+  else ()
+    set (openocd_binary "openocd")
+  endif ()
+
+  if (DEFINED XPACK_OPENOCD_USB_SETTLE_DELAY_SECONDS)
+    set (settle_delay "${XPACK_OPENOCD_USB_SETTLE_DELAY_SECONDS}")
+  else ()
+    set (settle_delay "2")
+  endif ()
+
+  set (run_args "")
+  foreach (c IN LISTS XPACK_OPENOCD_RUN_COMMANDS)
+    list (APPEND run_args -c "${c}")
+  endforeach ()
+
+  set (openocd_depends "")
+  if (DEFINED XPACK_LAST_OPENOCD_TEST_NAME)
+    if (settle_delay GREATER 0)
+      set (settle_test_name "${arg_NAME}-usb-settle-delay")
+      add_test (NAME "${settle_test_name}" COMMAND "${CMAKE_COMMAND}" -E sleep
+                                                   "${settle_delay}"
+      )
+      set_tests_properties (
+        "${settle_test_name}" PROPERTIES DEPENDS
+                                         "${XPACK_LAST_OPENOCD_TEST_NAME}"
+      )
+      set (openocd_depends "${settle_test_name}")
+    else ()
+      set (openocd_depends "${XPACK_LAST_OPENOCD_TEST_NAME}")
+    endif ()
+  endif ()
+
+  add_test (
+    NAME "${arg_NAME}"
+    COMMAND
+      "${openocd_binary}${extension}" ${XPACK_OPENOCD_ARGS} -c
+      "program ${elf_name}.elf verify" ${run_args} -c "arm semihosting enable"
+      -c "${semihosting_cmdline}" -c "reset halt" -c "resume"
+  )
+
+  if (openocd_depends)
+    set_tests_properties ("${arg_NAME}" PROPERTIES DEPENDS "${openocd_depends}")
+  endif ()
+
+  set (
+    XPACK_LAST_OPENOCD_TEST_NAME
+    "${arg_NAME}"
+    PARENT_SCOPE
+  )
+
+  message (VERBOSE "T> ${arg_NAME}")
+
+endfunction ()
+
+# -----------------------------------------------------------------------------

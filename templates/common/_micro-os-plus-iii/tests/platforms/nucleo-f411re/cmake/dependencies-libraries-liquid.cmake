@@ -24,11 +24,10 @@ message (
 
 # -----------------------------------------------------------------------------
 
-# More libraries in addition to common ones (common-options, diag-trace,
-# platform and semihosting). Included in `cmake/project-functions.cmake`.
+# More libraries in addition to common ones (common-options and platform).
+# Included in `cmake/project-functions.cmake`.
 
-# No HAL/CubeMX driver objects any more; the clock and the LED are brought up
-# directly on the CMSIS registers (see device-stm32f411re/CMakeLists.txt).
+# The tested library, linked to all tests.
 set (xpack_dependencies_libraries)
 
 # -----------------------------------------------------------------------------

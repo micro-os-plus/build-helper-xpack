@@ -1,47 +1,80 @@
-# platforms/qemu-cortex-m0
+# platforms/qemu-cortex-m3
 
-Support files for building Cortex-M3 application to run on the
-QEMU "mps2-an385" emulated board.
+Support files for building the Cortex-M3 tests to run on the QEMU
+`mps2-an385` emulated board, with the `cortex-m3` CPU.
+
+The device definitions (the interrupt vectors, `<cmsis_device.h>`, and the
+linker scripts) are in the
+`@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm` package (CMake
+target `micro-os-plus::iii-device-qemu-cortexm`).
+
+The code is compiled with `-mcpu=cortex-m3` and `-mfloat-abi=soft`.
+
+## Prerequisites
+
+- QEMU (`qemu-system-arm`, from `@xpack-dev-tools/qemu-arm`, installed by
+  `xpm`)
+
+## CMake library
+
+The platform is the CMake interface library `micro-os-plus::platform`
+(target `micro-os-plus-platform-interface`), defined in `CMakeLists.txt`. It
+has no sources of its own; it sets the compiler and linker options of the
+tests.
+
+It defines the `MICRO_OS_PLUS_PLATFORM_QEMU_CORTEX_M3` macro, and links:
+
+- `micro-os-plus::architecture`, the Cortex-M port
+  (`micro-os-plus::iii-cortexm`)
+- `micro-os-plus::iii-device-qemu-cortexm`, the device
+
+The device macro, `MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M3`, is set in
+`cmake/definitions.cmake`, with the folder and the name of the linker
+script.
 
 ## Include folders
 
-The following folders should be passed to the compiler during the build:
+The folders passed to the compiler are:
 
-- none
+- `include`, with `<cmsis-plus/platform.h>`
 
 ## Source files
 
-The source files to be added to user projects are:
-
-- none
+None; the platform has no source files of its own.
 
 ## Memory range
 
-The applications are built for the following memory range:
+The tests are built for the following memory range:
 
-- FLASH: 0x0000_0000-0x007F_FFFF (8 MB)
-- RAM: 0x2000_0000-0x207F_FFFF (8 MB)
-- HEAP: 0x2100_0000-0x21FF_FFFF (16 MB)
-- stack: 0x2200_0000
+- FLASH: 0x0000_0000-0x003F_FFFF (4 MB)
+- RAM: 0x2000_0000-0x203F_FFFF (4 MB)
+- stack: 0x2040_0000 (top of `RAM`)
 
-The heap and stack are set automatically in `_startup()` to the values
-returned by `SEMIHOSTING_SYS_HEAPINFO`.
+The main stack (3 KB) is at the top of `RAM`; the free store is between the
+end of the static data and the main stack.
+
+The memory map is in `linker-scripts/mem-mps2-an385.ld`, and the sections
+are in `linker-scripts/sections-flash.ld`, both in the device package.
 
 ## QEMU invocation
 
-To run tests, pass the ELF file and the arguments:
+The tests are run by CTest, with `add_qemu_test()`
+(`cmake/common-functions.cmake`); the arguments are in
+`cmake/artefacts.cmake`. To run a test manually, pass the ELF file and the
+arguments:
 
 ```sh
-qemu-system-arm --machine mps2-an365 --cpu cortex-m3 --nographic -d unimp,guest_errors --kernel "unit-test.elf" --semihosting-config enable=on,target=native,arg=unit-test
+qemu-system-arm --machine mps2-an385 --cpu cortex-m3 --kernel unit-test.elf --nographic -d unimp,guest_errors --semihosting-config enable=on,target=native,arg=unit-test -D unit-test-qemu.log
 ```
 
-For debug sessions start QEMU in GDB server mode by passing both `-s -S`:
+For a debug session, start QEMU as a GDB server, halted, by passing both
+`-s` and `-S`:
 
 ```sh
-qemu-system-arm --machine mps2-an5365 --cpu cortex-m3 --nographic -d unimp,guest_errors -s -S --semihosting-config enable=on,target=native,arg=test
+qemu-system-arm --machine mps2-an385 --cpu cortex-m3 --kernel unit-test.elf --nographic -d unimp,guest_errors --semihosting-config enable=on,target=native,arg=unit-test -s -S
 ```
 
 ## Links
 
 - [QEMU Arm](https://www.qemu.org/docs/master/system/target-arm.html)
-- [virt](https://www.qemu.org/docs/master/system/arm/virt.html)
+- [Arm MPS2 and MPS3 boards](https://www.qemu.org/docs/master/system/arm/mps2.html)
