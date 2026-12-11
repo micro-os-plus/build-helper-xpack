@@ -14,15 +14,16 @@
 
 /**
  * @file
- * @brief The table of the interrupt vectors of the STM32H533xx.
+ * @brief The interrupt vectors of the STM32H533xx.
  *
  * @details
  * The table starts with the initial value of the main stack pointer and
  * the Cortex-M exception handlers, defined by the µOS++ startup code, the
  * RTOS, and the Cortex-M port, followed by the device interrupt handlers.
- * The list of the device interrupt handlers was generated from the
- * `startup_stm32h533xx.s` file of the `device-stm32h533ret6-cubemx` package,
- * which is not linked.
+ * The list of the device interrupt handlers was generated with
+ * `convert-startup-to-vectors.mjs` from the file
+ * `stm32cubemx/startup_stm32h533xx.s`
+ * of the `device-stm32h533ret6-cubemx` package, which is not linked.
  */
 
 // clang-format off
@@ -71,114 +72,223 @@ SecureFault_Handler(void);
  * @par Returns
  *  Nothing.
  */
-void WWDG_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void PVD_AVD_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void RTC_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void RTC_S_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void TAMP_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void RAMCFG_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void FLASH_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void FLASH_S_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void GTZC_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void RCC_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void RCC_S_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void EXTI0_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void EXTI1_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void EXTI2_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void EXTI3_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void EXTI4_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void EXTI5_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void EXTI6_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void EXTI7_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void EXTI8_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void EXTI9_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void EXTI10_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void EXTI11_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void EXTI12_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void EXTI13_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void EXTI14_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void EXTI15_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void GPDMA1_Channel0_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void GPDMA1_Channel1_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void GPDMA1_Channel2_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void GPDMA1_Channel3_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void GPDMA1_Channel4_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void GPDMA1_Channel5_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void GPDMA1_Channel6_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void GPDMA1_Channel7_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void IWDG_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void SAES_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void ADC1_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void DAC1_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void FDCAN1_IT0_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void FDCAN1_IT1_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void TIM1_BRK_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void TIM1_UP_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void TIM1_TRG_COM_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void TIM1_CC_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void TIM2_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void TIM3_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void TIM4_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void TIM5_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void TIM6_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void TIM7_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void I2C1_EV_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void I2C1_ER_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void I2C2_EV_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void I2C2_ER_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void SPI1_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void SPI2_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void SPI3_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void USART1_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void USART2_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void USART3_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void UART4_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void UART5_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void LPUART1_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void LPTIM1_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void TIM8_BRK_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void TIM8_UP_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void TIM8_TRG_COM_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void TIM8_CC_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void ADC2_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void LPTIM2_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void TIM15_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void USB_DRD_FS_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void CRS_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void UCPD1_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void FMC_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void OCTOSPI1_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void SDMMC1_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void I2C3_EV_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void I2C3_ER_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void SPI4_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void USART6_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void GPDMA2_Channel0_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void GPDMA2_Channel1_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void GPDMA2_Channel2_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void GPDMA2_Channel3_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void GPDMA2_Channel4_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void GPDMA2_Channel5_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void GPDMA2_Channel6_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void GPDMA2_Channel7_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void FPU_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void ICACHE_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void DCACHE1_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void DCMI_PSSI_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void FDCAN2_IT0_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void FDCAN2_IT1_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void DTS_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void RNG_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void OTFDEC1_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void AES_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void HASH_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void PKA_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void CEC_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void TIM12_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void I3C1_EV_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void I3C1_ER_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void I3C2_EV_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
-void I3C2_ER_IRQHandler(void) __attribute__ ((weak, alias ("Default_Handler")));
+
+void __attribute__ ((weak, alias ("Default_Handler")))
+WWDG_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+PVD_AVD_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+RTC_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+RTC_S_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+TAMP_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+RAMCFG_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+FLASH_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+FLASH_S_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+GTZC_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+RCC_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+RCC_S_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+EXTI0_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+EXTI1_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+EXTI2_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+EXTI3_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+EXTI4_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+EXTI5_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+EXTI6_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+EXTI7_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+EXTI8_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+EXTI9_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+EXTI10_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+EXTI11_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+EXTI12_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+EXTI13_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+EXTI14_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+EXTI15_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+GPDMA1_Channel0_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+GPDMA1_Channel1_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+GPDMA1_Channel2_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+GPDMA1_Channel3_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+GPDMA1_Channel4_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+GPDMA1_Channel5_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+GPDMA1_Channel6_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+GPDMA1_Channel7_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+IWDG_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+SAES_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+ADC1_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+DAC1_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+FDCAN1_IT0_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+FDCAN1_IT1_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+TIM1_BRK_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+TIM1_UP_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+TIM1_TRG_COM_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+TIM1_CC_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+TIM2_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+TIM3_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+TIM4_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+TIM5_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+TIM6_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+TIM7_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+I2C1_EV_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+I2C1_ER_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+I2C2_EV_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+I2C2_ER_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+SPI1_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+SPI2_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+SPI3_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+USART1_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+USART2_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+USART3_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+UART4_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+UART5_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+LPUART1_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+LPTIM1_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+TIM8_BRK_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+TIM8_UP_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+TIM8_TRG_COM_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+TIM8_CC_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+ADC2_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+LPTIM2_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+TIM15_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+USB_DRD_FS_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+CRS_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+UCPD1_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+FMC_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+OCTOSPI1_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+SDMMC1_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+I2C3_EV_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+I2C3_ER_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+SPI4_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+USART6_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+GPDMA2_Channel0_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+GPDMA2_Channel1_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+GPDMA2_Channel2_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+GPDMA2_Channel3_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+GPDMA2_Channel4_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+GPDMA2_Channel5_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+GPDMA2_Channel6_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+GPDMA2_Channel7_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+FPU_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+ICACHE_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+DCACHE1_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+DCMI_PSSI_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+FDCAN2_IT0_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+FDCAN2_IT1_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+DTS_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+RNG_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+OTFDEC1_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+AES_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+HASH_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+PKA_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+CEC_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+TIM12_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+I3C1_EV_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+I3C1_ER_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+I3C2_EV_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+I3C2_ER_IRQHandler(void);
 
 /** @} */
 
@@ -206,7 +316,7 @@ typedef void
 
 // ----------------------------------------------------------------------------
 
-#if defined(__GNUC__)
+#if defined(__GNUC__) // Both GCC and Clang, since Clang defines it too.
 #pragma GCC diagnostic push
 
 #pragma GCC diagnostic ignored "-Wpedantic"
@@ -245,8 +355,7 @@ handler_ptr_t _interrupt_vectors[] =
     SysTick_Handler,                   // The SysTick handler
 
     // ------------------------------------------------------------------------
-    // External Interrupt Handlers
-
+    // External Interrupts
     WWDG_IRQHandler,
     PVD_AVD_IRQHandler,
     RTC_IRQHandler,
@@ -319,8 +428,8 @@ handler_ptr_t _interrupt_vectors[] =
     ADC2_IRQHandler,
     LPTIM2_IRQHandler,
     TIM15_IRQHandler,
-    0,
-    0,
+    0,                                 // Reserved
+    0,                                 // Reserved
     USB_DRD_FS_IRQHandler,
     CRS_IRQHandler,
     UCPD1_IRQHandler,
@@ -330,13 +439,13 @@ handler_ptr_t _interrupt_vectors[] =
     I2C3_EV_IRQHandler,
     I2C3_ER_IRQHandler,
     SPI4_IRQHandler,
-    0,
-    0,
+    0,                                 // Reserved
+    0,                                 // Reserved
     USART6_IRQHandler,
-    0,
-    0,
-    0,
-    0,
+    0,                                 // Reserved
+    0,                                 // Reserved
+    0,                                 // Reserved
+    0,                                 // Reserved
     GPDMA2_Channel0_IRQHandler,
     GPDMA2_Channel1_IRQHandler,
     GPDMA2_Channel2_IRQHandler,
@@ -345,21 +454,21 @@ handler_ptr_t _interrupt_vectors[] =
     GPDMA2_Channel5_IRQHandler,
     GPDMA2_Channel6_IRQHandler,
     GPDMA2_Channel7_IRQHandler,
-    0,
-    0,
-    0,
-    0,
-    0,
+    0,                                 // Reserved
+    0,                                 // Reserved
+    0,                                 // Reserved
+    0,                                 // Reserved
+    0,                                 // Reserved
     FPU_IRQHandler,
     ICACHE_IRQHandler,
     DCACHE1_IRQHandler,
-    0,
-    0,
+    0,                                 // Reserved
+    0,                                 // Reserved
     DCMI_PSSI_IRQHandler,
     FDCAN2_IT0_IRQHandler,
     FDCAN2_IT1_IRQHandler,
-    0,
-    0,
+    0,                                 // Reserved
+    0,                                 // Reserved
     DTS_IRQHandler,
     RNG_IRQHandler,
     OTFDEC1_IRQHandler,
@@ -368,18 +477,18 @@ handler_ptr_t _interrupt_vectors[] =
     PKA_IRQHandler,
     CEC_IRQHandler,
     TIM12_IRQHandler,
-    0,
-    0,
+    0,                                 // Reserved
+    0,                                 // Reserved
     I3C1_EV_IRQHandler,
     I3C1_ER_IRQHandler,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
+    0,                                 // Reserved
+    0,                                 // Reserved
+    0,                                 // Reserved
+    0,                                 // Reserved
+    0,                                 // Reserved
+    0,                                 // Reserved
     I3C2_EV_IRQHandler,
-    I3C2_ER_IRQHandler
+    I3C2_ER_IRQHandler,
 };
 
 #if defined(__GNUC__)

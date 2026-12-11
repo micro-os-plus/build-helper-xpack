@@ -14,22 +14,16 @@
 
 /**
  * @file
- * @brief The table of the interrupt vectors of the STM32H745xx.
+ * @brief The interrupt vectors of the Cortex-M7 core of the STM32H745xx.
  *
  * @details
  * The table starts with the initial value of the main stack pointer and
  * the Cortex-M exception handlers, defined by the µOS++ startup code, the
  * RTOS, and the Cortex-M port, followed by the device interrupt handlers.
- * The list of the device interrupt handlers was generated from the
- * `startup_stm32h745xx_CM7.s` and
- * `startup_stm32h745xx_CM4.s` files of the
- * `device-stm32h745zit6-cubemx` package, which are not linked.
- *
- * @warning The entries of the five interrupts specific to the dual-core
- *   devices (`CM7_SEV`, `CM4_SEV`, `HSEM2`, `WWDG_RST`, and
- *   `HOLD_CORE`, the IRQs 65, 66, 125, 142, and 147) are zero, unlike
- *   in the startup files; an application that enables one of these
- *   interrupts gets a fault, not its handler.
+ * The list of the device interrupt handlers was generated with
+ * `convert-startup-to-vectors.mjs` from the file
+ * `stm32cubemx/CM7/Core/Startup/startup_stm32h745xx_CM7.s`
+ * of the `device-stm32h745zit6-cubemx` package, which is not linked.
  */
 
 // clang-format off
@@ -37,7 +31,7 @@
 
 #if defined(OS_USE_OS_APP_CONFIG_H)
 #include <cmsis-plus/os-app-config.h>
-#endif
+#endif // defined(OS_USE_OS_APP_CONFIG_H)
 
 #include "cmsis_device.h"
 
@@ -194,6 +188,10 @@ ETH_WKUP_IRQHandler(void);
 void __attribute__ ((weak, alias ("Default_Handler")))
 FDCAN_CAL_IRQHandler(void);
 void __attribute__ ((weak, alias ("Default_Handler")))
+CM7_SEV_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+CM4_SEV_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
 DMA2_Stream5_IRQHandler(void);
 void __attribute__ ((weak, alias ("Default_Handler")))
 DMA2_Stream6_IRQHandler(void);
@@ -306,6 +304,8 @@ SDMMC2_IRQHandler(void);
 void __attribute__ ((weak, alias ("Default_Handler")))
 HSEM1_IRQHandler(void);
 void __attribute__ ((weak, alias ("Default_Handler")))
+HSEM2_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
 ADC3_IRQHandler(void);
 void __attribute__ ((weak, alias ("Default_Handler")))
 DMAMUX2_OVR_IRQHandler(void);
@@ -338,11 +338,15 @@ LPTIM5_IRQHandler(void);
 void __attribute__ ((weak, alias ("Default_Handler")))
 LPUART1_IRQHandler(void);
 void __attribute__ ((weak, alias ("Default_Handler")))
+WWDG_RST_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
 CRS_IRQHandler(void);
 void __attribute__ ((weak, alias ("Default_Handler")))
 ECC_IRQHandler(void);
 void __attribute__ ((weak, alias ("Default_Handler")))
 SAI4_IRQHandler(void);
+void __attribute__ ((weak, alias ("Default_Handler")))
+HOLD_CORE_IRQHandler(void);
 void __attribute__ ((weak, alias ("Default_Handler")))
 WAKEUP_PIN_IRQHandler(void);
 
@@ -372,9 +376,11 @@ typedef void
 
 // ----------------------------------------------------------------------------
 
+#if defined(__GNUC__) // Both GCC and Clang, since Clang defines it too.
 #pragma GCC diagnostic push
 
 #pragma GCC diagnostic ignored "-Wpedantic"
+#endif // defined(__GNUC__)
 
 /**
  * @brief The table of the interrupt vectors.
@@ -390,40 +396,27 @@ __attribute__ ((section(".isr_vector"),used))
 handler_ptr_t _interrupt_vectors[] =
   {
     // Cortex-M Core Handlers
-    (handler_ptr_t) &__stack,          // MSP
-    Reset_Handler,                     // The reset handler
+    (handler_ptr_t) &__stack,          // The Main Stack Pointer (MSP)
+    Reset_Handler,                     // The Reset handler
 
     NMI_Handler,                       // The NMI handler
-    HardFault_Handler,                 // The hard fault handler
-
-// Mainline: v7-M, v7E-M, v8-M Main, v8.1-M (M3, M4, M7, M33, ...).
-#if (__ARM_ARCH_ISA_THUMB == 2)
+    HardFault_Handler,                 // The Hard Fault handler
     MemManage_Handler,                 // The MPU fault handler
-    BusFault_Handler,                  // The bus fault handler
-    UsageFault_Handler,                // The usage fault handler
-#else
-    0,                                 // Reserved
-    0,                                 // Reserved
-    0,                                 // Reserved
-#endif
+    BusFault_Handler,                  // The Bus Fault handler
+    UsageFault_Handler,                // The Usage Fault handler
     0,                                 // Reserved
     0,                                 // Reserved
     0,                                 // Reserved
     0,                                 // Reserved
-    SVC_Handler,                       // SVCall handler
-// Mainline: v7-M, v7E-M, v8-M Main, v8.1-M (M3, M4, M7, M33, ...).
-#if (__ARM_ARCH_ISA_THUMB == 2)
-    DebugMon_Handler,                  // Debug monitor handler
-#else
-    0,                                 // Reserved
-#endif
+    SVC_Handler,                       // The SVCall handler
+    DebugMon_Handler,                  // The Debug Monitor handler
     0,                                 // Reserved
     PendSV_Handler,                    // The PendSV handler
     SysTick_Handler,                   // The SysTick handler
 
     // ------------------------------------------------------------------------
     // External Interrupts
-    WWDG_IRQHandler,                   // Window WatchDog interrupt ( wwdg1_it)
+    WWDG_IRQHandler,                   // Window WatchDog Interrupt ( wwdg1_it, wwdg2_it)
     PVD_AVD_IRQHandler,                // PVD/AVD through EXTI Line detection
     TAMP_STAMP_IRQHandler,             // Tamper and TimeStamps through the EXTI line
     RTC_WKUP_IRQHandler,               // RTC Wakeup through the EXTI line
@@ -441,15 +434,15 @@ handler_ptr_t _interrupt_vectors[] =
     DMA1_Stream4_IRQHandler,           // DMA1 Stream 4
     DMA1_Stream5_IRQHandler,           // DMA1 Stream 5
     DMA1_Stream6_IRQHandler,           // DMA1 Stream 6
-    ADC_IRQHandler,                    // ADC1, ADC2
+    ADC_IRQHandler,                    // ADC1, ADC2 and ADC3s
     FDCAN1_IT0_IRQHandler,             // FDCAN1 interrupt line 0
     FDCAN2_IT0_IRQHandler,             // FDCAN2 interrupt line 0
     FDCAN1_IT1_IRQHandler,             // FDCAN1 interrupt line 1
     FDCAN2_IT1_IRQHandler,             // FDCAN2 interrupt line 1
     EXTI9_5_IRQHandler,                // External Line[9:5]s
     TIM1_BRK_IRQHandler,               // TIM1 Break interrupt
-    TIM1_UP_IRQHandler,                // TIM1 Update Interrupt
-    TIM1_TRG_COM_IRQHandler,           // TIM1 Trigger and Commutation Interrupt
+    TIM1_UP_IRQHandler,                // TIM1 Update interrupt
+    TIM1_TRG_COM_IRQHandler,           // TIM1 Trigger and Commutation interrupt
     TIM1_CC_IRQHandler,                // TIM1 Capture Compare
     TIM2_IRQHandler,                   // TIM2
     TIM3_IRQHandler,                   // TIM3
@@ -463,13 +456,13 @@ handler_ptr_t _interrupt_vectors[] =
     USART1_IRQHandler,                 // USART1
     USART2_IRQHandler,                 // USART2
     USART3_IRQHandler,                 // USART3
-    EXTI15_10_IRQHandler,              // External Line[15:10]
+    EXTI15_10_IRQHandler,              // External Line[15:10]s
     RTC_Alarm_IRQHandler,              // RTC Alarm (A and B) through EXTI Line
     0,                                 // Reserved
-    TIM8_BRK_TIM12_IRQHandler,         // TIM8 Break Interrupt and TIM12 global interrupt
-    TIM8_UP_TIM13_IRQHandler,          // TIM8 Update Interrupt and TIM13 global interrupt
-    TIM8_TRG_COM_TIM14_IRQHandler,     // TIM8 Trigger and Commutation Interrupt and TIM14 global interrupt
-    TIM8_CC_IRQHandler,                // TIM8 Capture Compare Interrupt
+    TIM8_BRK_TIM12_IRQHandler,         // TIM8 Break and TIM12
+    TIM8_UP_TIM13_IRQHandler,          // TIM8 Update and TIM13
+    TIM8_TRG_COM_TIM14_IRQHandler,     // TIM8 Trigger and Commutation and TIM14
+    TIM8_CC_IRQHandler,                // TIM8 Capture Compare
     DMA1_Stream7_IRQHandler,           // DMA1 Stream7
     FMC_IRQHandler,                    // FMC
     SDMMC1_IRQHandler,                 // SDMMC1
@@ -487,8 +480,8 @@ handler_ptr_t _interrupt_vectors[] =
     ETH_IRQHandler,                    // Ethernet
     ETH_WKUP_IRQHandler,               // Ethernet Wakeup through EXTI line
     FDCAN_CAL_IRQHandler,              // FDCAN calibration unit interrupt
-    0,                                 // Reserved
-    0,                                 // Reserved
+    CM7_SEV_IRQHandler,                // CM7 Send event interrupt for CM4
+    CM4_SEV_IRQHandler,                // CM4 Send event interrupt for CM7
     0,                                 // Reserved
     0,                                 // Reserved
     DMA2_Stream5_IRQHandler,           // DMA2 Stream 5
@@ -526,7 +519,7 @@ handler_ptr_t _interrupt_vectors[] =
     OTG_FS_WKUP_IRQHandler,            // USB OTG FS Wakeup through EXTI
     OTG_FS_IRQHandler,                 // USB OTG FS
     DMAMUX1_OVR_IRQHandler,            // DMAMUX1 Overrun interrupt
-    HRTIM1_Master_IRQHandler,          // HRTIM Master Timer global Interrupts
+    HRTIM1_Master_IRQHandler,          // HRTIM Master Timer global Interrupt
     HRTIM1_TIMA_IRQHandler,            // HRTIM Timer A global Interrupt
     HRTIM1_TIMB_IRQHandler,            // HRTIM Timer B global Interrupt
     HRTIM1_TIMC_IRQHandler,            // HRTIM Timer C global Interrupt
@@ -549,7 +542,7 @@ handler_ptr_t _interrupt_vectors[] =
     0,                                 // Reserved
     SDMMC2_IRQHandler,                 // SDMMC2 global Interrupt
     HSEM1_IRQHandler,                  // HSEM1 global Interrupt
-    0,                                 // Reserved
+    HSEM2_IRQHandler,                  // HSEM1 global Interrupt
     ADC3_IRQHandler,                   // ADC3 global Interrupt
     DMAMUX2_OVR_IRQHandler,            // DMAMUX Overrun interrupt
     BDMA_Channel0_IRQHandler,          // BDMA Channel 0 global Interrupt
@@ -566,16 +559,18 @@ handler_ptr_t _interrupt_vectors[] =
     LPTIM4_IRQHandler,                 // LP TIM4 global interrupt
     LPTIM5_IRQHandler,                 // LP TIM5 global interrupt
     LPUART1_IRQHandler,                // LP UART1 interrupt
-    0,                                 // Reserved
+    WWDG_RST_IRQHandler,               // Window Watchdog reset interrupt (exti_d2_wwdg_it, exti_d1_wwdg_it)
     CRS_IRQHandler,                    // Clock Recovery Global Interrupt
     ECC_IRQHandler,                    // ECC diagnostic Global Interrupt
     SAI4_IRQHandler,                   // SAI4 global interrupt
     0,                                 // Reserved
-    0,                                 // Reserved
+    HOLD_CORE_IRQHandler,              // Hold core interrupt
     WAKEUP_PIN_IRQHandler,             // Interrupt for all 6 wake-up pins
 };
 
+#if defined(__GNUC__)
 #pragma GCC diagnostic pop
+#endif // defined(__GNUC__)
 
 // ----------------------------------------------------------------------------
 

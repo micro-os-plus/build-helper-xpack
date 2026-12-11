@@ -14,15 +14,16 @@
 
 /**
  * @file
- * @brief The table of the interrupt vectors of the STM32F411xE.
+ * @brief The interrupt vectors of the STM32F411xE.
  *
  * @details
  * The table starts with the initial value of the main stack pointer and
  * the Cortex-M exception handlers, defined by the µOS++ startup code, the
  * RTOS, and the Cortex-M port, followed by the device interrupt handlers.
- * The list of the device interrupt handlers was generated from the
- * `startup_stm32f411xe.s` file of the `device-stm32f411ret6-cubemx` package,
- * which is not linked.
+ * The list of the device interrupt handlers was generated with
+ * `convert-startup-to-vectors.mjs` from the file
+ * `stm32cubemx/startup_stm32f411xe.s`
+ * of the `device-stm32f411ret6-cubemx` package, which is not linked.
  */
 
 // clang-format off
@@ -30,7 +31,7 @@
 
 #if defined(OS_USE_OS_APP_CONFIG_H)
 #include <cmsis-plus/os-app-config.h>
-#endif
+#endif // defined(OS_USE_OS_APP_CONFIG_H)
 
 #include "cmsis_device.h"
 
@@ -201,9 +202,11 @@ typedef void
 
 // ----------------------------------------------------------------------------
 
+#if defined(__GNUC__) // Both GCC and Clang, since Clang defines it too.
 #pragma GCC diagnostic push
 
 #pragma GCC diagnostic ignored "-Wpedantic"
+#endif // defined(__GNUC__)
 
 /**
  * @brief The table of the interrupt vectors.
@@ -219,33 +222,20 @@ __attribute__ ((section(".isr_vector"),used))
 handler_ptr_t _interrupt_vectors[] =
   {
     // Cortex-M Core Handlers
-    (handler_ptr_t) &__stack,          // MSP
-    Reset_Handler,                     // The reset handler
+    (handler_ptr_t) &__stack,          // The Main Stack Pointer (MSP)
+    Reset_Handler,                     // The Reset handler
 
     NMI_Handler,                       // The NMI handler
-    HardFault_Handler,                 // The hard fault handler
-
-// Mainline: v7-M, v7E-M, v8-M Main, v8.1-M (M3, M4, M7, M33, ...).
-#if (__ARM_ARCH_ISA_THUMB == 2)
+    HardFault_Handler,                 // The Hard Fault handler
     MemManage_Handler,                 // The MPU fault handler
-    BusFault_Handler,                  // The bus fault handler
-    UsageFault_Handler,                // The usage fault handler
-#else
-    0,                                 // Reserved
-    0,                                 // Reserved
-    0,                                 // Reserved
-#endif
+    BusFault_Handler,                  // The Bus Fault handler
+    UsageFault_Handler,                // The Usage Fault handler
     0,                                 // Reserved
     0,                                 // Reserved
     0,                                 // Reserved
     0,                                 // Reserved
-    SVC_Handler,                       // SVCall handler
-// Mainline: v7-M, v7E-M, v8-M Main, v8.1-M (M3, M4, M7, M33, ...).
-#if (__ARM_ARCH_ISA_THUMB == 2)
-    DebugMon_Handler,                  // Debug monitor handler
-#else
-    0,                                 // Reserved
-#endif
+    SVC_Handler,                       // The SVCall handler
+    DebugMon_Handler,                  // The Debug Monitor handler
     0,                                 // Reserved
     PendSV_Handler,                    // The PendSV handler
     SysTick_Handler,                   // The SysTick handler
@@ -340,7 +330,9 @@ handler_ptr_t _interrupt_vectors[] =
     SPI5_IRQHandler,                   // SPI5
 };
 
+#if defined(__GNUC__)
 #pragma GCC diagnostic pop
+#endif // defined(__GNUC__)
 
 // ----------------------------------------------------------------------------
 
@@ -369,7 +361,6 @@ Default_Handler(void)
     {
       __WFI();
     }
-
 }
 
 // ----------------------------------------------------------------------------

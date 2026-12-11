@@ -155,18 +155,21 @@ const liquidEngine = new Liquid({
  * as truthy, so `{\% if handler.comment %\}` would otherwise still
  * render an empty trailing `// ` on every line.
  *
+ * The other fields describe the input file, for the documentation of
+ * the generated file: its name, its path (relative to the folder of
+ * the package that contains it, or to the current working directory,
+ * when it is not in a package), the name of the package (or `null`),
+ * and the name of the device (with the core, for the startup files of
+ * the multi-core devices).
+ *
  * @param {\{ symbol: string, comment: string | null }[]} handlers
- * @param {string} libraryFilePath
- * @param {boolean} isArmArch6m
- * @param {boolean} isArmArch8m
+ * @param {\{ libraryFilePath: string, startupFileName: string,
+ *   startupFilePath: string, packageName: string | null,
+ *   deviceDescription: string,
+ *   isArmArch6m: boolean, isArmArch8m: boolean }} fields
  * @returns {string} The rendered C source.
  */
-const renderVectorsTemplate = (
-  handlers,
-  libraryFilePath,
-  isArmArch6m,
-  isArmArch8m
-) => {
+const renderVectorsTemplate = (handlers, fields) => {
   const templateFilePath = path.resolve(
     scriptFolderPath,
     'templates',
@@ -179,13 +182,9 @@ const renderVectorsTemplate = (
   }
 
   const templateContent = fs.readFileSync(templateFilePath, 'utf8')
-  // console.error(isArmArch6m)
-  // console.error(isArmArch8m)
   return liquidEngine.parseAndRenderSync(templateContent, {
     handlers,
-    libraryFilePath,
-    isArmArch6m,
-    isArmArch8m,
+    ...fields,
   })
 }
 
@@ -225,13 +224,47 @@ const isArmArch8m = vectorTable.length > 7 && vectorTable[7].symbol != '0'
 const CORE_VECTOR_COUNT = 16
 const irqEntries = vectorTable.slice(CORE_VECTOR_COUNT)
 
+/**
+ * Describes the device from the name of the startup file, for example
+ * `startup_stm32f411xe.s` gives `STM32F411xE`, and
+ * `startup_stm32h745xx_CM7.s` gives `Cortex-M7 core of the STM32H745xx`.
+ * The `x` characters, which stand for the variants, stay in lower case.
+ *
+ * @param {string} startupFileName - The name of the startup file.
+ * @returns {string} The description of the device.
+ */
+const describeDevice = (startupFileName) => {
+  const baseName = startupFileName
+    .replace(/^startup_/i, '')
+    .replace(/\.s$/i, '')
+  const match = /^(.*)_CM(\d+)$/i.exec(baseName)
+  const deviceName = (match ? match[1] : baseName)
+    .toUpperCase()
+    .replace(/X/g, 'x')
+  return match ? `Cortex-M${match[2]} core of the ${deviceName}` : deviceName
+}
+
 const libraryFilePath = path.relative(process.cwd(), inputFilePath)
-const resultText = renderVectorsTemplate(
-  irqEntries,
+const startupFileName = path.basename(inputFilePath)
+const libraryFilePosixPath = libraryFilePath.split(path.sep).join('/')
+// The name of the package, without the scope, when the input file is in
+// a package (for example `xpacks/@micro-os-plus/<name>/...`).
+const packageMatch = /(?:^|\/)@[^/]+\/([^/]+)\//.exec(libraryFilePosixPath)
+// The path of the input file in its package, or, when it is not in a
+// package, relative to the current working directory.
+const startupFilePath = packageMatch
+  ? libraryFilePosixPath.slice(packageMatch.index + packageMatch[0].length)
+  : libraryFilePosixPath
+
+const resultText = renderVectorsTemplate(irqEntries, {
   libraryFilePath,
+  startupFileName,
+  startupFilePath,
+  packageName: packageMatch ? packageMatch[1] : null,
+  deviceDescription: describeDevice(startupFileName),
   isArmArch6m,
-  isArmArch8m
-)
+  isArmArch8m,
+})
 
 if (outputFilePath !== null) {
   fs.rmSync(outputFilePath, { force: true })

@@ -215,30 +215,50 @@
         "raspberry-pi-pico-2-riscv",
         "raspberry-pi-pico-2-riscv-sdk"
       ],
-      "$configs-platforms-vectors": {
-        "Template": "define configs-platforms-vectors and select only the boards in use",
-        "nucleo-f411re-cubemx": "stm32f411xe",
-        "nucleo-f767zi-cubemx": "stm32f767xx",
-        "nucleo-h533re-cubemx": "stm32h533xx",
-        "nucleo-h745zi-cm4-cubemx": "stm32h745xx",
-        "nucleo-h745zi-cm7-cubemx": "stm32h745xx"
-      },
-      "$configs-platforms-device-folders": {
-        "Template": "define configs-platforms-device-folders for the vectors platforms whose device folder is not named 'device'",
-        "nucleo-f411re-cubemx": "device-stm32f411re",
-        "nucleo-f767zi-cubemx": "device-stm32f767zi",
-        "nucleo-h533re-cubemx": "device-stm32h533re",
-        "nucleo-h745zi-cm4-cubemx": "device-stm32h745zi",
-        "nucleo-h745zi-cm7-cubemx": "device-stm32h745zi"
-      },
-      "$configs-platforms-vectors-sources": {
-        "Template": "define configs-platforms-vectors-sources for the vectors platforms whose startup file is not in the 'stm32cubemx' sub-folder of the device folder; the path is relative to the tests folder",
-        "nucleo-f411re-cubemx": "xpacks/@micro-os-plus/device-stm32f411ret6-cubemx/stm32cubemx/startup_stm32f411xe.s",
-        "nucleo-f767zi-cubemx": "xpacks/@micro-os-plus/device-stm32f767zit6-cubemx/stm32cubemx/startup_stm32f767xx.s",
-        "nucleo-h533re-cubemx": "xpacks/@micro-os-plus/device-stm32h533ret6-cubemx/stm32cubemx/startup_stm32h533xx.s",
-        "nucleo-h745zi-cm4-cubemx": "xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM4/Core/Startup/startup_stm32h745xx_CM4.s",
-        "nucleo-h745zi-cm7-cubemx": "xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM7/Core/Startup/startup_stm32h745xx_CM7.s"
-      },
+{%- if isMicroOsPlusIII %}{% assign vectorsPrefix = "node_modules/@micro-os-plus/build-helper/templates/common/_micro-os-plus-iii/tests/" %}{% assign vectorsSuffix = "-liquid" %}{% else %}{% assign vectorsPrefix = "" %}{% assign vectorsSuffix = "" %}{% endif %}
+      "$configs-platforms-vectors": [
+        "Template, define configs-platforms-vectors, with the vectors files generated from the CMSIS startup files; the paths are relative to the tests folder",
+        {
+          "source": "xpacks/@micro-os-plus/device-stm32f411ret6-cubemx/stm32cubemx/startup_stm32f411xe.s",
+          "destination": "{{ vectorsPrefix }}platforms/nucleo-f411re/device-stm32f411re/src/vectors-stm32f411xe{{ vectorsSuffix }}.c"
+        },
+        {
+          "source": "xpacks/@micro-os-plus/device-stm32f411ret6-cubemx/stm32cubemx/startup_stm32f411xe.s",
+          "destination": "{{ vectorsPrefix }}platforms/nucleo-f411re-cubemx/device-stm32f411re/src/vectors-stm32f411xe{{ vectorsSuffix }}.c"
+        },
+        {
+          "source": "xpacks/@micro-os-plus/device-stm32f767zit6-cubemx/stm32cubemx/startup_stm32f767xx.s",
+          "destination": "{{ vectorsPrefix }}platforms/nucleo-f767zi/device-stm32f767zi/src/vectors-stm32f767xx{{ vectorsSuffix }}.c"
+        },
+        {
+          "source": "xpacks/@micro-os-plus/device-stm32f767zit6-cubemx/stm32cubemx/startup_stm32f767xx.s",
+          "destination": "{{ vectorsPrefix }}platforms/nucleo-f767zi-cubemx/device-stm32f767zi/src/vectors-stm32f767xx{{ vectorsSuffix }}.c"
+        },
+        {
+          "source": "xpacks/@micro-os-plus/device-stm32h533ret6-cubemx/stm32cubemx/startup_stm32h533xx.s",
+          "destination": "{{ vectorsPrefix }}platforms/nucleo-h533re/device-stm32h533re/src/vectors-stm32h533xx{{ vectorsSuffix }}.c"
+        },
+        {
+          "source": "xpacks/@micro-os-plus/device-stm32h533ret6-cubemx/stm32cubemx/startup_stm32h533xx.s",
+          "destination": "{{ vectorsPrefix }}platforms/nucleo-h533re-cubemx/device-stm32h533re/src/vectors-stm32h533xx{{ vectorsSuffix }}.c"
+        },
+        {
+          "source": "xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM4/Core/Startup/startup_stm32h745xx_CM4.s",
+          "destination": "{{ vectorsPrefix }}platforms/nucleo-h745zi-cm4/device-stm32h745zi/src/vectors-stm32h745xx{{ vectorsSuffix }}.c"
+        },
+        {
+          "source": "xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM4/Core/Startup/startup_stm32h745xx_CM4.s",
+          "destination": "{{ vectorsPrefix }}platforms/nucleo-h745zi-cm4-cubemx/device-stm32h745zi/src/vectors-stm32h745xx{{ vectorsSuffix }}.c"
+        },
+        {
+          "source": "xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM7/Core/Startup/startup_stm32h745xx_CM7.s",
+          "destination": "{{ vectorsPrefix }}platforms/nucleo-h745zi-cm7/device-stm32h745zi/src/vectors-stm32h745xx{{ vectorsSuffix }}.c"
+        },
+        {
+          "source": "xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM7/Core/Startup/startup_stm32h745xx_CM7.s",
+          "destination": "{{ vectorsPrefix }}platforms/nucleo-h745zi-cm7-cubemx/device-stm32h745zi/src/vectors-stm32h745xx{{ vectorsSuffix }}.c"
+        }
+      ],
       "$comment": "vvv generated vvv",
       "buildVerbose": "false",
 {% raw %}
@@ -300,9 +320,6 @@
         "qemu-riscv-rv64imafdc-cmake-gcc"{% endif %}
       ],
 {% raw %}
-      "configs-platforms-vectors-names": [
-        "{{ properties.configs-platforms-vectors | keys | join_lines }}"
-      ],
       "$native-gcc-url": "https://www.npmjs.com/package/@xpack-dev-tools/gcc",
       "native-gcc-releases": {
         "15": {
@@ -496,8 +513,7 @@
       "action-build-for-config": "xpm run build-{{ config }}",
       "actions-clean-for-configs": "{% for config in configs %}{% for build-type in properties.build-types %}xpm run clean --config {{ config }}-{{ build-type }} --ignore-errors{{ os.EOL }}{% endfor %}{% endfor %}",
       "actions-clear-for-configs": "{% for config in configs %}{% for build-type in properties.build-types %}xpm run clear --config {{ config }}-{{ build-type }} --ignore-errors{{ os.EOL }}{% endfor %}{% endfor %}",
-      "actions-convert-startup-to-vectors-for-platforms": "{% assign platform-names = properties.configs-platforms-vectors-names | split_lines %}{% for platform-name in platform-names %}{{ properties.action-convert-startup-to-vector-for-platform }}{{ os.EOL }}{% endfor %}",
-      "action-convert-startup-to-vector-for-platform": "{% assign vector-name = properties.configs-platforms-vectors[platform-name] %}{% assign device-folder = properties.configs-platforms-device-folders[platform-name] | default: 'device' %}{% assign vector-source = properties.configs-platforms-vectors-sources[platform-name] %}{% unless vector-source %}{% capture vector-source %}platforms/{{ platform-name }}/{{ device-folder }}/stm32cubemx/startup_{{ vector-name }}.s{% endcapture %}{% endunless %}node scripts/convert-startup-to-vectors.mjs {{ vector-source }} platforms/{{ platform-name }}/{{ device-folder }}/src/vectors-{{ vector-name }}.c"
+      "actions-convert-startup-to-vectors-for-platforms": "{% for vectors in properties.configs-platforms-vectors %}node scripts/convert-startup-to-vectors.mjs {{ vectors.source }} {{ vectors.destination }}{{ os.EOL }}{% endfor %}"
     },
     "actions": {
       "convert-vectors": [
