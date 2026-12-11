@@ -9,8 +9,6 @@
   },
   "license": "MIT",
   "$dependenciesUrls": {
-    "build-helper": "https://github.com/micro-os-plus/build-helper.git",
-    "npm-packages-helper": "https://github.com/xpack/npm-packages-helper.git",
     "glob": "https://www.npmjs.com/package/glob",
     "del-cli": "https://www.npmjs.com/package/del-cli",
     "json": "https://www.npmjs.com/package/json",
@@ -87,14 +85,6 @@
     "minimumXpmRequired": "0.23.2",
     "$dependenciesUrls": {
       "micro-os-plus": "https://github.com/micro-os-plus",
-{% if isMicroOsPlus %}
-{% if packageScopedName != '@micro-os-plus/diag-trace' %}
-      "diag-trace": "https://www.npmjs.com/package/@micro-os-plus/diag-trace",
-{% endif %}
-{% if packageScopedName != '@micro-os-plus/micro-test-plus' %}
-      "micro-test-plus": "https://www.npmjs.com/package/@micro-os-plus/micro-test-plus",
-{% endif %}
-{% endif %}
       "xpack-dev-tools": "https://github.com/xpack-dev-tools"
     },
     "dependencies": {},
@@ -390,51 +380,7 @@
       "riscv-none-elf-gcc-versions": [
         "{{ properties.riscv-none-elf-gcc-releases | keys | reverse | join_lines }}"
       ],
-      "$dependencies-urls": [
 {% endraw %}
-{% if isMicroOsPlus %}
-        "https://www.npmjs.com/package/@micro-os-plus/architecture-synthetic-posix",
-{% if hasCortexm %}
-        "https://www.npmjs.com/package/@micro-os-plus/architecture-cortexm",
-{% endif %}
-{% if hasCortexm %}
-        "https://www.npmjs.com/package/@micro-os-plus/devices-qemu-cortexm",
-{% endif %}
-{% if hasRiscv %}
-        "https://www.npmjs.com/package/@micro-os-plus/architecture-riscv",
-{% endif %}
-{% if hasRiscv %}
-        "https://www.npmjs.com/package/@micro-os-plus/devices-qemu-riscv",
-{% endif %}
-{% if hasAarch32 %}
-        "https://www.npmjs.com/package/@micro-os-plus/architecture-aarch32",
-{% endif %}
-{% if hasAarch32 %}
-        "https://www.npmjs.com/package/@micro-os-plus/devices-qemu-aarch32",
-{% endif %}
-{% if hasAarch64 %}
-        "https://www.npmjs.com/package/@micro-os-plus/architecture-aarch64",
-{% endif %}
-{% if hasAarch64 %}
-        "https://www.npmjs.com/package/@micro-os-plus/devices-qemu-aarch64",
-{% endif %}
-        "https://www.npmjs.com/package/@micro-os-plus/semihosting",
-        "https://www.npmjs.com/package/@micro-os-plus/startup",
-        "https://www.npmjs.com/package/@xpack-3rd-party/arm-cmsis-core",
-{% elsif isMicroOsPlusIII %}
-        "https://github.com/micro-os-plus/micro-os-plus-iii-architecture-synthetic-posix-xpack/tags",
-        "https://github.com/micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack/tags",
-        "https://github.com/pack-3rd-party/libucontext-xpack/tags",
-        "https://github.com/micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack/tags",
-        "https://www.npmjs.com/package/@xpack-3rd-party/arm-cmsis-core",
-        "https://www.npmjs.com/package/@xpack-3rd-party/raspberrypi-pico-sdk",
-        "https://github.com/xpack-3rd-party/segger-rtt-xpack/tags",
-        "https://github.com/xpack-3rd-party/segger-system-view-xpack/tags",
-{% endif %}
-        "https://www.npmjs.com/package/@xpack-dev-tools/qemu-arm",
-        "https://www.npmjs.com/package/@xpack-dev-tools/qemu-riscv",
-        "https://www.npmjs.com/package/@xpack-dev-tools/openocd"
-      ],
       "qemu-cortex-variants": [
 {% for variant in cortexVariants %}
         "{{ variant }}"{% unless forloop.last %},{% endunless %}
@@ -587,6 +533,7 @@
         "xpm link @micro-os-plus/device-stm32f767zit6-cubemx",
         "xpm link @micro-os-plus/device-stm32h745zit6-cubemx",
         "xpm link @micro-os-plus/micro-os-plus-iii-tests",
+        "xpm link @micro-os-plus/micro-test-plus",
         "xpm link @xpack-3rd-party/arm-cmsis-core",
         "xpm link @xpack-3rd-party/arm-cmsis-rtos-validator",
         "xpm link @xpack-3rd-party/chan-fatfs",
