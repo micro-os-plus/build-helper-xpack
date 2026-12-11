@@ -45,7 +45,7 @@ xpack_dependencies_folders = [
 {%- endif %}
   
   # Dependencies: none.
-  xpack_build_folder_relative_path + '/xpacks/@micro-os-plus/architecture-synthetic-posix',
+  'xpacks/@micro-os-plus/architecture-synthetic-posix',
 
   # Dependencies: architecture.
   # Defines the generic micro_os_plus_architecture_dependency alias.

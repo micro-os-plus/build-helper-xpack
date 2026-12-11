@@ -42,20 +42,20 @@ xpack_dependencies_folders = [
 
   # Dependencies: none.
   # Hidden dependency: semihosting.
-  xpack_build_folder_relative_path + '/xpacks/@micro-os-plus/architecture-riscv',
+  'xpacks/@micro-os-plus/architecture-riscv',
 
   # Dependencies: architecture.
   # Defines the generic micro_os_plus_architecture_dependency alias.
   'platforms/' + xpack_platform_name + '/meson/architecture-alias',
 
   # Dependencies: none.
-  xpack_build_folder_relative_path + '/xpacks/@micro-os-plus/devices-qemu-riscv',
+  'xpacks/@micro-os-plus/devices-qemu-riscv',
 
   # Dependencies: diag.trace, architecture.
-  xpack_build_folder_relative_path + '/xpacks/@micro-os-plus/semihosting',
+  'xpacks/@micro-os-plus/semihosting',
 
   # Dependencies: architecture, diag.trace, semihosting.
-  xpack_build_folder_relative_path + '/xpacks/@micro-os-plus/startup',
+  'xpacks/@micro-os-plus/startup',
 ]
 
 # -----------------------------------------------------------------------------
