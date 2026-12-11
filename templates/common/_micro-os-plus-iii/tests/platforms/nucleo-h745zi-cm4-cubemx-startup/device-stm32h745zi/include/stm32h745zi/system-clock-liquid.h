@@ -23,8 +23,8 @@
 
 // ----------------------------------------------------------------------------
 
-#ifndef PLATFORM_STM32H745ZI_CM4_SYSTEM_CLOCK_H_
-#define PLATFORM_STM32H745ZI_CM4_SYSTEM_CLOCK_H_
+#ifndef STM32H745ZI_SYSTEM_CLOCK_H_
+#define STM32H745ZI_SYSTEM_CLOCK_H_
 
 // ----------------------------------------------------------------------------
 
@@ -135,6 +135,6 @@ namespace device
 
 // ----------------------------------------------------------------------------
 
-#endif // PLATFORM_STM32H745ZI_CM4_SYSTEM_CLOCK_H_
+#endif // STM32H745ZI_SYSTEM_CLOCK_H_
 
 // ----------------------------------------------------------------------------

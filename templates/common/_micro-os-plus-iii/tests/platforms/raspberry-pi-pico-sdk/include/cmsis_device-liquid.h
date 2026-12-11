@@ -24,8 +24,8 @@
  * of µOS++ IIIe is not used.
  */
 
-#ifndef PLATFORM_RASPBERRY_PI_PICO_SDK_CMSIS_DEVICE_H_
-#define PLATFORM_RASPBERRY_PI_PICO_SDK_CMSIS_DEVICE_H_
+#ifndef CMSIS_DEVICE_H_
+#define CMSIS_DEVICE_H_
 
 // ----------------------------------------------------------------------------
 
@@ -65,4 +65,4 @@
 
 // ----------------------------------------------------------------------------
 
-#endif /* PLATFORM_RASPBERRY_PI_PICO_SDK_CMSIS_DEVICE_H_ */
+#endif /* CMSIS_DEVICE_H_ */
