@@ -1,0 +1,45 @@
+# device-stm32f767zi
+
+> DO NOT EDIT! Automatically generated from template file:
+> {{fromFilePath}}
+
+This folder defines the STM32F767ZIT6 device on the CMSIS registers, without
+the STM32CubeMX generated code, the HAL, or the BSP. The CMSIS headers are
+provided by the `@micro-os-plus/device-stm32f767zit6-cubemx` package, via
+the `micro-os-plus::stm32cubemx-cmsis` library, which adds only the include
+folders and the definitions of the CMSIS headers, not those of the HAL.
+
+The result is the CMake interface library
+`micro-os-plus::device-stm32f767zi` (target
+`micro-os-plus-device-stm32f767zi-interface`), which defines the
+`MICRO_OS_PLUS_DEVICE_STM32F767ZI` macro, and links:
+
+- `micro-os-plus::stm32cubemx-cmsis`, the CMSIS headers of the device
+  package
+
+## Include folders
+
+- `include`, with `<cmsis_device.h>` and `<stm32f767zi/system-clock.h>` (the
+  `device::system_clock` driver)
+
+## Source files
+
+- `src/vectors-stm32f767xx.c` - the interrupt vectors, generated from the
+  CMSIS startup templates of the STM32Cube packages, in the `.isr_vector`
+  section.
+- `src/exception-handlers.cpp` - the `SysTick_Handler()`, which calls
+  `os_systick_handler()`; the HAL is not used, so there is no
+  `HAL_IncTick()` call.
+- `src/system-clock.cpp` - the `device::system_clock` driver, which brings
+  the system clock up to 216 MHz, the maximum of the device, from HSI.
+- `src/system-stm32f767xx.cpp` - it replaces the CubeMX generated
+  `system_*.c` file; it defines `SystemCoreClock` (without an initialiser,
+  in `.bss`), the `system_clock` instance, and the `SystemInit()` and
+  `SystemCoreClockUpdate()` functions, which read the frequency back from
+  the clock registers.
+
+## Linker scripts
+
+- `linker-scripts/mem.ld` - the memory map (the `FLASH` and `RAM` regions).
+- `linker-scripts/sections-flash.ld` - the sections, the same for all the
+  STM32 platforms.
