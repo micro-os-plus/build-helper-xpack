@@ -82,8 +82,10 @@ __real_main (void);
  *   continues with the application `main()`.
  *
  * The function is naked and uses only jumps, to leave the stack and the
- * link register unchanged. It is referred to only by the linker; the
- * prototype is declared here for `-Wmissing-prototypes`.
+ * link register unchanged; it compares in `r2` and `r3`, since `r0` and
+ * `r1` carry the `argc` and `argv` arguments of the second call. It is
+ * referred to only by the linker; the prototype is declared here for
+ * `-Wmissing-prototypes`.
  *
  * @par Parameters
  *  None.
@@ -114,9 +116,9 @@ __wrap___libc_init_array (void);
 __attribute__ ((naked)) int
 __wrap_main (void)
 {
-  __asm__ volatile ("ldr r0, =__stack \n"
-                    "mov r1, sp \n"
-                    "cmp r0, r1 \n"
+  __asm__ volatile ("ldr r2, =__stack \n"
+                    "mov r3, sp \n"
+                    "cmp r2, r3 \n"
                     "bne 1f \n"
                     "b.w _start \n"
                     "1: \n"
