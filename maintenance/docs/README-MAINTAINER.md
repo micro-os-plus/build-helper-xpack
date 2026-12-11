@@ -57,7 +57,7 @@ In the `micro-os-plus/build-helper-xpack` Git repo:
 - check that there are no uncommitted changes, and that the branch is up to
   date with `origin`
 
-No need to add a tag here, it'll be added when the release is created.
+There is no need to add a tag here; it will be added when the release is created.
 
 ### Increase the version
 
