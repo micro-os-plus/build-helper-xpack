@@ -95,9 +95,9 @@ target_link_options (
   -Wl,--defsym=__stack_size=8K
   # Prefer absolute paths over paths relative to the build folder.
   -T${CMAKE_CURRENT_SOURCE_DIR}/linker-scripts/mem.ld
-  -T${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/startup/linker-scripts/section-reset-entry.ld
-  -T${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/startup/linker-scripts/section-embedded-block.ld
-  -T${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/startup/linker-scripts/sections.ld
+  -T${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/startup/linker-scripts/section-reset-entry.ld
+  -T${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/startup/linker-scripts/section-embedded-block.ld
+  -T${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/startup/linker-scripts/sections.ld
 )
 
 if ("${CMAKE_C_COMPILER_VERSION}" VERSION_GREATER_EQUAL "12.0.0")

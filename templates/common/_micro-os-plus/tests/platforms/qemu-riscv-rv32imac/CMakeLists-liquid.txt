@@ -99,9 +99,9 @@ target_link_options (
   -Wl,--defsym=__stack_size=8K
   # Including files from other packages is not very nice, but functional. Prefer
   # absolute paths over paths relative to the build folder.
-  -T${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/devices-qemu-riscv/linker-scripts/mem-virt-rv32.ld
-  -T${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/startup/linker-scripts/section-reset-entry.ld
-  -T${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/startup/linker-scripts/sections.ld
+  -T${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/devices-qemu-riscv/linker-scripts/mem-virt-rv32.ld
+  -T${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/startup/linker-scripts/section-reset-entry.ld
+  -T${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/startup/linker-scripts/sections.ld
 )
 
 if ("${CMAKE_C_COMPILER_VERSION}" VERSION_GREATER_EQUAL "12.0.0")

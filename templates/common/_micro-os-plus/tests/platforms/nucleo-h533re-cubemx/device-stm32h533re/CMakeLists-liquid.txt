@@ -63,8 +63,8 @@ target_link_options (
   -Wl,--defsym=__stack_size=8K
   # Prefer absolute paths over paths relative to the build folder.
   -T${CMAKE_CURRENT_SOURCE_DIR}/linker-scripts/mem.ld
-  -T${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/startup/linker-scripts/section-interrupt-vectors.ld
-  -T${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/startup/linker-scripts/sections.ld
+  -T${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/startup/linker-scripts/section-interrupt-vectors.ld
+  -T${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/startup/linker-scripts/sections.ld
 )
 
 # The HAL drivers are compiled once, by the

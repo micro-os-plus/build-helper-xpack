@@ -98,9 +98,9 @@ _local_link_args += [
   '-Wl,--gc-sections',
 
   # Paths must be relative to the build folder or absolute.
-  '-Txpacks/@micro-os-plus/devices-qemu-aarch32/linker-scripts/mem-cortex-a15.ld',
-  # '-Txpacks/@micro-os-plus/startup/linker-scripts/sections.ld',
-  '-Txpacks/@micro-os-plus/architecture-aarch32/linker-scripts/sections-ram.ld',
+  '-T' + meson.project_source_root() + '/xpacks/@micro-os-plus/devices-qemu-aarch32/linker-scripts/mem-cortex-a15.ld',
+  # '-T' + meson.project_source_root() + '/xpacks/@micro-os-plus/startup/linker-scripts/sections.ld',
+  '-T' + meson.project_source_root() + '/xpacks/@micro-os-plus/architecture-aarch32/linker-scripts/sections-ram.ld',
 ]
 
 if c_compiler.version().version_compare('>=12.0.0')

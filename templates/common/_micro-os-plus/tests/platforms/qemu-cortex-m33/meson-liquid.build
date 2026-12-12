@@ -103,10 +103,10 @@ _local_link_args += [
   # is not enough for the debug builds of the unit tests.
   '-Wl,--defsym=__stack_size=8K',
 
-  # Path are relative to the build folder.
-  '-Txpacks/@micro-os-plus/devices-qemu-cortexm/linker-scripts/mem-mps2-an505.ld',
-  '-Txpacks/@micro-os-plus/startup/linker-scripts/section-interrupt-vectors.ld',
-  '-Txpacks/@micro-os-plus/startup/linker-scripts/sections.ld',
+  # The paths are absolute, based on the project source folder.
+  '-T' + meson.project_source_root() + '/xpacks/@micro-os-plus/devices-qemu-cortexm/linker-scripts/mem-mps2-an505.ld',
+  '-T' + meson.project_source_root() + '/xpacks/@micro-os-plus/startup/linker-scripts/section-interrupt-vectors.ld',
+  '-T' + meson.project_source_root() + '/xpacks/@micro-os-plus/startup/linker-scripts/sections.ld',
 ]
 
 if c_compiler.version().version_compare('>=12.0.0')
