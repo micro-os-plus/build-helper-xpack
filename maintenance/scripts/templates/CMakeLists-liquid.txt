@@ -17,44 +17,36 @@
 
 # This file is intended to be used by applications via:
 #
-{%- if isTest %}
-# `add_subdirectory("{{outputFolderPath}}")`
-#
-# This creates interface libraries that can be linked to a target with:
-{%- else %}
+{%- if isPackage %}
 # `add_subdirectory("xpacks/@{{packageScope}}/{{packageName}}")`
+{%- else %}
+# `add_subdirectory("{{outputFolderPath}}")`
+{%- endif %}
 #
 # This creates libraries that can be linked to a target with:
-{%- endif %}
 #
 # ~~~
 {%- for component in xcdl.cdlComponents %}
 {%- assign nameDash = component.id | replace: '.', '-' %}
 {%- assign nameDoubleColon = component.id | replace_first: '.', '::' | replace: '.', '-' %}
-{%- assign staticArtefacts = component.cdlArtefacts | where: 'type', 'staticLibrary' %}
-{%- assign staticArtefact = staticArtefacts | first %}
-{%- assign staticSuffix = staticArtefact.id %}
-{%- assign objectsArtefacts = component.cdlArtefacts | where: 'type', 'objectFiles' %}
-{%- assign objectsArtefact = objectsArtefacts | first %}
-{%- assign objectsSuffix = objectsArtefact.id %}
 # target_link_libraries(your-target PUBLIC {{nameDoubleColon}})
-{%- if staticArtefact %}
-# target_link_libraries(your-target PUBLIC {{nameDoubleColon}}-{{staticSuffix}})
+{%- if component.staticArtefact %}
+# target_link_libraries(your-target PUBLIC {{nameDoubleColon}}-{{component.staticArtefact.id}})
 {%- endif %}
-{%- if objectsArtefact %}
-# target_link_libraries(your-target PUBLIC {{nameDoubleColon}}-{{objectsSuffix}})
+{%- if component.objectsArtefact %}
+# target_link_libraries(your-target PUBLIC {{nameDoubleColon}}-{{component.objectsArtefact.id}})
 {%- endif %}
 {%- endfor %}
 # ~~~
 
 # -----------------------------------------------------------------------------
 
-{%- if isTest %}
+{%- unless isPackage %}
 
-message (VERBOSE "Processing 'tests/{{outputFolderPath}}/'...")
+message (VERBOSE "Processing '{{outputFolderPath}}/'...")
 
 # -----------------------------------------------------------------------------
-{%- endif %}
+{%- endunless %}
 
 {% if isPackage -%}
 # To access the optional functions, include the
@@ -85,6 +77,16 @@ endif()
 # Interface libraries are the main targets, which consumers (like embedded
 # applications) link against. It defines the public API and properties of the
 # library; sources are propagated to and compiled by each consumer.
+#
+# When the XCDL component requests them in `cdlArtefacts`, an objects library
+# and/or a static library are also defined, each built independently from the
+# same public and private parts, so that the sources are compiled once for all
+# the consumers, with their private settings, which do not reach them.
+#
+# The objects and static libraries carry no configuration of their own (the
+# target options, the application configuration headers); the consumer must
+# provide it to each of them that it uses (for example by prepending the
+# compile options common to all its targets).
 
 # Visibility keywords: PRIVATE applies to the target itself; INTERFACE passes
 # properties up to targets that link against it; PUBLIC does both.
@@ -95,39 +97,25 @@ endif()
 {%- assign nameDash = component.id | replace: '.', '-' %}
 {%- assign nameDoubleColon = component.id | replace_first: '.', '::' | replace: '.', '-' %}
 {%- assign aliasDoubleColon = component.alias | replace_first: '.', '::' | replace: '.', '-' %}
-{%- assign staticArtefacts = component.cdlArtefacts | where: 'type', 'staticLibrary' %}
-{%- assign staticArtefact = staticArtefacts | first %}
-{%- assign staticSuffix = staticArtefact.id %}
-{%- assign objectsArtefacts = component.cdlArtefacts | where: 'type', 'objectFiles' %}
-{%- assign objectsArtefact = objectsArtefacts | first %}
-{%- assign objectsSuffix = objectsArtefact.id %}
 {%- comment %}
-  The compiler options are maps of categories, each with an array of strings.
-  Flatten them in a fixed category order. The `remove` category is not
-  additive. The `linker` category is collected separately, since it goes to
-  the link options.
+  The properties below are computed by `xcdl-export.mjs` (see
+  `prepareComponents()`): the compile and link options flattened from the
+  maps of categories, the requested artefacts (or null), whether there are
+  sources, and the names of the public interface libraries of the
+  dependencies (for a dependency on an artefact of another component, like
+  `micro-os-plus.micro-test-plus.static-library`, that of the component
+  which defines it).
 {%- endcomment %}
-{%- assign optionCategories = "target,optimisations,warnings,debugging,miscellaneous" | split: "," %}
-{%- assign publicOptions = "" | split: "" %}
-{%- assign privateOptions = "" | split: "" %}
-{%- assign publicLinkerOptions = "" | split: "" %}
-{%- assign privateLinkerOptions = "" | split: "" %}
-{%- if component.publicCompilerOptions.linker and component.publicCompilerOptions.linker.size > 0 %}
-  {%- assign publicLinkerOptions = component.publicCompilerOptions.linker %}
-{%- endif %}
-{%- if component.privateCompilerOptions.linker and component.privateCompilerOptions.linker.size > 0 %}
-  {%- assign privateLinkerOptions = component.privateCompilerOptions.linker %}
-{%- endif %}
-{%- for category in optionCategories %}
-  {%- assign categoryOptions = component.publicCompilerOptions[category] %}
-  {%- if categoryOptions and categoryOptions.size > 0 %}
-    {%- assign publicOptions = publicOptions | concat: categoryOptions %}
-  {%- endif %}
-  {%- assign categoryOptions = component.privateCompilerOptions[category] %}
-  {%- if categoryOptions and categoryOptions.size > 0 %}
-    {%- assign privateOptions = privateOptions | concat: categoryOptions %}
-  {%- endif %}
-{%- endfor %}
+{%- assign staticArtefact = component.staticArtefact %}
+{%- assign staticSuffix = staticArtefact.id %}
+{%- assign objectsArtefact = component.objectsArtefact %}
+{%- assign objectsSuffix = objectsArtefact.id %}
+{%- assign hasSources = component.hasSources %}
+{%- assign publicOptions = component.publicOptions %}
+{%- assign privateOptions = component.privateOptions %}
+{%- assign publicLinkerOptions = component.publicLinkerOptions %}
+{%- assign privateLinkerOptions = component.privateLinkerOptions %}
+{%- assign publicDependencies = component.publicDependencies %}
 
 {%- if component.description %}
 
@@ -136,12 +124,13 @@ endif()
 
 # The XCDL definitions are split into two libraries, one public and one private.
 
-# The public part.
+# The public part: the definitions also needed by the consumers, and the
+# public parts of the dependencies.
 add_library ({{nameDash}}-public-interface INTERFACE EXCLUDE_FROM_ALL)
 {%- if component.publicIncludeFolders and component.publicIncludeFolders.size > 0 %}
 
 target_include_directories (
-  {{nameDash}}-public-interface 
+  {{nameDash}}-public-interface
   INTERFACE{% for folder in component.publicIncludeFolders %}{% if forloop.first %} {% else %}
             {% endif %}"{{folder}}"{% endfor %}
 )
@@ -149,7 +138,7 @@ target_include_directories (
 {%- if component.publicDefines and component.publicDefines.size > 0 %}
 
 target_compile_definitions (
-  {{nameDash}}-public-interface 
+  {{nameDash}}-public-interface
   INTERFACE{% for define in component.publicDefines %}{% if forloop.first %} {% else %}
             {% endif %}"{{define}}"{% endfor %}
 )
@@ -157,7 +146,7 @@ target_compile_definitions (
 {%- if publicOptions and publicOptions.size > 0 %}
 
 target_compile_options (
-  {{nameDash}}-public-interface 
+  {{nameDash}}-public-interface
   INTERFACE{% for option in publicOptions %}{% if forloop.first %} {% else %}
             {% endif %}"{{option}}"{% endfor %}
 )
@@ -165,31 +154,32 @@ target_compile_options (
 {%- if publicLinkerOptions and publicLinkerOptions.size > 0 %}
 
 target_link_options (
-  {{nameDash}}-public-interface 
+  {{nameDash}}-public-interface
   INTERFACE{% for option in publicLinkerOptions %}{% if forloop.first %} {% else %}
             {% endif %}"{{option}}"{% endfor %}
 )
 {%- endif %}
-{%- if component.dependencies and component.dependencies.size > 0 %}
+{%- if publicDependencies.size > 0 %}
 
 target_link_libraries (
-  {{nameDash}}-public-interface 
-  INTERFACE{% for dependency in component.dependencies %}{% assign dependencyNameDash = dependency | replace: '.', '-' %}{% if forloop.first %} {% else %}
-            {% endif %}"{{dependencyNameDash}}-public-interface"{% endfor %}
+  {{nameDash}}-public-interface
+  INTERFACE{% for dependency in publicDependencies %}{% if forloop.first %} {% else %}
+            {% endif %}"{{dependency}}"{% endfor %}
 )
 {%- endif %}
 
-# The private part.
+# The private part: the sources, and the definitions used only to compile
+# them.
 add_library ({{nameDash}}-private-interface INTERFACE EXCLUDE_FROM_ALL)
 {%- if component.privateIncludeFolders and component.privateIncludeFolders.size > 0 %}
 
 target_include_directories (
-  {{nameDash}}-private-interface 
+  {{nameDash}}-private-interface
   INTERFACE{% for folder in component.privateIncludeFolders %}{% if forloop.first %} {% else %}
             {% endif %}"{{folder}}"{% endfor %}
 )
 {%- endif %}
-{%- if component.sourceFiles and component.sourceFiles.size > 0 %}
+{%- if hasSources %}
 
 target_sources (
   {{nameDash}}-private-interface
@@ -200,7 +190,7 @@ target_sources (
 {%- if component.privateDefines and component.privateDefines.size > 0 %}
 
 target_compile_definitions (
-  {{nameDash}}-private-interface 
+  {{nameDash}}-private-interface
   INTERFACE{% for define in component.privateDefines %}{% if forloop.first %} {% else %}
             {% endif %}"{{define}}"{% endfor %}
 )
@@ -208,7 +198,7 @@ target_compile_definitions (
 {%- if privateOptions and privateOptions.size > 0 %}
 
 target_compile_options (
-  {{nameDash}}-private-interface 
+  {{nameDash}}-private-interface
   INTERFACE{% for option in privateOptions %}{% if forloop.first %} {% else %}
             {% endif %}"{{option}}"{% endfor %}
 )
@@ -216,13 +206,15 @@ target_compile_options (
 {%- if privateLinkerOptions and privateLinkerOptions.size > 0 %}
 
 target_link_options (
-  {{nameDash}}-private-interface 
+  {{nameDash}}-private-interface
   INTERFACE{% for option in privateLinkerOptions %}{% if forloop.first %} {% else %}
             {% endif %}"{{option}}"{% endfor %}
 )
 {%- endif %}
 
-# The full interface library.
+# The full interface library: the public and the private parts, and the full
+# interface libraries of the dependencies; the sources are compiled by each
+# consumer.
 add_library({{nameDash}}-interface INTERFACE EXCLUDE_FROM_ALL)
 
 target_link_libraries({{nameDash}}-interface
@@ -234,19 +226,9 @@ target_link_libraries({{nameDash}}-interface
 {%- if component.dependencies and component.dependencies.size > 0 %}
 
 target_link_libraries (
-  {{nameDash}}-interface 
+  {{nameDash}}-interface
   INTERFACE{% for dependency in component.dependencies %}{% assign dependencyDoubleColon = dependency | replace_first: '.', '::' | replace: '.', '-' %}{% if forloop.first %} {% else %}
             {% endif %}"{{dependencyDoubleColon}}"{% endfor %}
-)
-{%- endif %}
-
-{%- assign linkerOptions = publicLinkerOptions | concat: privateLinkerOptions %}
-{%- if linkerOptions.size > 0 %}
-
-target_link_options (
-  {{nameDash}}-interface 
-  INTERFACE{% for option in linkerOptions %}{% if forloop.first %} {% else %}
-            {% endif %}"{{option}}"{% endfor %}
 )
 {%- endif %}
 
@@ -287,143 +269,47 @@ message (
 )
 {%- endif %}
 
-{%- if component.cdlArtefacts and component.cdlArtefacts.size > 0 %}
-{%- if component.dependencies and component.dependencies.size > 0 %}
-
-# -----------------------------------------------------------------------------
-
-{%- for dependency in component.dependencies %}
-{%- assign dependencyDash = dependency | replace: '.', '-' %}
-{%- assign dependencyDoubleColon = dependency | replace_first: '.', '::' | replace: '.', '-' %}
-
-get_property (
-  {{dependencyDash}}-includes
-  TARGET {{dependencyDoubleColon}}
-  PROPERTY INTERFACE_INCLUDE_DIRECTORIES
-)
-{%- endfor %}
-{%- endif %}
-
 {%- if objectsArtefact %}
 
 # -----------------------------------------------------------------------------
 
 # https://cmake.org/cmake/help/v3.20/command/add_library.html?highlight=interface#object-libraries
-# Optional OBJECT library: compiles the library sources once and shares the
-# resulting object files across all test executables, rather than recompiling
-# them per consumer.
+# The objects library, requested in `cdlArtefacts`: it compiles the sources
+# once, and shares the object files with all the consumers, instead of
+# compiling them again for each one.
 #
-# Include directories are managed explicitly instead of using PRIVATE linkage to
-# the interface library. PRIVATE linkage would cause dependency sources to be
-# compiled into this OBJECT library via transitive propagation, which conflicts
-# with the separate dependency compilation in each executable. Consumers of this
-# OBJECT library are expected to link separately to all dependencies and to the
-# platform-specific library.
+# The public part is linked PUBLIC, so that the consumers get the public
+# definitions and the public parts of the dependencies. The private part is
+# linked PRIVATE: its sources are compiled into this library, and its
+# definitions apply only to them, after any options prepended by the
+# consumer. The dependencies are not linked, only their public parts: the
+# consumer links each of them, either as an objects library, or as an
+# interface library.
+{%- if hasSources %}
 add_library ({{nameDash}}-{{objectsSuffix}} OBJECT EXCLUDE_FROM_ALL)
-{%- if component.publicIncludeFolders and component.publicIncludeFolders.size > 0 %}
 
-# Use PUBLIC so that the include directories are available both for the OBJECT
-# library's own sources and for consumers of the library.
-target_include_directories (
+target_link_libraries (
   {{nameDash}}-{{objectsSuffix}}
-  PUBLIC{% for folder in component.publicIncludeFolders %}{% if forloop.first %} {% else %}
-         {% endif %}"{{folder}}"{% endfor %}
-)
-{%- endif %}
-{%- if component.sourceFiles and component.sourceFiles.size > 0 %}
-
-# Use PRIVATE to avoid propagating the sources to consumers of the OBJECT
-# library, which would cause duplicate symbol errors at link time.
-target_sources (
-  {{nameDash}}-{{objectsSuffix}}
-  PRIVATE{% for file in component.sourceFiles %}{% if forloop.first %} {% else %}
-          {% endif %}"{{file}}"{% endfor %}
+  PUBLIC {{nameDash}}-public-interface
+  PRIVATE {{nameDash}}-private-interface
 )
 
-# Propagate the compiled object files to consumers via INTERFACE_SOURCES so that
-# CMake includes them in the final link even when this OBJECT library is
-# referenced only transitively through an INTERFACE library chain. Without this,
-# CMake does not automatically inject $<TARGET_OBJECTS:...> for indirect OBJECT
-# library dependencies reached via INTERFACE libraries.
+# Propagate the object files to the consumers via INTERFACE_SOURCES, so that
+# they are included in the final link even when this library is reached
+# through a chain of interface libraries, for which CMake does not add the
+# object files by itself.
 target_sources (
   {{nameDash}}-{{objectsSuffix}}
   INTERFACE "$<TARGET_OBJECTS:{{nameDash}}-{{objectsSuffix}}>"
 )
-{%- endif %}
-{%- if component.publicDefines and component.publicDefines.size > 0 %}
+{%- else %}
+# There are no sources to compile; an interface library with only the public
+# part keeps the name available to the consumers.
+add_library ({{nameDash}}-{{objectsSuffix}} INTERFACE EXCLUDE_FROM_ALL)
 
-# Use PUBLIC to allow propagating compile definitions to consumers of the
-# OBJECT library.
-target_compile_definitions (
-  {{nameDash}}-{{objectsSuffix}}
-  PUBLIC{% for define in component.publicDefines %}{% if forloop.first %} {% else %}
-          {% endif %}"{{define}}"{% endfor %}
-)
-{%- endif %}
-{%- if component.privateDefines and component.privateDefines.size > 0 %}
-
-# Use PRIVATE to avoid propagating compile definitions to consumers of the
-# OBJECT library.
-target_compile_definitions (
-  {{nameDash}}-{{objectsSuffix}}
-  PRIVATE{% for define in component.privateDefines %}{% if forloop.first %} {% else %}
-          {% endif %}"{{define}}"{% endfor %}
-)
-{%- endif %}
-{%- if publicOptions.size > 0 %}
-
-# Use PUBLIC to allow propagating the compile options to consumers of the
-# OBJECT library, which may cause conflicts with consumer-specific compile
-# options.
-target_compile_options (
-  {{nameDash}}-{{objectsSuffix}}
-  PUBLIC{% for option in publicOptions %}{% if forloop.first %} {% else %}
-          {% endif %}"{{option}}"{% endfor %}
-)
-{%- endif %}
-{%- if privateOptions.size > 0 %}
-
-# Use PRIVATE to avoid propagating the compile options to consumers of the
-# OBJECT library, which may cause conflicts with consumer-specific compile
-# options.
-target_compile_options (
-  {{nameDash}}-{{objectsSuffix}}
-  PRIVATE{% for option in privateOptions %}{% if forloop.first %} {% else %}
-          {% endif %}"{{option}}"{% endfor %}
-)
-{%- endif %}
-{%- if publicLinkerOptions.size > 0 %}
-
-# Use PUBLIC to allow propagating the link options to consumers of the
-# OBJECT library. The private link options have no effect on it, since
-# it is not linked.
-target_link_options (
-  {{nameDash}}-{{objectsSuffix}}
-  PUBLIC{% for option in publicLinkerOptions %}{% if forloop.first %} {% else %}
-         {% endif %}"{{option}}"{% endfor %}
-)
-{%- endif %}
-{%- if component.dependencies and component.dependencies.size > 0 %}
-
-# Add the dependency include paths without linking the code; linking it would
-# add dependency sources as INTERFACE_SOURCES and compile them into the OBJECT
-# library, causing duplicate symbols at link time.
-{%- for dependency in component.dependencies %}
-{%- assign dependencyDash = dependency | replace: '.', '-' %}
-target_include_directories (
-  {{nameDash}}-{{objectsSuffix}}
-  PRIVATE {% raw %}${{% endraw %}{{dependencyDash}}-includes}
-)
-{%- endfor %}
-
-# Use INTERFACE (not PUBLIC) to propagate the dependency to consumers without
-# pulling its INTERFACE_SOURCES into the OBJECT library compilation; the include
-# paths above already provide the headers needed to compile this library's own
-# sources.
 target_link_libraries (
-  {{nameDash}}-{{objectsSuffix}} 
-  INTERFACE{% for dependency in component.dependencies %}{% assign dependencyDoubleColon = dependency | replace_first: '.', '::' | replace: '.', '-' %}{% if forloop.first %} {% else %}
-            {% endif %}"{{dependencyDoubleColon}}"{% endfor %}
+  {{nameDash}}-{{objectsSuffix}}
+  INTERFACE {{nameDash}}-public-interface
 )
 {%- endif %}
 
@@ -455,124 +341,39 @@ message (
   "> {{aliasDoubleColon}}-{{objectsSuffix}} -> {{nameDash}}-{{objectsSuffix}}"
 )
 {%- endif %}
-
 {%- endif %}
+
 {%- if staticArtefact %}
 
 # -----------------------------------------------------------------------------
 
 # https://cmake.org/cmake/help/v3.20/command/add_library.html?highlight=interface#normal-libraries
-# Optional STATIC library: compiles the library sources into an archive that is
-# linked into each consumer executable, rather than sharing object files.
+# The static library, requested in `cdlArtefacts`: an archive linked into each
+# consumer, from which the linker takes only the members it needs. Since a
+# member is taken only to resolve an undefined symbol, a strong definition in
+# an archive may silently lose to a weak one already linked; prefer the
+# objects library for the code that has weak symbols.
 #
-# Include directories are managed explicitly instead of using PRIVATE linkage to
-# the interface library. PRIVATE linkage would cause dependency sources to be
-# compiled into this STATIC library via transitive propagation, which conflicts
-# with the separate dependency compilation in each executable. Consumers of this
-# STATIC library are expected to link separately to all dependencies and to the
-# platform-specific library.
+# The public part is linked PUBLIC, so that the consumers get the public
+# definitions and the public parts of the dependencies. The dependencies are
+# not linked, only their public parts: the consumer links each of them.
 add_library ({{nameDash}}-{{staticSuffix}} STATIC EXCLUDE_FROM_ALL)
 
 set_target_properties (
   {{nameDash}}-{{staticSuffix}}
   PROPERTIES OUTPUT_NAME {{staticArtefact.fileName}}
 )
-{%- if component.publicIncludeFolders and component.publicIncludeFolders.size > 0 %}
 
-# Use PUBLIC so that the include directories are available both for the STATIC
-# library's own sources and for consumers of the library.
-target_include_directories (
-  {{nameDash}}-{{staticSuffix}}
-  PUBLIC{% for folder in component.publicIncludeFolders %}{% if forloop.first %} {% else %}
-         {% endif %}"{{folder}}"{% endfor %}
-)
-{%- endif %}
-{%- if component.sourceFiles and component.sourceFiles.size > 0 %}
-
-# Use PRIVATE to avoid propagating the sources to consumers of the STATIC
-# library, which would cause duplicate symbol errors at link time.
-target_sources (
-  {{nameDash}}-{{staticSuffix}}
-  PRIVATE{% for file in component.sourceFiles %}{% if forloop.first %} {% else %}
-           {% endif %}"{{file}}"{% endfor %}
-)
-{%- endif %}
-{%- if component.publicDefines and component.publicDefines.size > 0 %}
-
-# Use PUBLIC to allow propagating compile definitions to consumers of the
-# STATIC library.
-target_compile_definitions (
-  {{nameDash}}-{{staticSuffix}}
-  PUBLIC{% for define in component.publicDefines %}{% if forloop.first %} {% else %}
-          {% endif %}"{{define}}"{% endfor %}
-)
-{%- endif %}
-{%- if component.privateDefines and component.privateDefines.size > 0 %}
-
-# Use PRIVATE to avoid propagating compile definitions to consumers of the
-# STATIC library.
-target_compile_definitions (
-  {{nameDash}}-{{staticSuffix}}
-  PRIVATE{% for define in component.privateDefines %}{% if forloop.first %} {% else %}
-          {% endif %}"{{define}}"{% endfor %}
-)
-{%- endif %}
-{%- if publicOptions.size > 0 %}
-
-# Use PUBLIC to allow propagating the compile options to consumers of the
-# STATIC library, which may cause conflicts with consumer-specific compile
-# options.
-target_compile_options (
-  {{nameDash}}-{{staticSuffix}}
-  PUBLIC{% for option in publicOptions %}{% if forloop.first %} {% else %}
-          {% endif %}"{{option}}"{% endfor %}
-)
-{%- endif %}
-{%- if privateOptions.size > 0 %}
-
-# Use PRIVATE to avoid propagating the compile options to consumers of the
-# STATIC library, which may cause conflicts with consumer-specific compile
-# options.
-target_compile_options (
-  {{nameDash}}-{{staticSuffix}}
-  PRIVATE{% for option in privateOptions %}{% if forloop.first %} {% else %}
-          {% endif %}"{{option}}"{% endfor %}
-)
-{%- endif %}
-{%- if publicLinkerOptions.size > 0 %}
-
-# Use PUBLIC to allow propagating the link options to consumers of the
-# STATIC library. The private link options have no effect on it, since
-# it is not linked.
-target_link_options (
-  {{nameDash}}-{{staticSuffix}}
-  PUBLIC{% for option in publicLinkerOptions %}{% if forloop.first %} {% else %}
-         {% endif %}"{{option}}"{% endfor %}
-)
-{%- endif %}
-{%- if component.dependencies and component.dependencies.size > 0 %}
-
-# Add the dependency include paths without linking the dependency target:
-# linking it would add dependency sources as INTERFACE_SOURCES and compile them
-# into the STATIC library, causing duplicate symbols at link time.
-{%- for dependency in component.dependencies %}
-{%- assign dependencyDash = dependency | replace: '.', '-' %}
-target_include_directories (
-  {{nameDash}}-{{staticSuffix}}
-  PRIVATE {% raw %}${{% endraw %}{{dependencyDash}}-includes}
-)
-{%- endfor %}
-
-# Use INTERFACE (not PUBLIC) to propagate the dependency to consumers without
-# pulling its INTERFACE_SOURCES into the STATIC library compilation; the include
-# paths above already provide the headers needed to compile this library's own
-# sources.
+# The private part is linked PRIVATE: its sources are compiled into this
+# library, and its definitions apply only to them, after any options
+# prepended by the consumer. The sources are compiled here even when the
+# objects library also exists, so that each library is configured by the
+# consumer on its own target, independently of the other.
 target_link_libraries (
-  {{nameDash}}-{{staticSuffix}} 
-  INTERFACE{% for dependency in component.dependencies %}{% assign dependencyDoubleColon = dependency | replace_first: '.', '::' | replace: '.', '-' %}{% if forloop.first %} {% else %}
-            {% endif %}"{{dependencyDoubleColon}}"{% endfor %}
+  {{nameDash}}-{{staticSuffix}}
+  PUBLIC {{nameDash}}-public-interface
+  PRIVATE {{nameDash}}-private-interface
 )
-{%- endif %}
 
 if (COMMAND xpack_display_target_lists)
   xpack_display_target_lists ({{nameDash}}-{{staticSuffix}})
@@ -601,7 +402,6 @@ message (
   VERBOSE
   "> {{aliasDoubleColon}}-{{staticSuffix}} -> {{nameDash}}-{{staticSuffix}}"
 )
-{%- endif %}
 {%- endif %}
 {%- endif %}
 

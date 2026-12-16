@@ -17,10 +17,10 @@
 
 # This file is intended to be used by applications via:
 #
-{% if isTest -%}
-# `subdir('{{outputFolderPath}}')`
-{%- else -%}
+{% if isPackage -%}
 # `subdir('xpacks/@{{packageScope}}/{{packageName}}')`
+{%- else -%}
+# `subdir('{{outputFolderPath}}')`
 {%- endif %}
 #
 # This creates dependencies that can be linked to a target with:
@@ -34,13 +34,13 @@
 # for production it might need some refinements.
 
 # -----------------------------------------------------------------------------
-{% if isTest %}
-message('Processing \'tests/{{outputFolderPath}}/\'...')
-{%- else -%}
-{% if package.description %}
+{% if isPackage %}
+{%- if package.description %}
 # {{package.description}}.
 {%- endif %}
 message('Processing xpm package @{{packageScope}}/{{packageName}}...')
+{%- else %}
+message('Processing \'{{outputFolderPath}}/\'...')
 {%- endif %}
 
 # -----------------------------------------------------------------------------
