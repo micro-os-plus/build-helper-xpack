@@ -70,8 +70,8 @@ target_link_options (
 # `@micro-os-plus/device-stm32h745zit6-cubemx` package.
 target_link_libraries (
   micro-os-plus-device-stm32h745zi-interface
-  INTERFACE micro-os-plus::stm32cubemx-cm7-application
-            micro-os-plus::stm32cubemx-cm7-drivers
+  INTERFACE micro-os-plus::device-stm32h745zit6-cubemx-cm7-application
+            micro-os-plus::device-stm32h745zit6-cubemx-cm7-drivers
 )
 
 if (COMMAND xpack_display_target_lists)

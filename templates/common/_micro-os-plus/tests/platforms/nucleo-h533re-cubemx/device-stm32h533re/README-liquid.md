@@ -84,9 +84,9 @@ only ever called from within `main.c` itself.
 
 `device-stm32h533re/CMakeLists.txt` defines the `micro-os-plus-device-stm32h533re-interface`
 library (`micro-os-plus::device-stm32h533re`), which links the library defined by
-the package (`micro-os-plus::stm32cubemx-application`), and adds the local
+the package (`micro-os-plus::device-stm32h533ret6-cubemx-application`), and adds the local
 sources; the HAL drivers are built by the
-`micro-os-plus::stm32cubemx-drivers-objects-library`.
+`micro-os-plus::device-stm32h533ret6-cubemx-drivers-objects-library`.
 
 ## `vectors-stm32h533xx.c`
 

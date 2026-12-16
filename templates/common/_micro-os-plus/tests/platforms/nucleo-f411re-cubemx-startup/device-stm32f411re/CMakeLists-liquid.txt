@@ -89,13 +89,13 @@ target_link_options (
 )
 
 # The HAL drivers are compiled once, by the
-# `micro-os-plus::stm32cubemx-drivers-objects-library` listed in
+# `micro-os-plus::device-stm32f411ret6-cubemx-drivers-objects-library` listed in
 # `cmake/dependencies-libraries.cmake`.
 target_link_libraries (
   micro-os-plus-device-stm32f411re-interface
-  INTERFACE micro-os-plus::stm32cubemx-application
-            micro-os-plus::stm32cubemx-startup
-            micro-os-plus::iii-architecture-cortexm
+  INTERFACE micro-os-plus::device-stm32f411ret6-cubemx-application
+            micro-os-plus::device-stm32f411ret6-cubemx-startup
+            micro-os-plus::iv-architecture-cortexm
 )
 
 xpack_display_target_lists (micro-os-plus-device-stm32f411re-interface)

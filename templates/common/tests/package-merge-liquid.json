@@ -144,14 +144,14 @@
     },
 {% elsif isMicroOsPlusIII %}
     "devDependencies": {
-{% if packageScopedName != '@micro-os-plus/micro-os-plus-iii' %}
-      "@micro-os-plus/micro-os-plus-iii": "github:micro-os-plus/micro-os-plus-iii#xpack-development",
+{% if packageScopedName != '@micro-os-plus/micro-os-plus-iii-rtos' %}
+      "@micro-os-plus/micro-os-plus-iii-rtos": "github:micro-os-plus/micro-os-plus-iii#xpack-development",
 {% endif %}
-{% if hasCortexm and packageScopedName != '@micro-os-plus/micro-os-plus-iii-cortexm' %}
-      "@micro-os-plus/micro-os-plus-iii-cortexm": "github:micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack#v1.2.0",
+{% if hasCortexm and packageScopedName != '@micro-os-plus/micro-os-plus-iii-architecture-cortexm' %}
+      "@micro-os-plus/micro-os-plus-iii-architecture-cortexm": "github:micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack#v1.2.0",
 {% endif %}
-{% if hasSyntheticPosix and packageScopedName != '@micro-os-plus/micro-os-plus-iii-posix-arch' %}
-      "@micro-os-plus/micro-os-plus-iii-posix-arch": "github:micro-os-plus/micro-os-plus-iii-architecture-synthetic-posix-xpack#v1.1.0",
+{% if hasSyntheticPosix and packageScopedName != '@micro-os-plus/micro-os-plus-iii-architecture-synthetic-posix' %}
+      "@micro-os-plus/micro-os-plus-iii-architecture-synthetic-posix": "github:micro-os-plus/micro-os-plus-iii-architecture-synthetic-posix-xpack#v1.1.0",
 {% endif %}
       "@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm": "github:micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack#v1.1.0",
       "@micro-os-plus/micro-os-plus-iii-devices-raspberrypi": "github:micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack",
@@ -523,9 +523,9 @@
 {% elsif isMicroOsPlusIII %}
       "link-dependencies": [
 {% if hasCortexm %}
-        "xpm link @micro-os-plus/micro-os-plus-iii-cortexm",
+        "xpm link @micro-os-plus/micro-os-plus-iii-architecture-cortexm",
 {% endif %}
-        "xpm link @micro-os-plus/micro-os-plus-iii-posix-arch",
+        "xpm link @micro-os-plus/micro-os-plus-iii-architecture-synthetic-posix",
         "xpm link @micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm",
         "xpm link @micro-os-plus/micro-os-plus-iii-devices-raspberrypi",
         "xpm link @micro-os-plus/device-stm32f411ret6-cubemx",

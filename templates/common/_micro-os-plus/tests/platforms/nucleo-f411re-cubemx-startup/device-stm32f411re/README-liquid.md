@@ -178,10 +178,10 @@ To enable wrapping in the semihosting package, add the following to the
 `device-stm32f411re/CMakeLists.txt` defines the
 `micro-os-plus-device-stm32f411re-interface` library
 (`micro-os-plus::device-stm32f411re`), which links the libraries defined by
-the package (`micro-os-plus::stm32cubemx-application` and
-`micro-os-plus::stm32cubemx-startup`), and adds the local
+the package (`micro-os-plus::device-stm32f411ret6-cubemx-application` and
+`micro-os-plus::device-stm32f411ret6-cubemx-startup`), and adds the local
 sources; the HAL drivers are built by the
-`micro-os-plus::stm32cubemx-drivers-objects-library`.
+`micro-os-plus::device-stm32f411ret6-cubemx-drivers-objects-library`.
 
 ## SVD
 

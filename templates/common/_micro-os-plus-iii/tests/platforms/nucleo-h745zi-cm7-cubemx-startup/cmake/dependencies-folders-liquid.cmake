@@ -38,7 +38,7 @@ set (
   "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/chan-fatfs"
   #
   # Platform specific dependencies.
-  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-os-plus-iii-cortexm"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-os-plus-iii-architecture-cortexm"
   "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/device-stm32h745zit6-cubemx"
 )
 

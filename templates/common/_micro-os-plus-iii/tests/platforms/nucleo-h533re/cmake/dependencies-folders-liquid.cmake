@@ -39,9 +39,9 @@ set (
   #
   # Platform specific dependencies.
   # Only the CMSIS headers of the device package are used, via the
-  # `micro-os-plus::stm32cubemx-cmsis` library; the HAL and the
+  # `micro-os-plus::device-stm32h533ret6-cubemx-cmsis` library; the HAL and the
   # CubeMX-generated code are not built.
-  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-os-plus-iii-cortexm"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-os-plus-iii-architecture-cortexm"
   "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/device-stm32h533ret6-cubemx"
 )
 

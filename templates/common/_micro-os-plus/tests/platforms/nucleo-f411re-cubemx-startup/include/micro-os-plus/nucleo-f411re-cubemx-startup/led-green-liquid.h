@@ -26,7 +26,7 @@ namespace platform
   // Driver for the Nucleo-F411RE onboard green LED (`LD2`, `PA5`),
   // implemented on top of the STM32F4xx HAL's `hardware_gpio`-equivalent
   // driver (`stm32f4xx_hal_gpio.c`, already linked in via
-  // `stm32cubemx-drivers-objects-library`), matching the approach used
+  // `micro-os-plus-device-stm32f411ret6-cubemx-drivers-objects-library`), matching the approach used
   // by the sibling nucleo-f411re-cubemx platform.
   class led_green
   {

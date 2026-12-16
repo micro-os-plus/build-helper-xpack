@@ -12,9 +12,9 @@ The result is the CMake interface library
 `micro-os-plus-device-stm32h533re-interface`), which defines the
 `MICRO_OS_PLUS_DEVICE_STM32H533RE` macro, and links:
 
-- `micro-os-plus::stm32cubemx-application`, the CubeMX generated code
+- `micro-os-plus::device-stm32h533ret6-cubemx-application`, the CubeMX generated code
   (`cubemx_main()` and the initialisation of the peripherals)
-- `micro-os-plus::stm32cubemx-drivers`, the HAL and the BSP drivers, and the
+- `micro-os-plus::device-stm32h533ret6-cubemx-drivers`, the HAL and the BSP drivers, and the
   CMSIS headers
 
 ## Include folders

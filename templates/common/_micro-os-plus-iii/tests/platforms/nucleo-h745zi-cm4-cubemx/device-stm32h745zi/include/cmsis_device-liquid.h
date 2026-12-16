@@ -21,7 +21,7 @@
  * by the platform sources. It includes `stm32h7xx.h`, from the
  * `device-stm32h745zit6-cubemx` package, which selects the definitions
  * of the device from `STM32H745xx` and `CORE_CM4`, defined by the
- * package. The `stm32cubemx-drivers` library of the package also defines
+ * package. The `device-stm32h745zit6-cubemx-drivers` library of the package also defines
  * `USE_HAL_DRIVER`, so the HAL headers are included too.
  *
  * The warnings that the vendor headers raise with the warning options of

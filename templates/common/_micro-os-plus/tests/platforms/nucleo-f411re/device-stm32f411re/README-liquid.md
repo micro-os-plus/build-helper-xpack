@@ -19,7 +19,7 @@ The CMSIS headers (register/bit-field definitions, no HAL) and the
 `STM32F411xE` compile definition are provided by the separate
 `@micro-os-plus/device-stm32f411ret6-cubemx` package, installed by xpm
 in the top `xpacks` folder, and linked via the
-`micro-os-plus::stm32cubemx-cmsis` library.
+`micro-os-plus::device-stm32f411ret6-cubemx-cmsis` library.
 
 This platform does not use the HAL or the CubeMX-generated code;
 `src/hooks.cpp`/`src/system-stm32f411xe.cpp` do the hardware bring-up
@@ -33,7 +33,7 @@ directly on the CMSIS registers, superseding the CubeMX-generated
 `micro-os-plus-device-stm32f411re-interface` library
 (`micro-os-plus::device-stm32f411re`), which links the CMSIS headers and
 the `STM32F411xE` compile definition of
-`micro-os-plus::stm32cubemx-cmsis`, and adds the sources below.
+`micro-os-plus::device-stm32f411ret6-cubemx-cmsis`, and adds the sources below.
 
 ## `system-clock.cpp`
 

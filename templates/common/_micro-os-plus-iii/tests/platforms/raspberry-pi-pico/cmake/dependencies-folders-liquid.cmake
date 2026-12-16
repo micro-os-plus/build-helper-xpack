@@ -40,7 +40,7 @@ set (
   # Platform specific dependencies.
   # The CMSIS headers are those of the Pico SDK, referred to directly by the
   # device package, not those of `arm-cmsis-core`.
-  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-os-plus-iii-cortexm"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-os-plus-iii-architecture-cortexm"
   "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-os-plus-iii-devices-raspberrypi"
 )
 

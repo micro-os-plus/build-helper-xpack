@@ -6,7 +6,7 @@
 This folder defines the STM32F767ZIT6 device on the CMSIS registers, without
 the STM32CubeMX generated code, the HAL, or the BSP. The CMSIS headers are
 provided by the `@micro-os-plus/device-stm32f767zit6-cubemx` package, via
-the `micro-os-plus::stm32cubemx-cmsis` library, which adds only the include
+the `micro-os-plus::device-stm32f767zit6-cubemx-cmsis` library, which adds only the include
 folders and the definitions of the CMSIS headers, not those of the HAL.
 
 The result is the CMake interface library
@@ -14,7 +14,7 @@ The result is the CMake interface library
 `micro-os-plus-device-stm32f767zi-interface`), which defines the
 `MICRO_OS_PLUS_DEVICE_STM32F767ZI` macro, and links:
 
-- `micro-os-plus::stm32cubemx-cmsis`, the CMSIS headers of the device
+- `micro-os-plus::device-stm32f767zit6-cubemx-cmsis`, the CMSIS headers of the device
   package
 
 ## Include folders

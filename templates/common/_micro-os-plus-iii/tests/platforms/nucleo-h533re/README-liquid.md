@@ -11,7 +11,7 @@ The device definitions (the interrupt vectors, the system clock,
 `<cmsis_device.h>`, and the linker scripts) are in the `device-stm32h533re`
 folder (CMake target `micro-os-plus::device-stm32h533re`); from the
 `@micro-os-plus/device-stm32h533ret6-cubemx` package only the CMSIS headers
-are used, via the `micro-os-plus::stm32cubemx-cmsis` library.
+are used, via the `micro-os-plus::device-stm32h533ret6-cubemx-cmsis` library.
 
 The platforms with the STM32CubeMX code and the HAL are
 `nucleo-h533re-cubemx` and `nucleo-h533re-cubemx-startup`.

@@ -28,7 +28,7 @@ message (
 # platform and semihosting). Included in `cmake/project-functions.cmake`.
 
 set (xpack_dependencies_libraries #
-     micro-os-plus::stm32cubemx-drivers-objects-library
+     micro-os-plus::device-stm32f411ret6-cubemx-drivers-objects-library
 )
 
 # -----------------------------------------------------------------------------

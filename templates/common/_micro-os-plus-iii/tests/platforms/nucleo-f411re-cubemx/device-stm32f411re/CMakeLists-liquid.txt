@@ -55,8 +55,8 @@ target_link_options (
 
 target_link_libraries (
   micro-os-plus-device-stm32f411re-interface
-  INTERFACE micro-os-plus::stm32cubemx-application
-            micro-os-plus::stm32cubemx-drivers
+  INTERFACE micro-os-plus::device-stm32f411ret6-cubemx-application
+            micro-os-plus::device-stm32f411ret6-cubemx-drivers
 )
 
 if (COMMAND xpack_display_target_lists)

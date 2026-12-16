@@ -25,7 +25,7 @@ Note: It cannot be a static library, since it makes extensive use of `weak` symb
 - `src/led-green.cpp` — `platform::led_green`
   driver for the onboard green LED (`LD1`, `PB0`), implemented on top of
   the STM32F7xx HAL's `HAL_GPIO_*()` calls, already linked in via
-  `stm32cubemx-drivers-objects-library` (see
+  `micro-os-plus-device-stm32f767zit6-cubemx-drivers-objects-library` (see
   `device-stm32f767zi/CMakeLists.txt`).
 
 ## OpenOCD invocation

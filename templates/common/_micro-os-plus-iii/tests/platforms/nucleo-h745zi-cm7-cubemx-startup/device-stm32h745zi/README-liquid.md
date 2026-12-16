@@ -12,9 +12,9 @@ The result is the CMake interface library
 `micro-os-plus-device-stm32h745zi-interface`), which defines the
 `MICRO_OS_PLUS_DEVICE_STM32H745ZI` macro, and links:
 
-- `micro-os-plus::stm32cubemx-cm7-application`, the CubeMX generated code
+- `micro-os-plus::device-stm32h745zit6-cubemx-cm7-application`, the CubeMX generated code
   (`cubemx_main()` and the initialisation of the peripherals)
-- `micro-os-plus::stm32cubemx-cm7-drivers`, the HAL drivers, and the CMSIS
+- `micro-os-plus::device-stm32h745zit6-cubemx-cm7-drivers`, the HAL drivers, and the CMSIS
   headers
 
 ## Include folders

@@ -12,9 +12,9 @@ The result is the CMake interface library
 `micro-os-plus-device-stm32f411re-interface`), which defines the
 `MICRO_OS_PLUS_DEVICE_STM32F411RE` macro, and links:
 
-- `micro-os-plus::stm32cubemx-application`, the CubeMX generated code
+- `micro-os-plus::device-stm32f411ret6-cubemx-application`, the CubeMX generated code
   (`cubemx_main()` and the initialisation of the peripherals)
-- `micro-os-plus::stm32cubemx-drivers`, the HAL drivers, and the CMSIS
+- `micro-os-plus::device-stm32f411ret6-cubemx-drivers`, the HAL drivers, and the CMSIS
   headers
 
 ## Include folders

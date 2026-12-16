@@ -7,7 +7,7 @@ This folder defines the STM32H745ZIT6 device, for the Cortex-M4 core on the
 CMSIS registers, without the STM32CubeMX generated code, the HAL, or the
 BSP. The CMSIS headers are provided by the
 `@micro-os-plus/device-stm32h745zit6-cubemx` package, via the
-`micro-os-plus::stm32cubemx-cm4-cmsis` library, which adds only the include
+`micro-os-plus::device-stm32h745zit6-cubemx-cm4-cmsis` library, which adds only the include
 folders and the definitions of the CMSIS headers, not those of the HAL.
 
 The result is the CMake interface library
@@ -15,7 +15,7 @@ The result is the CMake interface library
 `micro-os-plus-device-stm32h745zi-interface`), which defines the
 `MICRO_OS_PLUS_DEVICE_STM32H745ZI` macro, and links:
 
-- `micro-os-plus::stm32cubemx-cm4-cmsis`, the CMSIS headers of the device
+- `micro-os-plus::device-stm32h745zit6-cubemx-cm4-cmsis`, the CMSIS headers of the device
   package
 
 ## Include folders

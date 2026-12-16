@@ -18,7 +18,7 @@ brought up directly on the CMSIS registers (see
 The CMSIS headers (register/bit-field definitions, no HAL) and the
 `STM32H745xx` compile definition are provided by the separate
 `@micro-os-plus/device-stm32h745zit6-cubemx` package, installed by xpm in the top `xpacks` folder, and linked
-via the `micro-os-plus::stm32cubemx-cm7-cmsis` library; the `stm32cubemx.ioc`
+via the `micro-os-plus::device-stm32h745zit6-cubemx-cm7-cmsis` library; the `stm32cubemx.ioc`
 configuration is also stored in that package.
 
 This platform does not use the HAL or the CubeMX-generated code;
@@ -31,7 +31,7 @@ CubeMX-generated `main()` and `system_*.c` (`SystemInit()`/
 
 `device-stm32h745zi/CMakeLists.txt` defines the `micro-os-plus-device-stm32h745zi-interface`
 library (`micro-os-plus::device-stm32h745zi`), which links the CMSIS headers and the
-`STM32H745xx` compile definition of `micro-os-plus::stm32cubemx-cm7-cmsis`,
+`STM32H745xx` compile definition of `micro-os-plus::device-stm32h745zit6-cubemx-cm7-cmsis`,
 and adds the sources below.
 
 ## `system-clock.cpp`

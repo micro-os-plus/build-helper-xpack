@@ -18,7 +18,7 @@ and the onboard LED are brought up directly on the CMSIS registers (see
 The CMSIS headers (register/bit-field definitions, no HAL) and the
 `STM32H533xx` compile definition are provided by the separate
 `@micro-os-plus/device-stm32h533ret6-cubemx` package, installed by xpm in the top `xpacks` folder, and linked
-via the `micro-os-plus::stm32cubemx-cmsis` library; the `stm32cubemx.ioc`
+via the `micro-os-plus::device-stm32h533ret6-cubemx-cmsis` library; the `stm32cubemx.ioc`
 configuration is also stored in that package.
 
 This platform does not use the HAL or the CubeMX-generated code;
@@ -34,7 +34,7 @@ nucleo-h533re-cubemx one, which enables it in `MX_ICACHE_Init()`.
 
 `device-stm32h533re/CMakeLists.txt` defines the `micro-os-plus-device-stm32h533re-interface`
 library (`micro-os-plus::device-stm32h533re`), which links the CMSIS headers and the
-`STM32H533xx` compile definition of `micro-os-plus::stm32cubemx-cmsis`,
+`STM32H533xx` compile definition of `micro-os-plus::device-stm32h533ret6-cubemx-cmsis`,
 and adds the sources below.
 
 ## `system-clock.cpp`

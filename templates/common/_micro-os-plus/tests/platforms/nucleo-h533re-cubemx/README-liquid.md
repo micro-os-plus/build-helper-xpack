@@ -27,7 +27,7 @@ Note: It cannot be a static library, since it makes extensive use of `weak` symb
   driver for the onboard green LED (`LED_GREEN`, `LED2`/`PA5` on this
   Nucleo-64 board), implemented on top of the STM32H5xx Nucleo BSP's
   `BSP_LED_*()` calls, already linked in via
-  `stm32cubemx-drivers-objects-library` (see
+  `micro-os-plus-device-stm32h533ret6-cubemx-drivers-objects-library` (see
   `device-stm32h533re/CMakeLists.txt`),
   unlike the sibling nucleo-f411re-cubemx/nucleo-f767zi-cubemx
   platforms, whose CubeMX projects have no BSP layer and drive

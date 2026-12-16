@@ -27,7 +27,7 @@ Note: It cannot be a static library, since it makes extensive use of `weak` symb
 - `src/led-green.cpp` — `platform::led_green`
   driver for the onboard green LED (`LD1`, `PB0`), implemented on top of
   the STM32H7xx HAL's `HAL_GPIO_*()` calls, already linked in via
-  `stm32cubemx-cm4-drivers-objects-library` (see
+  `micro-os-plus-device-stm32h745zit6-cubemx-cm4-drivers-objects-library` (see
   `device-stm32h745zi/CMakeLists.txt`).
 
 ## Dual-core boot

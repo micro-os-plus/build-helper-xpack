@@ -38,7 +38,7 @@ set (
   "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/chan-fatfs"
   #
   # Platform specific dependencies.
-  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-os-plus-iii-posix-arch"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-os-plus-iii-architecture-synthetic-posix"
   "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/libucontext"
 )
 

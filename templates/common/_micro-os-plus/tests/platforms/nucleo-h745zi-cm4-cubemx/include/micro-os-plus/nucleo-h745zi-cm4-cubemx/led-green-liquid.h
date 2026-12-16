@@ -26,7 +26,7 @@ namespace platform
   // Driver for the Nucleo-H745ZI onboard green LED (`LD1`, `PB0`),
   // implemented on top of the STM32H7xx HAL's `hardware_gpio`-equivalent
   // driver (`stm32h7xx_hal_gpio.c`, already linked in via
-  // `stm32cubemx-cm4-drivers-objects-library`), matching the approach used
+  // `micro-os-plus-device-stm32h745zit6-cubemx-cm4-drivers-objects-library`), matching the approach used
   // by the sibling nucleo-f411re-cubemx platform.
   class led_green
   {

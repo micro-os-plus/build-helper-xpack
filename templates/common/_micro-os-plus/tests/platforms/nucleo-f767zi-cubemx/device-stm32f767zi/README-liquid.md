@@ -80,9 +80,9 @@ simply calls `cubemx_main()`; the initialisation calls
 
 `device-stm32f767zi/CMakeLists.txt` defines the `micro-os-plus-device-stm32f767zi-interface`
 library (`micro-os-plus::device-stm32f767zi`), which links the library defined by
-the package (`micro-os-plus::stm32cubemx-application`), and adds the local
+the package (`micro-os-plus::device-stm32f767zit6-cubemx-application`), and adds the local
 sources; the HAL drivers are built by the
-`micro-os-plus::stm32cubemx-drivers-objects-library`.
+`micro-os-plus::device-stm32f767zit6-cubemx-drivers-objects-library`.
 
 ## `vectors-stm32f767xx.c`
 

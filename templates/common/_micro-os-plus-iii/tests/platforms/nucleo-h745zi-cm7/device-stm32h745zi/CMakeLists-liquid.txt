@@ -50,7 +50,7 @@ target_link_options (
 # CubeMX-generated code are not used.
 target_link_libraries (
   micro-os-plus-device-stm32h745zi-interface
-  INTERFACE micro-os-plus::stm32cubemx-cm7-cmsis
+  INTERFACE micro-os-plus::device-stm32h745zit6-cubemx-cm7-cmsis
 )
 
 if (COMMAND xpack_display_target_lists)

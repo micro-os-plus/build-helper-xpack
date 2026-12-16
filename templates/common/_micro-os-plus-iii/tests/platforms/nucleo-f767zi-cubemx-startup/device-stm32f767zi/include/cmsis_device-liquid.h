@@ -21,7 +21,7 @@
  * by the platform sources. It includes `stm32f7xx.h`, from the
  * `device-stm32f767zit6-cubemx` package, which selects the definitions
  * of the device from `STM32F767xx`, defined by the package. The
- * `stm32cubemx-drivers` library of the package also defines
+ * `device-stm32f767zit6-cubemx-drivers` library of the package also defines
  * `USE_HAL_DRIVER`, so the HAL headers are included too.
  *
  * The warnings that the vendor headers raise with the warning options of

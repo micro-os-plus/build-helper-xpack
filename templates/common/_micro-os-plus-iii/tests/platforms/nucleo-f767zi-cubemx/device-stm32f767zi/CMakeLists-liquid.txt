@@ -63,8 +63,8 @@ target_link_options (
 # `@micro-os-plus/device-stm32f767zit6-cubemx` package.
 target_link_libraries (
   micro-os-plus-device-stm32f767zi-interface
-  INTERFACE micro-os-plus::stm32cubemx-application
-            micro-os-plus::stm32cubemx-drivers
+  INTERFACE micro-os-plus::device-stm32f767zit6-cubemx-application
+            micro-os-plus::device-stm32f767zit6-cubemx-drivers
 )
 
 if (COMMAND xpack_display_target_lists)

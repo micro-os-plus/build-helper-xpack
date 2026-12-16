@@ -28,7 +28,7 @@ namespace platform
   // a different LED/pin on Nucleo-144 boards), implemented on top of
   // the STM32H5xx Nucleo BSP's
   // `BSP_LED_*()` calls (`stm32h5xx_nucleo.c`, already linked in via
-  // `stm32cubemx-drivers-objects-library`), unlike the sibling
+  // `micro-os-plus-device-stm32h533ret6-cubemx-drivers-objects-library`), unlike the sibling
   // nucleo-f411re-cubemx/nucleo-f767zi-cubemx platforms, whose CubeMX
   // projects have no BSP layer and drive `HAL_GPIO_*()` directly. This
   // is the same BSP that the CubeMX-generated `cubemx_main()`, called
