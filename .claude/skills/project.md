@@ -17,4 +17,11 @@ Documents, Breaking Changes, Documentation Updates, and Paths
 A skill folder may also have its own `project.md`, for the rules of that
 skill only; it takes precedence over this file.
 
-<!-- TODO: add more content -->
+## Tests
+
+This overrides the default.
+
+- The package has no tests of its own; after a change to a template,
+  regenerate with `npm run generate-tests-commons` in the `tests` folder
+  of each affected project, check the difference, and build at least one
+  configuration of each.
