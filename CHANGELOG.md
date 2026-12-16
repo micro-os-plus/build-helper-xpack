@@ -6,8 +6,46 @@ Please check
 [GitHub](https://github.com/micro-os-plus/build-helper-xpack/issues/)
 and close existing issues and pull requests.
 
+## 2026-12-16
+
+- 2abe489 regenerate top commons
+- d6140ff cmake template: put message() on its own line
+- 82995d4 7.0.1
+- 2d1e57c platforms: remove the old port target names
+- d9224b9 7.0.0
+- 332f000 use the iii- prefix in the port targets
+- cf4199b .claude: add the project facts
+- 54c904c regenerate top commons
+
+## 2026-12-12
+
+- 3d7a557 platforms: find linker scripts in source folder
+
+## 2026-12-11
+
+- 50b26e6 package-merge-liquid.json: update the dependency lists
+- 736bac5 meson: use plain xpacks paths in dependencies folders
+- eb8f09e generate the IIIe vectors from the startup files
+- f48f8fa package-merge-liquid.json: use the port repo names
+- 2115993 README-MAINTAINER.md: remove the contractions
+- 2dcffc9 align the include guards of the platforms
+- 7852a13 align the copyright notices
+- 5c7ba4e keep argc and argv intact in __wrap_main()
+- 4080948 convert the platform files to liquid templates
+- a17d936 add the STM32 and Pico board platform templates
+
+## 2026-12-09
+
+- f585ab5 re-generate top commons
+- 28ef089 maintenance/scripts: regenerate from the top templates
+- 9e75dd5 generate-tests-commons.mjs: use main(), fix statSync
+- 746c5bb package-merge-liquid.json: restore nucleo-h745zi
+
 ## 2026-12-08
 
+- 292fa75 package.json: update the scripts and actions
+- d25b6ed 6.0.0
+- 38299c2 prepare v6.0.0
 - 20c53a5 package-merge-liquid.json: pin the cubemx devices
 - 4d10f78 configure the clock tree on the h745 CM4 core
 - 19c35d8 package.json: remove git-pull-helper
