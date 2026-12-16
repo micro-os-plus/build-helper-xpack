@@ -32,11 +32,11 @@ message (
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
 add_library (
   micro-os-plus::architecture ALIAS
-  micro-os-plus-architecture-synthetic-posix-interface
+  micro-os-plus-iii-architecture-synthetic-posix-interface
 )
 message (
   VERBOSE
-  "> micro-os-plus::architecture -> micro-os-plus-architecture-synthetic-posix-interface"
+  "> micro-os-plus::architecture -> micro-os-plus-iii-architecture-synthetic-posix-interface"
 )
 
 # -----------------------------------------------------------------------------

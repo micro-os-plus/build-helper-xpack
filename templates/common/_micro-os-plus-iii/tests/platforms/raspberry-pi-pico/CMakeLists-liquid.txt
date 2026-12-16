@@ -112,7 +112,7 @@ endif ()
 
 target_link_libraries (
   micro-os-plus-platform-interface
-  INTERFACE micro-os-plus::architecture
+  INTERFACE micro-os-plus::iii-architecture-cortexm
             micro-os-plus::iii-device-raspberrypi-rp2040
 )
 

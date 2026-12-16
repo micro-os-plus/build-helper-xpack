@@ -129,7 +129,7 @@ endif ()
 # `src/pico-sdk-integration.c`).
 target_link_libraries (
   micro-os-plus-platform-interface
-  INTERFACE micro-os-plus::architecture
+  INTERFACE micro-os-plus::iii-architecture-cortexm
             pico_standard_link
             pico_crt0
             pico_platform

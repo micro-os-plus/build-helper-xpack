@@ -245,7 +245,7 @@ const platformNameOf = (relativeFilePath) => {
 const main = () => {
   const argv = process.argv.slice(2)
 
-  // Parse --init, --dry-run, --micro-os-plus.
+  // Parse --init, --dry-run, --quiet, --micro-os-plus.
   const options = parseOptions(argv)
 
   if (!options.isMicroOsPlus && !options.isMicroOsPlusIII) {

@@ -43,7 +43,7 @@ exception handlers), which the linker does not take from a library.
 
 It defines the `MICRO_OS_PLUS_PLATFORM_NUCLEO_H533RE` macro, and links:
 
-- `micro-os-plus::architecture`, the Cortex-M port
+- `micro-os-plus::iii-architecture-cortexm`, the Cortex-M port
   (`micro-os-plus::iii-cortexm`)
 - `micro-os-plus::device-stm32h533re`, the device
 

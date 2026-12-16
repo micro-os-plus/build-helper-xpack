@@ -97,7 +97,7 @@ target_link_libraries (
   micro-os-plus-device-stm32h745zi-interface
   INTERFACE micro-os-plus::stm32cubemx-cm7-application
             micro-os-plus::stm32cubemx-cm7-startup
-            micro-os-plus::architecture-cortexm
+            micro-os-plus::iii-architecture-cortexm
 )
 
 xpack_display_target_lists (micro-os-plus-device-stm32h745zi-interface)

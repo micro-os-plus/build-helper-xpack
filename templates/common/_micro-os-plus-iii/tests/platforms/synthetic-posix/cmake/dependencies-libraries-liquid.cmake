@@ -28,6 +28,20 @@ message (
 # Included in `cmake/project-functions.cmake`.
 
 # The tested library and the POSIX user context library, linked to all tests.
-set (xpack_dependencies_libraries xpack-3rd-party::libucontext)
+# libucontext has a separate library for each architecture: x86 for the
+# x86_64 hosts (any system) and arm64 for the AArch64 GNU/Linux hosts; the
+# other hosts are not supported.
+if (CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$")
+  set (xpack_dependencies_libraries xpack-3rd-party::libucontext-x86)
+elseif (CMAKE_SYSTEM_NAME STREQUAL "Linux"
+        AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64)$"
+)
+  set (xpack_dependencies_libraries xpack-3rd-party::libucontext-arm64)
+else ()
+  message (
+    FATAL_ERROR
+      "libucontext is not available for ${CMAKE_SYSTEM_NAME} on ${CMAKE_SYSTEM_PROCESSOR}"
+  )
+endif ()
 
 # -----------------------------------------------------------------------------

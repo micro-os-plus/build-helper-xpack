@@ -73,7 +73,7 @@ target_link_options (
 target_link_libraries (
   micro-os-plus-device-stm32f411re-interface
   INTERFACE micro-os-plus::stm32cubemx-application
-            micro-os-plus::architecture-cortexm
+            micro-os-plus::iii-architecture-cortexm
 )
 
 xpack_display_target_lists (micro-os-plus-device-stm32f411re-interface)
