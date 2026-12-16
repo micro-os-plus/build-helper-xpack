@@ -42,7 +42,6 @@ It defines the `MICRO_OS_PLUS_PLATFORM_RASPBERRY_PI_PICO_SDK` macro, and
 links:
 
 - `micro-os-plus::iii-architecture-cortexm`, the Cortex-M port
-  (`micro-os-plus::iii-cortexm`)
 - the Pico SDK libraries (`pico_standard_link`, `pico_crt0`,
   `pico_platform`, `pico_runtime_init`, `hardware_clocks`, `hardware_gpio`,
   and `cmsis_core`)

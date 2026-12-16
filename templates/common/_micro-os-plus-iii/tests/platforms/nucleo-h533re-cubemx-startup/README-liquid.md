@@ -45,7 +45,6 @@ It defines the `MICRO_OS_PLUS_PLATFORM_NUCLEO_H533RE_CUBEMX_STARTUP` macro,
 and links:
 
 - `micro-os-plus::iii-architecture-cortexm`, the Cortex-M port
-  (`micro-os-plus::iii-cortexm`)
 - `micro-os-plus::device-stm32h533re`, the device
 
 ## Include folders

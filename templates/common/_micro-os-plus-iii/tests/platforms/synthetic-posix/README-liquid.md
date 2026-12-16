@@ -25,7 +25,6 @@ tests.
 It defines the `MICRO_OS_PLUS_PLATFORM_SYNTHETIC_POSIX` macro, and links:
 
 - `micro-os-plus::iii-architecture-synthetic-posix`, the synthetic POSIX port
-  (`micro-os-plus::iii-posix-arch`)
 
 ## Include folders
 

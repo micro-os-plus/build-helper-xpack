@@ -28,7 +28,6 @@ tests.
 It defines the `MICRO_OS_PLUS_PLATFORM_QEMU_CORTEX_M4F` macro, and links:
 
 - `micro-os-plus::iii-architecture-cortexm`, the Cortex-M port
-  (`micro-os-plus::iii-cortexm`)
 - `micro-os-plus::iii-device-qemu-cortexm`, the device
 
 The device macro, `MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M4`, is set in
