@@ -2,12 +2,18 @@
   "name": "@micro-os-plus/build-helper",
   "version": "6.0.0",
   "description": "A source package to assist the µOS++ builds",
-  "main": "",
-  "files": [
-    "doxygen",
-    "maintenance",
-    "templates"
+  "keywords": [
+    "xpack",
+    "c++",
+    "micro-os-plus",
+    "helper"
   ],
+  "license": "MIT",
+  "author": {
+    "name": "Liviu Ionescu",
+    "email": "ilg@livius.net",
+    "url": "https://github.com/ilg-ul"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/micro-os-plus/build-helper-xpack.git"
@@ -16,21 +22,9 @@
   "bugs": {
     "url": "https://github.com/micro-os-plus/build-helper-xpack/issues"
   },
-  "keywords": [
-    "xpack",
-    "c++",
-    "micro-os-plus",
-    "helper"
-  ],
-  "author": {
-    "name": "Liviu Ionescu",
-    "email": "ilg@livius.net",
-    "url": "https://github.com/ilg-ul"
-  },
-  "license": "MIT",
   "$dependenciesUrls": {
-    "glob": "https://www.npmjs.com/package/glob",
     "del-cli": "https://www.npmjs.com/package/del-cli",
+    "glob": "https://www.npmjs.com/package/glob",
     "json": "https://www.npmjs.com/package/json",
     "json5": "https://www.npmjs.com/package/json5",
     "jsonc-parser": "https://www.npmjs.com/package/jsonc-parser",
@@ -47,7 +41,7 @@
     "prettier": "^3.9.10"
   },
   "scripts": {
-    "generate-top-commons": "node node_modules/@xpack/npm-packages-helper/maintenance/scripts/generate-top-commons.mjs --micro-os-plus",
+    "generate-top-commons": "node node_modules/@xpack/npm-packages-helper/maintenance/scripts/generate-top-commons.mjs --clean --micro-os-plus",
     "npm-install": "npm install",
     "npm-link-helper": "npm link @xpack/npm-packages-helper",
     "npm-outdated": "npm outdated",
@@ -55,10 +49,8 @@
     "npm-pack": "npm pack --dry-run",
     "npm-link": "npm link",
     "git-log": "git log --pretty='%cd * %h %s' --date=short",
-    "clang-format": "node maintenance/scripts/clang-format.mjs --ignore \"templates/**\" --skip",
-    "cmake-format": "node maintenance/scripts/cmake-format.mjs --ignore \"templates/**\" --skip",
-    "jsonc-format": "node maintenance/scripts/jsonc-format.mjs --ignore \"templates/**\" --skip",
     "update-changelog": "node maintenance/scripts/update-changelog.mjs CHANGELOG.md",
+    "reorder-package-json": "node maintenance/scripts/reorder-package-json.mjs",
     "deep-clean": "del-cli node_modules package-lock.json *.tgz",
     "postversion": "git push origin --all && git push origin --tags"
   },
@@ -66,20 +58,25 @@
     "minimumXpmRequired": "0.23.2",
     "dependencies": {},
     "devDependencies": {
-      "@xpack-dev-tools/cmake": "3.30.7-1.1",
-      "@xpack-dev-tools/ninja-build": "1.12.1-1.1",
       "@xpack-dev-tools/clang": "21.1.8-1.1"
     },
     "properties": {},
     "actions": {
       "xpm-install": "xpm install",
       "xpm-link": "xpm link",
-      "clang-format": "node maintenance/scripts/clang-format.mjs --ignore \"templates/**\" --skip",
+      "xcdl-export": "node maintenance/scripts/xcdl-export.mjs --ignore \"templates/**\" --skip",
       "cmake-format": "node maintenance/scripts/cmake-format.mjs --ignore \"templates/**\" --skip",
+      "clang-format": "node maintenance/scripts/clang-format.mjs --ignore \"templates/**\" --skip",
       "jsonc-format": "node maintenance/scripts/jsonc-format.mjs --ignore \"templates/**\" --skip"
     },
     "buildConfigurations": {}
   },
+  "main": "",
+  "files": [
+    "doxygen",
+    "maintenance",
+    "templates"
+  ],
   "engines": {
     "node": ">=22.12"
   }
