@@ -62,7 +62,7 @@
     },
     "properties": {},
     "actions": {
-      "xpm-deep-clean": "del-cli xpack",
+      "xpm-deep-clean": "del-cli xpacks",
       "xpm-install": "xpm install",
       "xpm-link": "xpm link",
       "xcdl-export": "node maintenance/scripts/xcdl-export.mjs --ignore \"templates/**\" --skip",
