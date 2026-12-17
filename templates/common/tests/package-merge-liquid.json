@@ -29,7 +29,7 @@
     "npm-install": "npm install",
     "npm-link-helpers": "npm link @xpack/npm-packages-helper @micro-os-plus/build-helper",
     "npm-outdated": "npm outdated",
-    "deep-clean": "del-cli build{% if testsConfig.hasFootprintBenchmarks %} benchmarks-frameworks{% endif %} node_modules xpacks package-lock.json"
+    "npm-deep-clean": "del-cli node_modules package-lock.json"
   },
   "xpack": {
 {%- assign cortexVariants = '' | split: '' -%}
@@ -462,15 +462,12 @@
       "actions-convert-startup-to-vectors-for-platforms": "{% for vectors in properties.configs-platforms-vectors %}node scripts/convert-startup-to-vectors.mjs {{ vectors.source }} {{ vectors.destination }}{{ os.EOL }}{% endfor %}"
     },
     "actions": {
+      "xpm-deep-clean": "del-cli build{% if testsConfig.hasFootprintBenchmarks %} benchmarks-frameworks{% endif %} xpacks",
       "convert-vectors": [
         "{{ properties.actions-convert-startup-to-vectors-for-platforms }}"
       ],
-      "clear": [
-        "{{ properties.compute-default-configs }}{{ properties.actions-clear-for-configs }}"
-      ],
       "install": [
-        "xpm install",
-        "{{ properties.compute-default-configs }}{{ properties.actions-install-for-configs }}"
+        "xpm install"
       ],
 {% endraw %}
 {% if isMicroOsPlus %}
@@ -547,6 +544,12 @@
       ],
 {% endif %}
 {% raw %}
+      "clear-test": [
+        "{{ properties.compute-default-configs }}{{ properties.actions-clear-for-configs }}"
+      ],
+      "install-test": [
+        "{{ properties.compute-default-configs }}{{ properties.actions-install-for-configs }}"
+      ],
       "test": [
         "{{ properties.compute-default-configs }}{{ properties.actions-test-for-configs }}",
         "{% if os.platform == 'darwin' %}say done{% endif %}"
@@ -573,14 +576,13 @@
 {% endraw %}
 {% endif %}
 {% raw %}
-      "clean": [
+      "clean-test": [
         "{{ properties.compute-default-configs }}{{ properties.actions-clean-for-configs }}"
       ],
       "clear-ci": [
         "{{ properties.compute-ci-configs }}{{ properties.actions-clear-for-configs }}"
       ],
       "install-ci": [
-        "xpm install",
         "{{ properties.compute-ci-configs }}{{ properties.actions-install-for-configs }}"
       ],
       "test-ci": [
@@ -593,7 +595,6 @@
         "{{ properties.compute-selected-configs }}{{ properties.actions-clear-for-configs }}"
       ],
       "install-selected": [
-        "xpm install",
         "{{ properties.compute-selected-configs }}{{ properties.actions-install-for-configs }}"
       ],
       "test-selected": [
@@ -607,7 +608,6 @@
         "{{ properties.compute-latest-configs }}{{ properties.actions-clear-for-configs }}"
       ],
       "install-latest": [
-        "xpm install",
         "{{ properties.compute-latest-configs }}{{ properties.actions-install-for-configs }}"
       ],
       "test-latest": [
@@ -635,7 +635,6 @@
         "{{ properties.compute-boards-configs }}{{ properties.actions-clear-for-configs }}"
       ],
       "install-boards": [
-        "xpm install",
         "{{ properties.compute-boards-configs }}{{ properties.actions-install-for-configs }}"
       ],
       "build-boards": [
@@ -649,7 +648,6 @@
         "{{ properties.compute-all-configs }}{{ properties.actions-clear-for-configs }}"
       ],
       "install-all": [
-        "xpm install",
         "{{ properties.compute-all-configs }}{{ properties.actions-install-for-configs }}"
       ],
       "test-all": [
@@ -3409,6 +3407,6 @@
     }
   },
   "engines": {
-    "node": ">=20.0"
+    "node": ">=22.12"
   }
 }
