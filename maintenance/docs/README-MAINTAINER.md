@@ -62,7 +62,7 @@ There is no need to add a tag here; it will be added when the release is created
 ### Increase the version
 
 Update the `package.json` file: set the version of the next release, with
-the `-pre` suffix, for example `6.0.0-pre`; the final version is set later,
+the `-pre` suffix, for example `8.0.0-pre`; the final version is set later,
 by `npm version` (see below).
 
 A major version is required when the generated files are no longer
@@ -75,7 +75,7 @@ Check GitHub issues and pull requests:
 
 - <https://github.com/micro-os-plus/build-helper-xpack/issues/>
 
-and fix them; assign them to a milestone (like `6.0.0`).
+and fix them; assign them to a milestone (like `8.0.0`).
 
 ### Test
 
@@ -107,7 +107,7 @@ related to the new version:
   items, under a `## <date>` heading
 - open the `CHANGELOG.md` file, and check if all previous fixed issues are
   in; edit the items if needed
-- commit with a message like _prepare v6.0.0_
+- commit with a message like _prepare v8.0.0_
 
 The commit created by `npm version` (see below) is listed in the next run,
 as the item that marks the release.
@@ -120,7 +120,7 @@ as the item that marks the release.
 
 - select the `master` branch
 - commit all changes
-- `npm version 6.0.0`
+- `npm version 8.0.0`
 - the `postversion` npm script pushes the branches and the tags (via
   `git push origin --all` and `git push origin --tags`)
 

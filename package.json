@@ -1,6 +1,6 @@
 {
   "name": "@micro-os-plus/build-helper",
-  "version": "7.0.1",
+  "version": "8.0.0-pre",
   "description": "A source package to generate the tests folders of the µOS++ projects",
   "keywords": [
     "xpack",
