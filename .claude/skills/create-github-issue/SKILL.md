@@ -1,6 +1,6 @@
 ---
 name: create-github-issue
-description: 'Draft and open GitHub issues for bugs and enhancements in the µOS++ build helper repository (micro-os-plus/build-helper-xpack), following the project''s title, body, and label conventions. Use when the user asks to "add an issue", "open an issue", "file a bug", "create an enhancement", or to turn review findings into issues.'
+description: 'Draft and open GitHub issues for bugs and enhancements in the µOS++ Build Helper repository (micro-os-plus/build-helper-xpack), following the project''s title, body, and label conventions. Use when the user asks to "add an issue", "open an issue", "file a bug", "create an enhancement", or to turn review findings into issues.'
 argument-hint: 'Short description of the problem or improvement, or a list of findings; optionally the kind (bug or enhancement)'
 ---
 
@@ -12,7 +12,7 @@ in .github/skills/create-github-issue/project.md (this skill only);
 see .github/skills/README.md.
 -->
 
-# Create Issue — µOS++ build helper
+# Create Issue — µOS++ Build Helper
 
 ## When to Use
 

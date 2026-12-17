@@ -1,4 +1,4 @@
-# Agent Skills — µOS++ build helper
+# Agent Skills — µOS++ Build Helper
 
 <!--
 DO NOT EDIT!

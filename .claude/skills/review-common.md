@@ -1,4 +1,4 @@
-# Rules Shared by the Review Skills — µOS++ build helper
+# Rules Shared by the Review Skills — µOS++ Build Helper
 
 <!--
 DO NOT EDIT! Automatically generated from template file:

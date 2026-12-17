@@ -1,6 +1,6 @@
 ---
 name: doxygen-review
-description: 'Verify and fix the Doxygen documentation comments of the C++ sources in the µOS++ build helper project, checking both completeness (@brief/@details on every entity) and accuracy (the text matches what the code actually does). Use when the user asks to "verify", "review", "update", "check", or "fix" the Doxygen comments or the API documentation, or to bring the documentation in line with the project rules.'
+description: 'Verify and fix the Doxygen documentation comments of the C++ sources in the µOS++ Build Helper project, checking both completeness (@brief/@details on every entity) and accuracy (the text matches what the code actually does). Use when the user asks to "verify", "review", "update", "check", or "fix" the Doxygen comments or the API documentation, or to bring the documentation in line with the project rules.'
 argument-hint: 'Optional: file or folder to review; defaults to include/ and src/'
 ---
 
@@ -12,7 +12,7 @@ in .github/skills/doxygen-review/project.md (this skill only);
 see .github/skills/README.md.
 -->
 
-# Doxygen Review — µOS++ build helper
+# Doxygen Review — µOS++ Build Helper
 
 ## When to Use
 

@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: 'Perform a thorough, uncompromising code review of the C++ sources, headers, and documentation of the µOS++ build helper project (a path, a set of commits, or the whole repository): style, naming, documentation, conditional compilation, modern C++, correctness, and tests. Report the problems found in a new numbered report, each with a permanent number. Use when the user asks for a "code review", to "review the code", to "review changes", or to check a file, folder, or pull request for style, naming, documentation, and correctness issues.'
+description: 'Perform a thorough, uncompromising code review of the C++ sources, headers, and documentation of the µOS++ Build Helper project (a path, a set of commits, or the whole repository): style, naming, documentation, conditional compilation, modern C++, correctness, and tests. Report the problems found in a new numbered report, each with a permanent number. Use when the user asks for a "code review", to "review the code", to "review changes", or to check a file, folder, or pull request for style, naming, documentation, and correctness issues.'
 argument-hint: 'Optional: path, folder, or commit range to review; defaults to include/, src/, and tests/'
 ---
 
@@ -12,7 +12,7 @@ in .github/skills/code-review/project.md (this skill only);
 see .github/skills/README.md.
 -->
 
-# Code Review — µOS++ build helper
+# Code Review — µOS++ Build Helper
 
 ## When to Use
 

@@ -14,7 +14,7 @@ npm-packages-helper/templates/common/CLAUDE-liquid.md.
 
 ## Project Overview
 
-This is the **µOS++ build helper** project, part of
+This is the **µOS++ Build Helper** project, part of
 µOS++.
 
 ## General

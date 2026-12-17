@@ -1,4 +1,4 @@
-# Generated files — µOS++ build helper
+# Generated files — µOS++ Build Helper
 
 <!--
 DO NOT EDIT!

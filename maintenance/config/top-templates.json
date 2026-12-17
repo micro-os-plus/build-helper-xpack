@@ -1,7 +1,7 @@
 {
-  "descriptiveName": "µOS++ build helper",
-  "permalinkName": "build-helper",
-  "preferredName": "µOS++ build helper",
+  "descriptiveName": "µOS++ Build Helper",
+  "permalinkName": "build-helper-xpack",
+  "preferredName": "µOS++ Build Helper",
   "scriptsIgnore": [
     "templates/**"
   ],

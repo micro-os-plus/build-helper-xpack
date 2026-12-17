@@ -1,4 +1,4 @@
-# Defaults of the Project Facts — µOS++ build helper
+# Defaults of the Project Facts — µOS++ Build Helper
 
 <!--
 DO NOT EDIT! Automatically generated from template file:

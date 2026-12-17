@@ -1,6 +1,6 @@
 ---
 name: consistency-check
-description: 'Check the consistency of the µOS++ build helper project: file and folder names, whether names match their content, the build and test configurations (actions, configurations, platform folders, launchers), and whether the READMEs and the instruction files are up to date. Report the problems found, each with a permanent number for later reference. Use when the user asks for a "consistency check", to "check the consistency", or to find stale names, stale READMEs, or mismatched configurations.'
+description: 'Check the consistency of the µOS++ Build Helper project: file and folder names, whether names match their content, the build and test configurations (actions, configurations, platform folders, launchers), and whether the READMEs and the instruction files are up to date. Report the problems found, each with a permanent number for later reference. Use when the user asks for a "consistency check", to "check the consistency", or to find stale names, stale READMEs, or mismatched configurations.'
 argument-hint: 'Optional: folder to check; defaults to the whole project'
 ---
 
@@ -12,7 +12,7 @@ in .github/skills/consistency-check/project.md (this skill only);
 see .github/skills/README.md.
 -->
 
-# Consistency Check — µOS++ build helper
+# Consistency Check — µOS++ Build Helper
 
 ## When to Use
 
