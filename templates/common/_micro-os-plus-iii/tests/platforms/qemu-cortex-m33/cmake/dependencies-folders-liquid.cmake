@@ -34,6 +34,9 @@ set (
   xpack_dependencies_folders
   #
   # Portable dependencies.
+{%- if packageScopedName != '@micro-os-plus/micro-os-plus-iii-rtos' %}
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-os-plus-iii-rtos"
+{%- endif %}
   "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/arm-cmsis-rtos-validator"
   "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/chan-fatfs"
   #

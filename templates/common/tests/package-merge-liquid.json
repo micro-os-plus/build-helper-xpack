@@ -144,9 +144,6 @@
     },
 {% elsif isMicroOsPlusIII %}
     "devDependencies": {
-{% if packageScopedName != '@micro-os-plus/micro-os-plus-iii-rtos' %}
-      "@micro-os-plus/micro-os-plus-iii-rtos": "github:micro-os-plus/micro-os-plus-iii#xpack-development",
-{% endif %}
 {% if hasCortexm and packageScopedName != '@micro-os-plus/micro-os-plus-iii-architecture-cortexm' %}
       "@micro-os-plus/micro-os-plus-iii-architecture-cortexm": "github:micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack#v1.2.0",
 {% endif %}
@@ -155,6 +152,9 @@
 {% endif %}
       "@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm": "github:micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack#v1.1.0",
       "@micro-os-plus/micro-os-plus-iii-devices-raspberrypi": "github:micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack",
+{% if packageScopedName != '@micro-os-plus/micro-os-plus-iii-rtos' %}
+      "@micro-os-plus/micro-os-plus-iii-rtos": "github:micro-os-plus/micro-os-plus-iii#xpack-development",
+{% endif %}
       "@micro-os-plus/device-stm32f411ret6-cubemx": "github:micro-os-plus/device-stm32f411ret6-cubemx-xpack#v1.0.3",
       "@micro-os-plus/device-stm32h533ret6-cubemx": "github:micro-os-plus/device-stm32h533ret6-cubemx-xpack#v1.0.1",
       "@micro-os-plus/device-stm32f767zit6-cubemx": "github:micro-os-plus/device-stm32f767zit6-cubemx-xpack#v1.0.1",
@@ -528,6 +528,9 @@
         "xpm link @micro-os-plus/micro-os-plus-iii-architecture-synthetic-posix",
         "xpm link @micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm",
         "xpm link @micro-os-plus/micro-os-plus-iii-devices-raspberrypi",
+{% if packageScopedName != '@micro-os-plus/micro-os-plus-iii-rtos' %}
+        "xpm link @micro-os-plus/micro-os-plus-iii-rtos",
+{% endif %}
         "xpm link @micro-os-plus/device-stm32f411ret6-cubemx",
         "xpm link @micro-os-plus/device-stm32h533ret6-cubemx",
         "xpm link @micro-os-plus/device-stm32f767zit6-cubemx",
