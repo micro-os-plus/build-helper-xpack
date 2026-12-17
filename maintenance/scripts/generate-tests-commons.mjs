@@ -17,7 +17,15 @@
 // Invoked via the consuming project's `generate-tests-commons` npm script
 // (in `tests/package.json`).
 
-import { existsSync, rmSync, statSync } from 'fs'
+import {
+  chmodSync,
+  constants,
+  existsSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'fs'
 import path from 'path'
 import { pathToFileURL } from 'url'
 import { globSync } from 'glob'
@@ -242,6 +250,43 @@ const platformNameOf = (relativeFilePath) => {
 
 // ----------------------------------------------------------------------------
 
+// Empties, in the tests package.json, the sections that the template
+// (package-merge-liquid.json) recreates entirely, so that the renamed or
+// removed entries, which the deep merge would otherwise keep, disappear:
+// `scripts`, `xpack.actions`, and `xpack.buildConfigurations`. The
+// objects are kept, so that their position in the file is preserved. The
+// dependencies and `xpack.properties` hold entries added by the projects,
+// and are not touched.
+const cleanTestsPackageJson = ({ testsFolderPath, doDryRun }) => {
+  const packageJsonPath = path.join(testsFolderPath, 'package.json')
+  if (!existsSync(packageJsonPath)) {
+    return
+  }
+  const json = JSON.parse(readFileSync(packageJsonPath, 'utf8'))
+
+  const sections = [
+    json.scripts,
+    json.xpack?.actions,
+    json.xpack?.buildConfigurations,
+  ]
+  for (const section of sections) {
+    for (const key of Object.keys(section ?? {})) {
+      delete section[key]
+    }
+  }
+
+  console.log('package.json, emptied the sections that are regenerated')
+
+  if (doDryRun) {
+    return
+  }
+
+  const mode = statSync(packageJsonPath).mode
+  chmodSync(packageJsonPath, mode | constants.S_IWUSR)
+  writeFileSync(packageJsonPath, `${JSON.stringify(json, undefined, 2)}\n`)
+  chmodSync(packageJsonPath, mode)
+}
+
 const main = () => {
   const argv = process.argv.slice(2)
 
@@ -328,6 +373,10 @@ const main = () => {
 
     for (const relativeFolderPath of commonDirs) {
       removeCommonFolder(`./${relativeFolderPath}`, projectFolderPath, options)
+    }
+
+    if (options.doClean) {
+      cleanTestsPackageJson({ testsFolderPath, doDryRun: options.doDryRun })
     }
 
     console.log()
