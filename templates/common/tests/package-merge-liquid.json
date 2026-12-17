@@ -153,7 +153,7 @@
       "@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm": "github:micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack#v2.0.0",
       "@micro-os-plus/micro-os-plus-iii-devices-raspberrypi": "github:micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack#v1.0.0",
 {% if packageScopedName != '@micro-os-plus/micro-os-plus-iii-rtos' %}
-      "@micro-os-plus/micro-os-plus-iii-rtos": "github:micro-os-plus/micro-os-plus-iii-rtos-xpack#xpack-development",
+      "@micro-os-plus/micro-os-plus-iii-rtos": "github:micro-os-plus/micro-os-plus-iii-rtos-xpack#v8.0.0-beta.1",
 {% endif %}
       "@micro-os-plus/device-stm32f411ret6-cubemx": "github:micro-os-plus/device-stm32f411ret6-cubemx-xpack#v1.0.4",
       "@micro-os-plus/device-stm32h533ret6-cubemx": "github:micro-os-plus/device-stm32h533ret6-cubemx-xpack#v1.0.2",
