@@ -1,7 +1,7 @@
 {
   "name": "@micro-os-plus/build-helper",
   "version": "7.0.1",
-  "description": "A source package to assist the µOS++ builds",
+  "description": "A source package to generate the tests folders of the µOS++ projects",
   "keywords": [
     "xpack",
     "c++",
@@ -46,7 +46,7 @@
     "npm-link-helper": "npm link @xpack/npm-packages-helper",
     "npm-outdated": "npm outdated",
     "npm-ci": "npm ci",
-    "npm-pack": "npm pack --dry-run",
+    "npm-pack": "npm pack --dry-run --loglevel=info",
     "npm-link": "npm link",
     "git-log": "git log --pretty='%cd * %h %s' --date=short",
     "update-changelog": "node maintenance/scripts/update-changelog.mjs CHANGELOG.md",

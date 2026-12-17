@@ -4,7 +4,7 @@
 [![license](https://img.shields.io/github/license/micro-os-plus/build-helper-xpack)](https://github.com/micro-os-plus/build-helper-xpack/blob/master/LICENSE)
 [![Test on Push](https://github.com/micro-os-plus/build-helper-xpack/actions/workflows/test-ci.yml/badge.svg)](https://github.com/micro-os-plus/build-helper-xpack/actions/workflows/test-ci.yml)
 
-# The µOS++ build helper
+# µOS++ Build Helper
 
 This project generates the `tests` folders of the µOS++ projects, from
 Liquid templates, so that all the projects share the same test
