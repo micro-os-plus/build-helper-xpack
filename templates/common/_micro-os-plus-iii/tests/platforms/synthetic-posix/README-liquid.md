@@ -5,7 +5,7 @@
 
 Support files for building the tests to run as native processes on POSIX
 hosts (macOS and GNU/Linux), with the synthetic POSIX port of µOS++ IIIe,
-which runs the threads on the user contexts of `libucontext`.
+which runs each thread on its own host thread.
 
 The platform has no device; it links the architecture directly.
 
@@ -25,6 +25,11 @@ tests.
 It defines the `MICRO_OS_PLUS_PLATFORM_SYNTHETIC_POSIX` macro, and links:
 
 - `micro-os-plus::iii-architecture-synthetic-posix`, the synthetic POSIX port
+
+To test the previous implementation of the port, which is cooperative and
+runs the threads on the user contexts of `libucontext`, configure the build
+with `-D XPACK_SYNTHETIC_POSIX_USE_LIBUCONTEXT=ON`; it links
+`micro-os-plus::iii-architecture-synthetic-posix-libucontext` instead.
 
 ## Include folders
 

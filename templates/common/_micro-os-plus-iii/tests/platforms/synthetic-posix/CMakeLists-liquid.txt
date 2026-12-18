@@ -194,9 +194,24 @@ if ("${CMAKE_C_COMPILER_ID}" STREQUAL "Clang")
   )
 endif ()
 
-target_link_libraries (
-  micro-os-plus-platform-interface INTERFACE micro-os-plus::iii-architecture-synthetic-posix
+# By default, each thread runs on its own host thread, and the scheduler is
+# preemptive. The previous implementation, cooperative, with all threads on a
+# single host thread, is kept as a reference.
+option (XPACK_SYNTHETIC_POSIX_USE_LIBUCONTEXT
+        "Use the libucontext implementation of the synthetic POSIX port" OFF
 )
+
+if (XPACK_SYNTHETIC_POSIX_USE_LIBUCONTEXT)
+  target_link_libraries (
+    micro-os-plus-platform-interface
+    INTERFACE micro-os-plus::iii-architecture-synthetic-posix-libucontext
+  )
+else ()
+  target_link_libraries (
+    micro-os-plus-platform-interface
+    INTERFACE micro-os-plus::iii-architecture-synthetic-posix
+  )
+endif ()
 
 xpack_display_target_lists (micro-os-plus-platform-interface)
 
