@@ -38,6 +38,7 @@
 #pragma GCC diagnostic ignored "-Wpadded"
 #if defined(__cplusplus)
 #pragma GCC diagnostic ignored "-Wuseless-cast"
+#pragma GCC diagnostic ignored "-Wvolatile"
 #else
 #pragma GCC diagnostic ignored "-Wnested-externs"
 #pragma GCC diagnostic ignored "-Wredundant-decls"

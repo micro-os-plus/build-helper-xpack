@@ -32,20 +32,10 @@
 // SDK library is linked); they provide the bit-field names used to drive
 // GPIO25, with the CMSIS register structures of `<cmsis_device.h>`
 // (RP2350.h), as the system clock driver of the device package does.
-#if defined(__GNUC__) // Both GCC and Clang, since Clang defines it too.
-#pragma GCC diagnostic push
-// PICO_RP2350A is defined only by the CMake build of the SDK.
-#pragma GCC diagnostic ignored "-Wundef"
-#endif // defined(__GNUC__)
-
 #include "hardware/platform_defs.h"
 #include "hardware/regs/io_bank0.h"
 #include "hardware/regs/pads_bank0.h"
 #include "hardware/regs/resets.h"
-
-#if defined(__GNUC__) // Both GCC and Clang, since Clang defines it too.
-#pragma GCC diagnostic pop
-#endif // defined(__GNUC__)
 
 #include <cstdint>
 
@@ -90,7 +80,8 @@ namespace platform
   led_green::power_up (void)
   {
     RESETS->RESET
-        &= ~(RESETS_RESET_IO_BANK0_BITS | RESETS_RESET_PADS_BANK0_BITS);
+        = RESETS->RESET
+          & ~(RESETS_RESET_IO_BANK0_BITS | RESETS_RESET_PADS_BANK0_BITS);
     while ((RESETS->RESET_DONE
             & (RESETS_RESET_IO_BANK0_BITS | RESETS_RESET_PADS_BANK0_BITS))
            != (RESETS_RESET_IO_BANK0_BITS | RESETS_RESET_PADS_BANK0_BITS))
@@ -108,7 +99,7 @@ namespace platform
     // SIO, and the LED stays off. Remove the isolation after the
     // function is selected, in the order of the `gpio_set_function()`
     // function of the Pico SDK.
-    PADS_BANK0->GPIO25 &= ~PADS_BANK0_GPIO25_ISO_BITS;
+    PADS_BANK0->GPIO25 = PADS_BANK0->GPIO25 & ~PADS_BANK0_GPIO25_ISO_BITS;
 
     SIO->GPIO_OUT_CLR = led_pin_mask;
     SIO->GPIO_OE_SET = led_pin_mask;

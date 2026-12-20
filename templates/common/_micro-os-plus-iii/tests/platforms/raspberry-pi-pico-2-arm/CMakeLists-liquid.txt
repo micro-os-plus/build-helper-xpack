@@ -49,6 +49,9 @@ target_compile_definitions (
     # Select the device in `cmsis_device.h`; defined in
     # `cmake/definitions.cmake`.
     ${xpack_device_compile_definition}
+    # The variant of the RP2350 used by this board, tested by the headers of
+    # the Pico SDK; defined by `boards/pico2.h` in the builds of the SDK.
+    PICO_RP2350A=1
 )
 
 set (

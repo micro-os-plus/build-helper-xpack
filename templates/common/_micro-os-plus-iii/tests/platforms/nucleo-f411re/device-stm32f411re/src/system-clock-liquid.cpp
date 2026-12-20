@@ -110,14 +110,14 @@ namespace device
                  | FLASH_ACR_DCEN;
 
     // Select voltage scale 1 (required for HCLK above 64 MHz).
-    RCC->APB1ENR |= RCC_APB1ENR_PWREN;
-    PWR->CR |= PWR_CR_VOS;
+    RCC->APB1ENR = RCC->APB1ENR | RCC_APB1ENR_PWREN;
+    PWR->CR = PWR->CR | PWR_CR_VOS;
 
     // Bring up HSE in bypass mode (an external clock signal is being
     // fed in, not a resonator); HSEBYP may only be written while
     // HSEON is cleared, which it already is, at reset.
-    RCC->CR |= RCC_CR_HSEBYP;
-    RCC->CR |= RCC_CR_HSEON;
+    RCC->CR = RCC->CR | RCC_CR_HSEBYP;
+    RCC->CR = RCC->CR | RCC_CR_HSEON;
     while (!(RCC->CR & RCC_CR_HSERDY))
       {
         // Busy wait for HSE to stabilise.
@@ -129,7 +129,7 @@ namespace device
         = (pll_m << RCC_PLLCFGR_PLLM_Pos) | (pll_n << RCC_PLLCFGR_PLLN_Pos)
           | (pll_p_field << RCC_PLLCFGR_PLLP_Pos) | RCC_PLLCFGR_PLLSRC_HSE;
 
-    RCC->CR |= RCC_CR_PLLON;
+    RCC->CR = RCC->CR | RCC_CR_PLLON;
     while (!(RCC->CR & RCC_CR_PLLRDY))
       {
         // Busy wait for the PLL to lock.

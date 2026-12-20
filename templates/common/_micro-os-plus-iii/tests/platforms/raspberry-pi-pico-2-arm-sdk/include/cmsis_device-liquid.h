@@ -54,6 +54,7 @@
 #pragma GCC diagnostic ignored "-Warith-conversion"
 #if defined(__cplusplus)
 #pragma GCC diagnostic ignored "-Wuseless-cast"
+#pragma GCC diagnostic ignored "-Wvolatile"
 #endif // defined(__cplusplus)
 #endif // defined(__clang__)
 

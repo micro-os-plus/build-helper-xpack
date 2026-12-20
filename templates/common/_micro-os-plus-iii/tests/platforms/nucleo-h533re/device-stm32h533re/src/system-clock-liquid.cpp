@@ -126,7 +126,7 @@ namespace device
     // Bring up HSE on the on-board 24 MHz X3 crystal; not bypass, as
     // this board's default wiring drives an actual crystal on
     // OSC_IN/OSC_OUT, unlike F411RE/F767ZI's ST-LINK MCO signal.
-    RCC->CR |= RCC_CR_HSEON;
+    RCC->CR = RCC->CR | RCC_CR_HSEON;
     while (!(RCC->CR & RCC_CR_HSERDY))
       {
         // Busy wait for HSE to stabilise (or, if the crystal is not
@@ -153,7 +153,7 @@ namespace device
                     | RCC_PLL1CFGR_PLL1FRACEN
                     | (pll_m << RCC_PLL1CFGR_PLL1M_Pos) | RCC_PLL1CFGR_PLL1PEN;
 
-    RCC->CR |= RCC_CR_PLL1ON;
+    RCC->CR = RCC->CR | RCC_CR_PLL1ON;
     while (!(RCC->CR & RCC_CR_PLL1RDY))
       {
         // Busy wait for PLL1 to lock.
@@ -169,8 +169,9 @@ namespace device
     // AHB (HCLK), APB1 (PCLK1), APB2 (PCLK2) and APB3 (PCLK3) all
     // undivided (250 MHz, at their maxima); already the case at
     // reset, set explicitly for clarity.
-    RCC->CFGR2 &= ~(RCC_CFGR2_HPRE_Msk | RCC_CFGR2_PPRE1_Msk
-                    | RCC_CFGR2_PPRE2_Msk | RCC_CFGR2_PPRE3_Msk);
+    RCC->CFGR2 = RCC->CFGR2
+                 & ~(RCC_CFGR2_HPRE_Msk | RCC_CFGR2_PPRE1_Msk
+                     | RCC_CFGR2_PPRE2_Msk | RCC_CFGR2_PPRE3_Msk);
 
     // Switch SYSCLK to PLL1.
     RCC->CFGR1 = (RCC->CFGR1 & ~RCC_CFGR1_SW_Msk) | RCC_CFGR1_SW_Msk;

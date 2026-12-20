@@ -120,14 +120,14 @@ namespace device
   system_clock::initialise (void)
   {
     // Select voltage scale 1 (required above 144 MHz HCLK).
-    RCC->APB1ENR |= RCC_APB1ENR_PWREN;
+    RCC->APB1ENR = RCC->APB1ENR | RCC_APB1ENR_PWREN;
     PWR->CR1 = (PWR->CR1 & ~PWR_CR1_VOS_Msk) | PWR_CR1_VOS_Msk;
 
     // Bring up HSE in bypass mode (an external clock signal is being
     // fed in, not a resonator); HSEBYP may only be written while
     // HSEON is cleared, which it already is, at reset.
-    RCC->CR |= RCC_CR_HSEBYP;
-    RCC->CR |= RCC_CR_HSEON;
+    RCC->CR = RCC->CR | RCC_CR_HSEBYP;
+    RCC->CR = RCC->CR | RCC_CR_HSEON;
     while (!(RCC->CR & RCC_CR_HSERDY))
       {
         // Busy wait for HSE to stabilise (or, if the clock signal is
@@ -141,7 +141,7 @@ namespace device
                    | (pll_q << RCC_PLLCFGR_PLLQ_Pos)
                    | (pll_r << RCC_PLLCFGR_PLLR_Pos) | RCC_PLLCFGR_PLLSRC_HSE;
 
-    RCC->CR |= RCC_CR_PLLON;
+    RCC->CR = RCC->CR | RCC_CR_PLLON;
     while (!(RCC->CR & RCC_CR_PLLRDY))
       {
         // Busy wait for the PLL to lock.
@@ -150,13 +150,13 @@ namespace device
     // Enable Over-Drive mode (required above 180 MHz HCLK), once the
     // PLL feeding it is stable, and wait for the regulator and the
     // clock switch to become ready.
-    PWR->CR1 |= PWR_CR1_ODEN;
+    PWR->CR1 = PWR->CR1 | PWR_CR1_ODEN;
     while (!(PWR->CSR1 & PWR_CSR1_ODRDY))
       {
         // Busy wait for the Over-Drive generator to become ready.
       }
 
-    PWR->CR1 |= PWR_CR1_ODSWEN;
+    PWR->CR1 = PWR->CR1 | PWR_CR1_ODSWEN;
     while (!(PWR->CSR1 & PWR_CSR1_ODSWRDY))
       {
         // Busy wait for the Over-Drive switch to complete.

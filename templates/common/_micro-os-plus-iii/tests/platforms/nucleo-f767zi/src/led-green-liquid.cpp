@@ -53,15 +53,15 @@ namespace platform
   void
   led_green::power_up (void)
   {
-    RCC->AHB1ENR |= RCC_AHB1ENR_GPIOBEN;
+    RCC->AHB1ENR = RCC->AHB1ENR | RCC_AHB1ENR_GPIOBEN;
 
     GPIOB->BSRR = GPIO_BSRR_BR0;
 
     GPIOB->MODER
         = (GPIOB->MODER & ~GPIO_MODER_MODER0_Msk) | GPIO_MODER_MODER0_0;
-    GPIOB->OTYPER &= ~GPIO_OTYPER_OT0;
-    GPIOB->OSPEEDR &= ~GPIO_OSPEEDR_OSPEEDR0_Msk;
-    GPIOB->PUPDR &= ~GPIO_PUPDR_PUPDR0_Msk;
+    GPIOB->OTYPER = GPIOB->OTYPER & ~GPIO_OTYPER_OT0;
+    GPIOB->OSPEEDR = GPIOB->OSPEEDR & ~GPIO_OSPEEDR_OSPEEDR0_Msk;
+    GPIOB->PUPDR = GPIOB->PUPDR & ~GPIO_PUPDR_PUPDR0_Msk;
   }
 
   /**
@@ -93,7 +93,7 @@ namespace platform
   void
   led_green::toggle (void)
   {
-    GPIOB->ODR ^= GPIO_ODR_OD0;
+    GPIOB->ODR = GPIOB->ODR ^ GPIO_ODR_OD0;
   }
 
   /**
@@ -105,7 +105,7 @@ namespace platform
   void
   led_green::power_down (void)
   {
-    GPIOB->MODER |= GPIO_MODER_MODER0_Msk;
+    GPIOB->MODER = GPIOB->MODER | GPIO_MODER_MODER0_Msk;
   }
 
 } // namespace platform

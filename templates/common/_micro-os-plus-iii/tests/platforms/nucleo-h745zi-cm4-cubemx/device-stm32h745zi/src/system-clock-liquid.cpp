@@ -159,8 +159,8 @@ namespace device
     // Bring up HSE in bypass mode (an external clock signal is being
     // fed in, not a resonator); HSEBYP may only be written while
     // HSEON is cleared, which it already is, at reset.
-    RCC->CR |= RCC_CR_HSEBYP;
-    RCC->CR |= RCC_CR_HSEON;
+    RCC->CR = RCC->CR | RCC_CR_HSEBYP;
+    RCC->CR = RCC->CR | RCC_CR_HSEON;
     while (!(RCC->CR & RCC_CR_HSERDY))
       {
         // Busy wait for HSE to stabilise (or, if the clock signal is
@@ -186,7 +186,7 @@ namespace device
                     | ((pll_q - 1) << RCC_PLL1DIVR_Q1_Pos)
                     | ((pll_r - 1) << RCC_PLL1DIVR_R1_Pos);
 
-    RCC->CR |= RCC_CR_PLL1ON;
+    RCC->CR = RCC->CR | RCC_CR_PLL1ON;
     while (!(RCC->CR & RCC_CR_PLL1RDY))
       {
         // Busy wait for PLL1 to lock.
