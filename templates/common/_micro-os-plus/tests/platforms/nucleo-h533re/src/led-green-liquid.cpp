@@ -34,7 +34,7 @@ namespace platform
   {
     // Enable the GPIOA clock (harmless if some other pin already did,
     // e.g. PA13/PA14 for SWD).
-    RCC->AHB2ENR |= RCC_AHB2ENR_GPIOAEN;
+    RCC->AHB2ENR = RCC->AHB2ENR | RCC_AHB2ENR_GPIOAEN;
 
     // Drive low before switching the pin to output, so the LED does
     // not glitch on while ODR still holds its reset value.
@@ -43,9 +43,9 @@ namespace platform
     // Configure PA5 as a general-purpose output, push-pull, no pull,
     // low speed (the LED does not need to switch fast).
     GPIOA->MODER = (GPIOA->MODER & ~GPIO_MODER_MODE5_Msk) | GPIO_MODER_MODE5_0;
-    GPIOA->OTYPER &= ~GPIO_OTYPER_OT5;
-    GPIOA->OSPEEDR &= ~GPIO_OSPEEDR_OSPEED5_Msk;
-    GPIOA->PUPDR &= ~GPIO_PUPDR_PUPD5_Msk;
+    GPIOA->OTYPER = GPIOA->OTYPER & ~GPIO_OTYPER_OT5;
+    GPIOA->OSPEEDR = GPIOA->OSPEEDR & ~GPIO_OSPEEDR_OSPEED5_Msk;
+    GPIOA->PUPDR = GPIOA->PUPDR & ~GPIO_PUPDR_PUPD5_Msk;
   }
 
   void
@@ -65,7 +65,7 @@ namespace platform
   void
   led_green::toggle (void)
   {
-    GPIOA->ODR ^= GPIO_ODR_OD5;
+    GPIOA->ODR = GPIOA->ODR ^ GPIO_ODR_OD5;
   }
 
   void
@@ -73,7 +73,7 @@ namespace platform
   {
     // Return the pin to its reset function (analog, MODER = 0b11);
     // OTYPER/OSPEEDR/PUPDR do not matter once the pin is analog again.
-    GPIOA->MODER |= GPIO_MODER_MODE5_Msk;
+    GPIOA->MODER = GPIOA->MODER | GPIO_MODER_MODE5_Msk;
   }
 
 } // namespace platform

@@ -34,7 +34,7 @@ namespace platform
   {
     // Enable the GPIOB clock (harmless if some other pin already did,
     // e.g. PB3/PB4 for SWD/JTAG or the other two onboard LEDs).
-    RCC->AHB1ENR |= RCC_AHB1ENR_GPIOBEN;
+    RCC->AHB1ENR = RCC->AHB1ENR | RCC_AHB1ENR_GPIOBEN;
 
     // Drive low before switching the pin to output, so the LED does
     // not glitch on while ODR still holds its reset value.
@@ -44,9 +44,9 @@ namespace platform
     // low speed (the LED does not need to switch fast).
     GPIOB->MODER
         = (GPIOB->MODER & ~GPIO_MODER_MODER0_Msk) | GPIO_MODER_MODER0_0;
-    GPIOB->OTYPER &= ~GPIO_OTYPER_OT0;
-    GPIOB->OSPEEDR &= ~GPIO_OSPEEDR_OSPEEDR0_Msk;
-    GPIOB->PUPDR &= ~GPIO_PUPDR_PUPDR0_Msk;
+    GPIOB->OTYPER = GPIOB->OTYPER & ~GPIO_OTYPER_OT0;
+    GPIOB->OSPEEDR = GPIOB->OSPEEDR & ~GPIO_OSPEEDR_OSPEEDR0_Msk;
+    GPIOB->PUPDR = GPIOB->PUPDR & ~GPIO_PUPDR_PUPDR0_Msk;
   }
 
   void
@@ -66,7 +66,7 @@ namespace platform
   void
   led_green::toggle (void)
   {
-    GPIOB->ODR ^= GPIO_ODR_OD0;
+    GPIOB->ODR = GPIOB->ODR ^ GPIO_ODR_OD0;
   }
 
   void
@@ -74,7 +74,7 @@ namespace platform
   {
     // Return the pin to its reset function (analog, MODER = 0b11);
     // OTYPER/OSPEEDR/PUPDR do not matter once the pin is analog again.
-    GPIOB->MODER |= GPIO_MODER_MODER0_Msk;
+    GPIOB->MODER = GPIOB->MODER | GPIO_MODER_MODER0_Msk;
   }
 
 } // namespace platform

@@ -22,20 +22,12 @@
 // rp2350/registers.h); they provide the peripheral base addresses and
 // bit-field names used to drive GPIO25, the same way
 // rp2350/system-clock.cpp uses them to drive CLOCKS/XOSC/PLL_SYS.
-#if defined(__GNUC__)
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wundef" // PICO_RP2350A, only used by the
-// SDK's own CMake build.
-#endif // defined(__GNUC__)
 #include "hardware/platform_defs.h"
 #include "hardware/regs/addressmap.h"
 #include "hardware/regs/io_bank0.h"
 #include "hardware/regs/pads_bank0.h"
 #include "hardware/regs/resets.h"
 #include "hardware/regs/sio.h"
-#if defined(__GNUC__)
-#pragma GCC diagnostic pop
-#endif // defined(__GNUC__)
 
 #include <cstdint>
 
@@ -64,7 +56,8 @@ namespace platform
     // Release IO_BANK0 and PADS_BANK0 from reset before touching their
     // registers (harmless if the bootrom already did so).
     RP2350_REG32 (RESETS_BASE, RESETS_RESET_OFFSET)
-        &= ~(RESETS_RESET_IO_BANK0_BITS | RESETS_RESET_PADS_BANK0_BITS);
+        = RP2350_REG32 (RESETS_BASE, RESETS_RESET_OFFSET)
+          & ~(RESETS_RESET_IO_BANK0_BITS | RESETS_RESET_PADS_BANK0_BITS);
     while ((RP2350_REG32 (RESETS_BASE, RESETS_RESET_DONE_OFFSET)
             & (RESETS_RESET_IO_BANK0_BITS | RESETS_RESET_PADS_BANK0_BITS))
            != (RESETS_RESET_IO_BANK0_BITS | RESETS_RESET_PADS_BANK0_BITS))
@@ -85,7 +78,8 @@ namespace platform
     // SIO is the selected function, matching the order the Pico SDK's
     // gpio_set_function() uses (FUNCSEL first, then ISO).
     RP2350_REG32 (PADS_BANK0_BASE, PADS_BANK0_GPIO25_OFFSET)
-        &= ~PADS_BANK0_GPIO25_ISO_BITS;
+        = RP2350_REG32 (PADS_BANK0_BASE, PADS_BANK0_GPIO25_OFFSET)
+          & ~PADS_BANK0_GPIO25_ISO_BITS;
 
     // Drive low before enabling the output, so the LED does not
     // glitch on while SIO_OUT still holds its reset value.

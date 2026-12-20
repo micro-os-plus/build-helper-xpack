@@ -21,18 +21,10 @@
 // drive GPIO25, matching the CMSIS register structs already pulled in via
 // micro-os-plus/device.h (RP2350.h), the same way rp2350/system-clock.cpp
 // uses CLOCKS->..., XOSC->..., PLL_SYS->....
-#if defined(__GNUC__)
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wundef" // PICO_RP2350A, only used by the
-// SDK's own CMake build.
-#endif // defined(__GNUC__)
 #include "hardware/platform_defs.h"
 #include "hardware/regs/io_bank0.h"
 #include "hardware/regs/resets.h"
 #include "hardware/regs/pads_bank0.h"
-#if defined(__GNUC__)
-#pragma GCC diagnostic pop
-#endif // defined(__GNUC__)
 
 #include <cstdint>
 
@@ -71,7 +63,8 @@ namespace platform
     // Release IO_BANK0 and PADS_BANK0 from reset before touching their
     // registers (harmless if the bootrom already did so).
     RESETS->RESET
-        &= ~(RESETS_RESET_IO_BANK0_BITS | RESETS_RESET_PADS_BANK0_BITS);
+        = RESETS->RESET
+          & ~(RESETS_RESET_IO_BANK0_BITS | RESETS_RESET_PADS_BANK0_BITS);
     while ((RESETS->RESET_DONE
             & (RESETS_RESET_IO_BANK0_BITS | RESETS_RESET_PADS_BANK0_BITS))
            != (RESETS_RESET_IO_BANK0_BITS | RESETS_RESET_PADS_BANK0_BITS))
@@ -90,7 +83,7 @@ namespace platform
     // never lights, regardless of GPIO_OUT/GPIO_OE. Clear it now that
     // SIO is the selected function, matching the order the Pico SDK's
     // gpio_set_function() uses (FUNCSEL first, then ISO).
-    PADS_BANK0->GPIO25 &= ~PADS_BANK0_GPIO25_ISO_BITS;
+    PADS_BANK0->GPIO25 = PADS_BANK0->GPIO25 & ~PADS_BANK0_GPIO25_ISO_BITS;
 
     // Drive low before enabling the output, so the LED does not
     // glitch on while SIO_OUT still holds its reset value.

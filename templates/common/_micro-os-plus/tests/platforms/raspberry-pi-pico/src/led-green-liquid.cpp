@@ -62,7 +62,8 @@ namespace platform
     // Release IO_BANK0 and PADS_BANK0 from reset before touching their
     // registers (harmless if the bootrom already did so).
     RESETS->RESET
-        &= ~(RESETS_RESET_IO_BANK0_BITS | RESETS_RESET_PADS_BANK0_BITS);
+        = RESETS->RESET
+          & ~(RESETS_RESET_IO_BANK0_BITS | RESETS_RESET_PADS_BANK0_BITS);
     while ((RESETS->RESET_DONE
             & (RESETS_RESET_IO_BANK0_BITS | RESETS_RESET_PADS_BANK0_BITS))
            != (RESETS_RESET_IO_BANK0_BITS | RESETS_RESET_PADS_BANK0_BITS))
