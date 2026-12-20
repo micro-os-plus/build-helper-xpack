@@ -38,7 +38,10 @@ script.
 
 The folders passed to the compiler are:
 
-- `include`, with `<cmsis-plus/platform.h>`
+- `include`, with `<cmsis-plus/platform.h>`, and the headers used only by
+  the blinky test, `<blink-led.h>` and `<qemu-cortex-m7f/led-green.h>` (the
+  `platform::led_green` driver of the first LED of the board, `USERLED0`,
+  at 0x4002_8000)
 
 ## Source files
 
@@ -75,6 +78,16 @@ For a debug session, start QEMU as a GDB server, halted, by passing both
 ```sh
 qemu-system-arm --machine mps2-an500 --cpu cortex-m7 --kernel unit-test.elf --nographic -d unimp,guest_errors --semihosting-config enable=on,target=native,arg=unit-test -s -S
 ```
+
+## Blinky test
+
+The blinky test (`blinky-test`) is disabled by default; to enable it,
+configure the build with `-D XPACK_ENABLE_BLINKY_TEST=ON`.
+
+QEMU does not display the LED. The test is run with
+`-trace led_change_intensity`, so that QEMU writes each change of an LED to
+`blinky-test-qemu.log`; then `blinky-test-led` counts the changes of the LED
+(`cmake/check-led-changes.cmake`).
 
 ## Links
 
