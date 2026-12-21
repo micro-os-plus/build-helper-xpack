@@ -128,7 +128,7 @@
       "@micro-os-plus/startup": "^9.1.1",
       "@xpack-3rd-party/arm-cmsis-rtos-validator": "github:xpack-3rd-party/arm-cmsis-rtos-validator-xpack#v1.0.0-5",
       "@xpack-3rd-party/chan-fatfs": "github:xpack-3rd-party/chan-fatfs-xpack#v0.13.1-6",
-      "@xpack-3rd-party/arm-cmsis-core": "5.4.0-7",
+      "@xpack-3rd-party/arm-cmsis-core": "github:xpack-3rd-party/arm-cmsis-core-xpack#v5.9.0-1",
       "@xpack-3rd-party/arm-cmsis-rtos-validator": "github:xpack-3rd-party/arm-cmsis-rtos-validator-xpack#v1.0.0-5",
       "@xpack-3rd-party/chan-fatfs": "github:xpack-3rd-party/chan-fatfs-xpack#v0.13.1-6",
       "@xpack-3rd-party/raspberrypi-pico-sdk": "2.3.0-6",
@@ -162,7 +162,7 @@
 {% if hasSyntheticPosix and packageScopedName != '@micro-os-plus/micro-os-plus-iii-tests-sources' %}
       "@micro-os-plus/micro-os-plus-iii-tests-sources": "github:micro-os-plus/micro-os-plus-iii-tests-sources-xpack#v1.1.0",
 {% endif %}
-      "@xpack-3rd-party/arm-cmsis-core": "github:xpack-3rd-party/arm-cmsis-core-xpack#v5.4.0-8",
+      "@xpack-3rd-party/arm-cmsis-core": "github:xpack-3rd-party/arm-cmsis-core-xpack#v5.9.0-1",
       "@xpack-3rd-party/arm-cmsis-rtos-validator": "github:xpack-3rd-party/arm-cmsis-rtos-validator-xpack#v1.0.0-6",
       "@xpack-3rd-party/chan-fatfs": "github:xpack-3rd-party/chan-fatfs-xpack#v0.13.1-7",
       "@xpack-3rd-party/libucontext": "github:xpack-3rd-party/libucontext-xpack#v1.2.0-8",
