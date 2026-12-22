@@ -136,6 +136,7 @@ target_link_libraries (
             pico_runtime_init
             hardware_clocks
             hardware_gpio
+            hardware_uart
             # The CMSIS headers and `system_RP2350.c` (`SystemCoreClock`).
             cmsis_core
 )

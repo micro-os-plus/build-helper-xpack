@@ -100,7 +100,7 @@ QEMU does not display the LED. The test is run with
 ## USART test
 
 The `tiny-usart` test (`tiny-usart-test`) is disabled by default; to enable it,
-configure the build with `-D XPACK_ENABLE_USART_TEST=ON`.
+configure the build with `-D XPACK_ENABLE_TINY_USART_TEST=ON`.
 
 The test sends a few lines of text through `UART0`, with the minimal
 `platform::tiny_usart` driver (`open()`, `write()`, and `close()`, by polling, for

@@ -56,7 +56,8 @@ links:
 The folders passed to the compiler are:
 
 - `include`, with `<cmsis-plus/platform.h>` and
-  `<raspberry-pi-pico-2-arm/led-green.h>`
+  `<raspberry-pi-pico-2-arm/led-green.h>`, `<test-tiny-usart.h>`, and
+  `<raspberry-pi-pico-2-arm/tiny-usart.h>`
 
 ## Source files
 
@@ -129,6 +130,41 @@ To debug a test in Eclipse, create a GDB OpenOCD Debugging launcher, with:
 - the **Startup** tab:
   - Initialization commands: `monitor arm semihosting_cmdline unit-test`
   - Set breakpoint at: `_start`
+
+## USART test
+
+The `tiny-usart` test (`tiny-usart-test`) is disabled by default; to enable it,
+configure the build with `-D XPACK_ENABLE_TINY_USART_TEST=ON`.
+
+The test sends a few lines of text through `UART0` at 115200 baud (8 data
+bits, no parity, one stop bit), with the minimal `platform::tiny_usart` driver
+(`open()`, `write()`, and `close()`, by polling, directly on the RP2350 CMSIS registers).
+The transmitter is GPIO0, the pin that the Raspberry Pi Debug Probe expects on
+its UART connector (the receiver of the probe is wired to GPIO0, the
+transmitter of the probe to GPIO1, and the grounds are connected; the single
+3 pin debug connector of the Pico H carries only SWD).
+
+The test does not check the characters sent; to see them, connect a terminal
+program to the serial port of the probe before running the test.
+
+On macOS, the port of the probe is a `/dev/cu.usbmodem*` device (use the
+`cu.` form, not the `tty.` one). To find it:
+
+```sh
+ls /dev/cu.usbmodem*
+```
+
+A graphical terminal program, such as
+[CoolTerm](https://freeware.the-meiers.org/), can be used. In its Options
+dialogue, select the `cu.usbmodem*` port, 115200 baud, 8 data bits, no
+parity, one stop bit, and no flow control, then click Connect before running
+the test.
+
+Only one program can use the port at a time; click Disconnect (or quit the
+program) when finished, otherwise the next program, or the next run of the
+test, may find the port busy.
+
+The driver uses no interrupts, no DMA, and no buffers, and cannot receive.
 
 ## Links
 
