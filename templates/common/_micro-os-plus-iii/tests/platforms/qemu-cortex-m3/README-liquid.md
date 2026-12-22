@@ -43,8 +43,8 @@ The folders passed to the compiler are:
   - the blinky test, `<blink-led.h>` and `<qemu-cortex-m3/led-green.h>` (the
     `platform::led_green` driver of the first LED of the board, `USERLED0`,
     at 0x4002_8000)
-  - the usart test, `<test-usart.h>` and `<qemu-cortex-m3/usart.h>` (the
-    `platform::usart` driver of the first UART of the board, `UART0`, at
+  - the tiny-usart test, `<test-tiny-usart.h>` and `<qemu-cortex-m3/tiny-usart.h>` (the
+    `platform::tiny_usart` driver of the first UART of the board, `UART0`, at
     0x4000_4000)
 
 ## Source files
@@ -95,16 +95,16 @@ QEMU does not display the LED. The test is run with
 
 ## USART test
 
-The USART test (`usart-test`) is disabled by default; to enable it,
+The `tiny-usart` test (`tiny-usart-test`) is disabled by default; to enable it,
 configure the build with `-D XPACK_ENABLE_USART_TEST=ON`.
 
 The test sends a few lines of text through `UART0`, with the minimal
-`platform::usart` driver (`open()`, `write()`, and `close()`, by polling, for
+`platform::tiny_usart` driver (`open()`, `write()`, and `close()`, by polling, for
 the Arm CMSDK APB UART clocked at 25 MHz by QEMU). The test is run with
-`-monitor none -chardev stdio,id=uart0,logfile=usart-test-serial.log -serial
+`-monitor none -chardev stdio,id=uart0,logfile=tiny-usart-test-serial.log -serial
 chardev:uart0`, so that QEMU writes the characters sent to `UART0` both to
 the terminal and to a file (the monitor is disabled, since `--nographic`
-already connects it to the terminal); then `usart-test-output` compares the
+already connects it to the terminal); then `tiny-usart-test-output` compares the
 file with `expected-output.txt` of the test sources
 (`cmake/check-file-content.cmake`).
 

@@ -14,30 +14,31 @@
 
 /**
  * @file
- * @brief The declaration of the USART used by the `usart` test.
+ * @brief The declaration of the USART used by the `tiny-usart` test.
  *
  * @details
- * The `usart` test includes this header by name. The header is C++ only.
+ * The `tiny-usart` test includes this header by name. The header is C++
+ * only.
  */
 
-#ifndef PLATFORM_QEMU_CORTEX_M55_TEST_USART_H_
-#define PLATFORM_QEMU_CORTEX_M55_TEST_USART_H_
+#ifndef PLATFORM_QEMU_CORTEX_M4F_TEST_TINY_USART_H_
+#define PLATFORM_QEMU_CORTEX_M4F_TEST_TINY_USART_H_
 
 // ----------------------------------------------------------------------------
 
-#include "qemu-cortex-m55/usart.h"
+#include "qemu-cortex-m4f/tiny-usart.h"
 
 // ----------------------------------------------------------------------------
 
 /**
- * @brief The USART used by the `usart` test.
+ * @brief The USART used by the `tiny-usart` test.
  *
  * @details
  * It is the first UART of the emulated board (`UART0`), driven by the
- * `platform::usart` driver.
+ * `platform::tiny_usart` driver.
  */
-using test_usart = platform::usart;
+using test_usart = platform::tiny_usart;
 
 // ----------------------------------------------------------------------------
 
-#endif // PLATFORM_QEMU_CORTEX_M55_TEST_USART_H_
+#endif // PLATFORM_QEMU_CORTEX_M4F_TEST_TINY_USART_H_
