@@ -145,13 +145,13 @@
 {% elsif isMicroOsPlusIII %}
     "devDependencies": {
 {% if hasCortexm and packageScopedName != '@micro-os-plus/micro-os-plus-iii-architecture-cortexm' %}
-      "@micro-os-plus/micro-os-plus-iii-architecture-cortexm": "github:micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack#v2.0.0",
+      "@micro-os-plus/micro-os-plus-iii-architecture-cortexm": "github:micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack#v3.0.0",
 {% endif %}
 {% if hasSyntheticPosix and packageScopedName != '@micro-os-plus/micro-os-plus-iii-architecture-synthetic-posix' %}
-      "@micro-os-plus/micro-os-plus-iii-architecture-synthetic-posix": "github:micro-os-plus/micro-os-plus-iii-architecture-synthetic-posix-xpack#v2.0.0",
+      "@micro-os-plus/micro-os-plus-iii-architecture-synthetic-posix": "github:micro-os-plus/micro-os-plus-iii-architecture-synthetic-posix-xpack#v3.0.0",
 {% endif %}
-      "@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm": "github:micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack#v2.0.0",
-      "@micro-os-plus/micro-os-plus-iii-devices-raspberrypi": "github:micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack#v1.0.0",
+      "@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm": "github:micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm-xpack#v2.1.0",
+      "@micro-os-plus/micro-os-plus-iii-devices-raspberrypi": "github:micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack#v1.0.1",
 {% if packageScopedName != '@micro-os-plus/micro-os-plus-iii-rtos' %}
       "@micro-os-plus/micro-os-plus-iii-rtos": "github:micro-os-plus/micro-os-plus-iii-rtos-xpack#v8.0.0-beta.1",
 {% endif %}
@@ -160,15 +160,16 @@
       "@micro-os-plus/device-stm32f767zit6-cubemx": "github:micro-os-plus/device-stm32f767zit6-cubemx-xpack#v1.0.2",
       "@micro-os-plus/device-stm32h745zit6-cubemx": "github:micro-os-plus/device-stm32h745zit6-cubemx-xpack#v2.0.1",
 {% if hasSyntheticPosix and packageScopedName != '@micro-os-plus/micro-os-plus-iii-tests-sources' %}
-      "@micro-os-plus/micro-os-plus-iii-tests-sources": "github:micro-os-plus/micro-os-plus-iii-tests-sources-xpack#v1.1.0",
+      "@micro-os-plus/micro-os-plus-iii-tests-sources": "github:micro-os-plus/micro-os-plus-iii-tests-sources-xpack#v2.0.0",
 {% endif %}
+      "@micro-os-plus/micro-test-plus": "6.0.1",
       "@xpack-3rd-party/arm-cmsis-core": "github:xpack-3rd-party/arm-cmsis-core-xpack#v5.9.0-1",
-      "@xpack-3rd-party/arm-cmsis-rtos-validator": "github:xpack-3rd-party/arm-cmsis-rtos-validator-xpack#v1.0.0-6",
+      "@xpack-3rd-party/arm-cmsis-rtos-validator": "github:xpack-3rd-party/arm-cmsis-rtos-validator-xpack#v1.0.0-7",
       "@xpack-3rd-party/chan-fatfs": "github:xpack-3rd-party/chan-fatfs-xpack#v0.13.1-7",
       "@xpack-3rd-party/libucontext": "github:xpack-3rd-party/libucontext-xpack#v1.2.0-8",
       "@xpack-3rd-party/raspberrypi-pico-sdk": "github:xpack-3rd-party/raspberrypi-pico-sdk-xpack#v2.3.0-7",
       "@xpack-segger/rtt": "github:xpack-3rd-party/segger-rtt-xpack#v8.56.1-3",
-      "@xpack-segger/system-view": "github:xpack-3rd-party/segger-system-view-xpack#v3.60.5-3",
+      "@xpack-segger/system-view": "github:xpack-3rd-party/segger-system-view-xpack#v3.60.5-4",
 {% comment %} --- Binary tools --- {% endcomment %}
       "@xpack-dev-tools/cmake": "3.31.9-1.1",
 {% if testsConfig.skipMeson == false %}

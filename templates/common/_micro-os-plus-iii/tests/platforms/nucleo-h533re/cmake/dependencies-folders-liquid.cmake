@@ -34,6 +34,7 @@ set (
   xpack_dependencies_folders
   #
   # Portable dependencies.
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-test-plus"
 {%- if packageScopedName != '@micro-os-plus/micro-os-plus-iii-rtos' %}
   "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-os-plus-iii-rtos"
 {%- endif %}
