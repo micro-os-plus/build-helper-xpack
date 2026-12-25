@@ -73,14 +73,14 @@ The tests are run by CTest, with `add_qemu_test()`
 arguments:
 
 ```sh
-qemu-system-arm --machine mps2-an385 --cpu cortex-m3 --kernel unit-test.elf --nographic -d unimp,guest_errors --semihosting-config enable=on,target=native,arg=unit-test -D unit-test-qemu.log
+qemu-system-arm --machine mps2-an385 --cpu cortex-m3 --kernel unit-cpp-api-test.elf --nographic -d unimp,guest_errors --semihosting-config enable=on,target=native,arg=unit-cpp-api-test -D unit-cpp-api-test-qemu.log
 ```
 
 For a debug session, start QEMU as a GDB server, halted, by passing both
 `-s` and `-S`:
 
 ```sh
-qemu-system-arm --machine mps2-an385 --cpu cortex-m3 --kernel unit-test.elf --nographic -d unimp,guest_errors --semihosting-config enable=on,target=native,arg=unit-test -s -S
+qemu-system-arm --machine mps2-an385 --cpu cortex-m3 --kernel unit-cpp-api-test.elf --nographic -d unimp,guest_errors --semihosting-config enable=on,target=native,arg=unit-cpp-api-test -s -S
 ```
 
 ## Blinky test

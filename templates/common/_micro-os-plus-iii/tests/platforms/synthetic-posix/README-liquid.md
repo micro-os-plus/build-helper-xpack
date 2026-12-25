@@ -58,5 +58,5 @@ The tests are run by CTest, as native processes, with the arguments in
 folder (`build/<configuration>`):
 
 ```sh
-./unit-test
+./unit-cpp-api-test
 ```

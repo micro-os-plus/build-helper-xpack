@@ -96,9 +96,9 @@ openocd \
       -f interface/cmsis-dap.cfg \
       -c "adapter speed 5000" \
       -f target/rp2040.cfg \
-      -c "program unit-test.elf verify" \
+      -c "program unit-cpp-api-test.elf verify" \
       -c "arm semihosting enable" \
-      -c "arm semihosting_cmdline unit-test" \
+      -c "arm semihosting_cmdline unit-cpp-api-test" \
       -c "reset halt" \
       -c "resume"
 ```
@@ -124,7 +124,7 @@ To debug a test in Eclipse, create a GDB OpenOCD Debugging launcher, with:
   - GDB Client Setup, Commands: `set mem inaccessible-by-default off` and
     `set remotetimeout 4000`
 - the **Startup** tab:
-  - Initialization commands: `monitor arm semihosting_cmdline unit-test`
+  - Initialization commands: `monitor arm semihosting_cmdline unit-cpp-api-test`
   - Set breakpoint at: `_start`
 
 ## USART test

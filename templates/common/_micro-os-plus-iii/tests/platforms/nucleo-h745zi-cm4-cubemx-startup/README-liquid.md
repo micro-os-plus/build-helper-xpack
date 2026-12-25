@@ -134,14 +134,14 @@ openocd \
       -c "set DUAL_BANK 1" \
       -c "set DUAL_CORE 1" \
       -f target/stm32h7x.cfg \
-      -c "program unit-test.elf verify" \
+      -c "program unit-cpp-api-test.elf verify" \
       -c "targets stm32h7x.cpu0" \
       -c "halt" \
       -c "targets stm32h7x.cpu1" \
       -c "halt" \
       -c "cortex_m reset_config vectreset" \
       -c "arm semihosting enable" \
-      -c "arm semihosting_cmdline unit-test" \
+      -c "arm semihosting_cmdline unit-cpp-api-test" \
       -c "reset halt" \
       -c "resume"
 ```

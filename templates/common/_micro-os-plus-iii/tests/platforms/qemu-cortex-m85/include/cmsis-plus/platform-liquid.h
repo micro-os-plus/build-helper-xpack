@@ -61,7 +61,7 @@
  * @details
  * QEMU raises the SysTick pending flag some time after the counter
  * reloaded, so a read in between cannot detect the wrap, and the high
- * resolution clock steps back. The `unit` test (`test-rtos.cpp`)
+ * resolution clock steps back. The `unit-cpp-api` test (`clocks.cpp`)
  * reports these steps, and the largest one, instead of failing; it
  * defaults to 0 on the other platforms.
  */

@@ -35,6 +35,14 @@ prepend_compile_common_private_options (
   {{ packageScope }}-{{ packageName }}-objects-library
 )
 
+# The libraries are compiled before the platform library, so they need to get
+# the same compile options.
+prepend_compile_common_private_options (
+  micro-os-plus-micro-test-plus-static-library
+)
+
+# -----------------------------------------------------------------------------
+
 if (XPACK_ENABLE_COVERAGE)
   add_compile_coverage_private_options (
     {{ packageScope }}-{{ packageName }}-objects-library
@@ -69,34 +77,88 @@ endif ()
 
 # -----------------------------------------------------------------------------
 
-if (XPACK_ENABLE_UNIT_TEST)
-  add_native_test_executable (unit-test)
-  target_link_native_test_libraries (unit-test tests::unit)
+if (XPACK_ENABLE_UNIT_CPP_API_TEST)
+  add_native_test_executable (unit-cpp-api-test)
+  target_link_native_test_libraries (unit-cpp-api-test test::unit-cpp-api)
 
-  if (XPACK_ENABLE_COVERAGE)
-    add_compile_coverage_private_options (unit-test)
-    add_link_coverage_private_options (unit-test)
-  endif ()
+  target_compile_definitions (
+    unit-cpp-api-test
+    PRIVATE # Use buffered write with caution, it occasionally hangs.
+            # OS_USE_TRACE_POSIX_FWRITE_STDOUT
+            OS_USE_TRACE_POSIX_STDOUT
+  )
 
-  xpack_display_target_lists (unit-test)
-  message (VERBOSE "A> unit-test")
+  xpack_display_target_lists (unit-cpp-api-test)
+  message (VERBOSE "A> unit-cpp-api-test")
 
-  add_test (NAME "unit-test" COMMAND unit-test one two)
-  message (VERBOSE "T> unit-test")
+  add_test (NAME "unit-cpp-api-test" COMMAND unit-cpp-api-test)
+  message (VERBOSE "T> unit-cpp-api-test")
 
-  if (XPACK_ENABLE_COVERAGE)
-    set_tests_properties (
-      "unit-test" PROPERTIES ENVIRONMENT "LLVM_PROFILE_FILE=unit-test.profraw"
-    )
+  message (VERBOSE "") # Separator for readability
+endif ()
 
-    add_test (
-      NAME "unit-test-coverage"
-      COMMAND bash "${CMAKE_CURRENT_SOURCE_DIR}/../../scripts/show-coverage.sh"
-              unit-test unit-test
-    )
-    set_tests_properties ("unit-test-coverage" PROPERTIES DEPENDS "unit-test")
-    message (VERBOSE "T> unit-test-coverage")
-  endif ()
+# -----------------------------------------------------------------------------
+
+if (XPACK_ENABLE_UNIT_C_API_TEST)
+  add_native_test_executable (unit-c-api-test)
+  target_link_native_test_libraries (unit-c-api-test test::unit-c-api)
+
+  target_compile_definitions (
+    unit-c-api-test
+    PRIVATE # Use buffered write with caution, it occasionally hangs.
+            # OS_USE_TRACE_POSIX_FWRITE_STDOUT
+            OS_USE_TRACE_POSIX_STDOUT
+  )
+
+  xpack_display_target_lists (unit-c-api-test)
+  message (VERBOSE "A> unit-c-api-test")
+
+  add_test (NAME "unit-c-api-test" COMMAND unit-c-api-test)
+  message (VERBOSE "T> unit-c-api-test")
+
+  message (VERBOSE "") # Separator for readability
+endif ()
+
+# -----------------------------------------------------------------------------
+
+if (XPACK_ENABLE_UNIT_POSIX_IO_TEST)
+  add_native_test_executable (unit-posix-io-test)
+  target_link_native_test_libraries (unit-posix-io-test test::unit-posix-io)
+
+  target_compile_definitions (
+    unit-posix-io-test
+    PRIVATE # Use buffered write with caution, it occasionally hangs.
+            # OS_USE_TRACE_POSIX_FWRITE_STDOUT
+            OS_USE_TRACE_POSIX_STDOUT
+  )
+
+  xpack_display_target_lists (unit-posix-io-test)
+  message (VERBOSE "A> unit-posix-io-test")
+
+  add_test (NAME "unit-posix-io-test" COMMAND unit-posix-io-test)
+  message (VERBOSE "T> unit-posix-io-test")
+
+  message (VERBOSE "") # Separator for readability
+endif ()
+
+# -----------------------------------------------------------------------------
+
+if (XPACK_ENABLE_UNIT_POSIX_LAYER_TEST)
+  add_native_test_executable (unit-posix-layer-test)
+  target_link_native_test_libraries (unit-posix-layer-test test::unit-posix-layer)
+
+  target_compile_definitions (
+    unit-posix-layer-test
+    PRIVATE # Use buffered write with caution, it occasionally hangs.
+            # OS_USE_TRACE_POSIX_FWRITE_STDOUT
+            OS_USE_TRACE_POSIX_STDOUT
+  )
+
+  xpack_display_target_lists (unit-posix-layer-test)
+  message (VERBOSE "A> unit-posix-layer-test")
+
+  add_test (NAME "unit-posix-layer-test" COMMAND unit-posix-layer-test)
+  message (VERBOSE "T> unit-posix-layer-test")
 
   message (VERBOSE "") # Separator for readability
 endif ()
