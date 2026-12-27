@@ -49,19 +49,20 @@ namespace device
    *
    * @details
    * PH0/OSC_IN of the Nucleo-F767ZI is fed the MCO output of the ST-LINK,
-   * at a nominal 16 MHz (`RCC.HSE_VALUE` in the `stm32cubemx.ioc` of the
-   * device package), so HSE is used in bypass mode, not as a resonator.
+   * at 8 MHz (measured; the 16 MHz `RCC.HSE_VALUE` in the
+   * `stm32cubemx.ioc` of the device package is wrong), so HSE is used in
+   * bypass mode, not as a resonator.
    */
-  static constexpr std::uint32_t hse_hz = 16'000'000;
+  static constexpr std::uint32_t hse_hz = 8'000'000;
 
   /**
    * @brief The input divider of the main PLL (PLLM).
    *
    * @details
-   * 16 MHz / 8 = 2 MHz at the VCO input, the value that ST recommends for
+   * 8 MHz / 4 = 2 MHz at the VCO input, the value that ST recommends for
    * the best jitter performance.
    */
-  static constexpr std::uint32_t pll_m = 8;
+  static constexpr std::uint32_t pll_m = 4;
 
   /**
    * @brief The multiplier of the main PLL (PLLN).

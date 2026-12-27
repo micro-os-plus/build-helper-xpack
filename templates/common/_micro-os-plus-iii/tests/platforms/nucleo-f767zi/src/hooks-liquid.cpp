@@ -52,7 +52,7 @@ platform::led_green activity_led;
  * @details
  * Called from `_start()` before the `.data` and `.bss` sections are
  * initialised, to bring the system clock up from the HSI oscillator used
- * after reset to 216 MHz (from the 16 MHz MCO output of the ST-LINK, in
+ * after reset to 216 MHz (from the 8 MHz MCO output of the ST-LINK, in
  * bypass mode, via the PLL), so that the rest of the startup runs
  * faster. `system_clock.initialise()` uses no global variable.
  *
