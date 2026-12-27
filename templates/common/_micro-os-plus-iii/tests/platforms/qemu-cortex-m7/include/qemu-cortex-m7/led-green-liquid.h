@@ -22,8 +22,8 @@
  * use the LED are not affected. The header is C++ only.
  */
 
-#ifndef PLATFORM_QEMU_CORTEX_M7F_LED_GREEN_H_
-#define PLATFORM_QEMU_CORTEX_M7F_LED_GREEN_H_
+#ifndef PLATFORM_QEMU_CORTEX_M7_LED_GREEN_H_
+#define PLATFORM_QEMU_CORTEX_M7_LED_GREEN_H_
 
 // ----------------------------------------------------------------------------
 
@@ -228,6 +228,6 @@ namespace platform
 
 // ----------------------------------------------------------------------------
 
-#endif // PLATFORM_QEMU_CORTEX_M7F_LED_GREEN_H_
+#endif // PLATFORM_QEMU_CORTEX_M7_LED_GREEN_H_
 
 // ----------------------------------------------------------------------------

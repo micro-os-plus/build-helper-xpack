@@ -21,8 +21,8 @@
  * only.
  */
 
-#ifndef PLATFORM_QEMU_CORTEX_M7F_TEST_TINY_USART_H_
-#define PLATFORM_QEMU_CORTEX_M7F_TEST_TINY_USART_H_
+#ifndef PLATFORM_QEMU_CORTEX_M7_TEST_TINY_USART_H_
+#define PLATFORM_QEMU_CORTEX_M7_TEST_TINY_USART_H_
 
 // ----------------------------------------------------------------------------
 
@@ -41,4 +41,4 @@ using test_usart = platform::tiny_usart;
 
 // ----------------------------------------------------------------------------
 
-#endif // PLATFORM_QEMU_CORTEX_M7F_TEST_TINY_USART_H_
+#endif // PLATFORM_QEMU_CORTEX_M7_TEST_TINY_USART_H_

@@ -34,7 +34,7 @@ target_sources (micro-os-plus-platform-interface INTERFACE # None.
 target_compile_definitions (
   micro-os-plus-platform-interface
   INTERFACE
-    MICRO_OS_PLUS_PLATFORM_QEMU_CORTEX_M7F
+    MICRO_OS_PLUS_PLATFORM_QEMU_CORTEX_M7
     # The RTOS configuration is in `cmsis-plus/os-app-config.h`, provided
     # by each test.
     OS_USE_OS_APP_CONFIG_H

@@ -1,4 +1,4 @@
-# platforms/qemu-cortex-m4f
+# platforms/qemu-cortex-m4
 
 > DO NOT EDIT! Automatically generated from template file:
 > {{fromFilePath}}

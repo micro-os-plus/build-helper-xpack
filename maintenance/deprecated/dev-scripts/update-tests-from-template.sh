@@ -56,7 +56,7 @@ mkdir -pv "platforms/native/include/micro-os-plus/platform"
 cp -v "${from_templates}/platforms/native/include/micro-os-plus/platform/config.h" "platforms/native/include/micro-os-plus/platform"
 cp -v "${from_templates}/platforms/native/include/micro-os-plus/platform.h" "platforms/native/include/micro-os-plus"
 
-for platform in qemu-cortex-a15 qemu-cortex-a72 qemu-cortex-m0 qemu-cortex-m3 qemu-cortex-m4f qemu-cortex-m7f qemu-riscv-rv32imac qemu-riscv-rv64imafdc
+for platform in qemu-cortex-a15 qemu-cortex-a72 qemu-cortex-m0 qemu-cortex-m3 qemu-cortex-m4 qemu-cortex-m7 qemu-riscv-rv32imac qemu-riscv-rv64imafdc
 do
     mkdir -pv "platforms/${platform}/cmake"
     cp -pv "${from_templates}/platforms/${platform}/cmake/platform-options.cmake" "platforms/${platform}/cmake"

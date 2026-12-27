@@ -3,7 +3,7 @@
 > DO NOT EDIT! Automatically generated from template file:
 > {{fromFilePath}}
 
-Support files for building the Cortex-M4F tests to run on the QEMU
+Support files for building the Cortex-M4 tests to run on the QEMU
 `mps2-an386` emulated board, with the `cortex-m4` CPU.
 
 The device definitions (the interrupt vectors, `<cmsis_device.h>`, and the
@@ -25,7 +25,7 @@ The platform is the CMake interface library `micro-os-plus::platform`
 has no sources of its own; it sets the compiler and linker options of the
 tests.
 
-It defines the `MICRO_OS_PLUS_PLATFORM_QEMU_CORTEX_M4F` macro, and links:
+It defines the `MICRO_OS_PLUS_PLATFORM_QEMU_CORTEX_M4` macro, and links:
 
 - `micro-os-plus::iii-architecture-cortexm`, the Cortex-M port
 - `micro-os-plus::iii-device-qemu-cortexm`, the device

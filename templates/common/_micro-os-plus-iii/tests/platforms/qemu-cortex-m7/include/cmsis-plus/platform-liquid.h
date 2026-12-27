@@ -25,8 +25,8 @@
  * clock.
  */
 
-#ifndef PLATFORM_QEMU_CORTEX_M7F_PLATFORM_H_
-#define PLATFORM_QEMU_CORTEX_M7F_PLATFORM_H_
+#ifndef PLATFORM_QEMU_CORTEX_M7_PLATFORM_H_
+#define PLATFORM_QEMU_CORTEX_M7_PLATFORM_H_
 
 // ----------------------------------------------------------------------------
 
@@ -69,4 +69,4 @@
 
 // ----------------------------------------------------------------------------
 
-#endif /* PLATFORM_QEMU_CORTEX_M7F_PLATFORM_H_ */
+#endif /* PLATFORM_QEMU_CORTEX_M7_PLATFORM_H_ */

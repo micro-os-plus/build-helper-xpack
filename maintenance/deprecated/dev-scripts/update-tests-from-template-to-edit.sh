@@ -41,7 +41,7 @@ from_templates="$(dirname ${script_folder_path})/templates/tests"
 cp -v "${from_templates}/CMakeLists.txt" "."
 cp -v "${from_templates}/meson.build" "."
 
-for platform in native qemu-cortex-a15 qemu-cortex-a72 qemu-cortex-m0 qemu-cortex-m3 qemu-cortex-m4f qemu-cortex-m7f qemu-riscv-rv32imac qemu-riscv-rv64imafdc
+for platform in native qemu-cortex-a15 qemu-cortex-a72 qemu-cortex-m0 qemu-cortex-m3 qemu-cortex-m4 qemu-cortex-m7 qemu-riscv-rv32imac qemu-riscv-rv64imafdc
 do
     cp -pv "${from_templates}/platforms/${platform}/cmake/dependencies-folders.cmake" "platforms/${platform}/cmake"
 

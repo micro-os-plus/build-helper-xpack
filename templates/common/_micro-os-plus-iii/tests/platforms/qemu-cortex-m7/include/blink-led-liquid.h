@@ -21,8 +21,8 @@
  * and all the definitions are inline.
  */
 
-#ifndef PLATFORM_QEMU_CORTEX_M7F_BLINK_LED_H_
-#define PLATFORM_QEMU_CORTEX_M7F_BLINK_LED_H_
+#ifndef PLATFORM_QEMU_CORTEX_M7_BLINK_LED_H_
+#define PLATFORM_QEMU_CORTEX_M7_BLINK_LED_H_
 
 // ----------------------------------------------------------------------------
 
@@ -130,4 +130,4 @@ private:
 
 // ----------------------------------------------------------------------------
 
-#endif // PLATFORM_QEMU_CORTEX_M7F_BLINK_LED_H_
+#endif // PLATFORM_QEMU_CORTEX_M7_BLINK_LED_H_
