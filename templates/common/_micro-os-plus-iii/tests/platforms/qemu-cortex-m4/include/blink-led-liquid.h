@@ -21,12 +21,12 @@
  * and all the definitions are inline.
  */
 
-#ifndef PLATFORM_QEMU_CORTEX_M7F_BLINK_LED_H_
-#define PLATFORM_QEMU_CORTEX_M7F_BLINK_LED_H_
+#ifndef PLATFORM_QEMU_CORTEX_M4_BLINK_LED_H_
+#define PLATFORM_QEMU_CORTEX_M4_BLINK_LED_H_
 
 // ----------------------------------------------------------------------------
 
-#include "qemu-cortex-m7f/led-green.h"
+#include "qemu-cortex-m4/led-green.h"
 
 // ----------------------------------------------------------------------------
 
@@ -130,4 +130,4 @@ private:
 
 // ----------------------------------------------------------------------------
 
-#endif // PLATFORM_QEMU_CORTEX_M7F_BLINK_LED_H_
+#endif // PLATFORM_QEMU_CORTEX_M4_BLINK_LED_H_

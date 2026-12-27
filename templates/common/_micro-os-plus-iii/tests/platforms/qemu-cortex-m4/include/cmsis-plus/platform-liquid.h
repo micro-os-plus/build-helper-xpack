@@ -14,7 +14,7 @@
 
 /**
  * @file
- * @brief Definitions of the `qemu-cortex-m4f` test platform.
+ * @brief Definitions of the `qemu-cortex-m4` test platform.
  *
  * @details
  * Included by the `os-app-config.h` header of each test application,
@@ -25,8 +25,8 @@
  * clock.
  */
 
-#ifndef PLATFORM_QEMU_CORTEX_M4F_PLATFORM_H_
-#define PLATFORM_QEMU_CORTEX_M4F_PLATFORM_H_
+#ifndef PLATFORM_QEMU_CORTEX_M4_PLATFORM_H_
+#define PLATFORM_QEMU_CORTEX_M4_PLATFORM_H_
 
 // ----------------------------------------------------------------------------
 
@@ -69,4 +69,4 @@
 
 // ----------------------------------------------------------------------------
 
-#endif /* PLATFORM_QEMU_CORTEX_M4F_PLATFORM_H_ */
+#endif /* PLATFORM_QEMU_CORTEX_M4_PLATFORM_H_ */

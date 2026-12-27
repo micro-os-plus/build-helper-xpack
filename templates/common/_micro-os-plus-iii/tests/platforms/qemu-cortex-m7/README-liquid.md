@@ -1,4 +1,4 @@
-# platforms/qemu-cortex-m7f
+# platforms/qemu-cortex-m7
 
 > DO NOT EDIT! Automatically generated from template file:
 > {{fromFilePath}}
@@ -40,10 +40,10 @@ The folders passed to the compiler are:
 
 - `include`, with `<cmsis-plus/platform.h>`, and the headers used only by
   the optional tests:
-  - the blinky test, `<blink-led.h>` and `<qemu-cortex-m7f/led-green.h>` (the
+  - the blinky test, `<blink-led.h>` and `<qemu-cortex-m7/led-green.h>` (the
     `platform::led_green` driver of the first LED of the board, `USERLED0`,
     at 0x4002_8000)
-  - the tiny-usart test, `<test-tiny-usart.h>` and `<qemu-cortex-m7f/tiny-usart.h>` (the
+  - the tiny-usart test, `<test-tiny-usart.h>` and `<qemu-cortex-m7/tiny-usart.h>` (the
     `platform::tiny_usart` driver of the first UART of the board, `UART0`, at
     0x4000_4000)
 

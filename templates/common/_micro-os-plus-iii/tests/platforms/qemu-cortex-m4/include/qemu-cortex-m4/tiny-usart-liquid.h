@@ -23,8 +23,8 @@
  * use the USART are not affected. The header is C++ only.
  */
 
-#ifndef PLATFORM_QEMU_CORTEX_M4F_TINY_USART_H_
-#define PLATFORM_QEMU_CORTEX_M4F_TINY_USART_H_
+#ifndef PLATFORM_QEMU_CORTEX_M4_TINY_USART_H_
+#define PLATFORM_QEMU_CORTEX_M4_TINY_USART_H_
 
 // ----------------------------------------------------------------------------
 
@@ -245,6 +245,6 @@ namespace platform
 
 // ----------------------------------------------------------------------------
 
-#endif // PLATFORM_QEMU_CORTEX_M4F_TINY_USART_H_
+#endif // PLATFORM_QEMU_CORTEX_M4_TINY_USART_H_
 
 // ----------------------------------------------------------------------------

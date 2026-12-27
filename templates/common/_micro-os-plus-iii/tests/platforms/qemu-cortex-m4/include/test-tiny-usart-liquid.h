@@ -21,12 +21,12 @@
  * only.
  */
 
-#ifndef PLATFORM_QEMU_CORTEX_M4F_TEST_TINY_USART_H_
-#define PLATFORM_QEMU_CORTEX_M4F_TEST_TINY_USART_H_
+#ifndef PLATFORM_QEMU_CORTEX_M4_TEST_TINY_USART_H_
+#define PLATFORM_QEMU_CORTEX_M4_TEST_TINY_USART_H_
 
 // ----------------------------------------------------------------------------
 
-#include "qemu-cortex-m4f/tiny-usart.h"
+#include "qemu-cortex-m4/tiny-usart.h"
 
 // ----------------------------------------------------------------------------
 
@@ -41,4 +41,4 @@ using test_usart = platform::tiny_usart;
 
 // ----------------------------------------------------------------------------
 
-#endif // PLATFORM_QEMU_CORTEX_M4F_TEST_TINY_USART_H_
+#endif // PLATFORM_QEMU_CORTEX_M4_TEST_TINY_USART_H_

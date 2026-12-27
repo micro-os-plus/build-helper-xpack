@@ -14,7 +14,7 @@
 
 /**
  * @file
- * @brief Definitions of the `qemu-cortex-m7f` test platform.
+ * @brief Definitions of the `qemu-cortex-m7` test platform.
  *
  * @details
  * Included by the `os-app-config.h` header of each test application,
