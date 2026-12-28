@@ -31,7 +31,8 @@ of the project that runs it:
 - `templates/common/_micro-os-plus/tests/` and
   `templates/common/_micro-os-plus-iii/tests/`: the files specific to each
   kind of project, mainly the platforms (`tests/platforms/<name>`), with
-  their startup code, device libraries, and linker scripts;
+  their startup code, device libraries, and linker scripts, and, for some
+  of the µOS++ IIIe platforms, the devices (`tests/devices/<name>`);
 - `templates/first-time/`: the files created only the first time, which
   the project is then free to edit;
 - `templates/partials/`: the fragments included by the other templates.
@@ -85,6 +86,8 @@ The generator reads the configuration of the project from
 `tests/package.json`):
 
 - `platforms` - the platforms whose folders are generated;
+- `devices` - the devices whose folders are generated (`tests/devices/<name>`,
+  used by some of the µOS++ IIIe platforms); optional;
 - `tests` - the test applications whose libraries are defined in the
   generated CMake files;
 - `hasUnitCommon`, `hasFootprintBenchmarks`, `skipMeson`, and `skipXcdl` -

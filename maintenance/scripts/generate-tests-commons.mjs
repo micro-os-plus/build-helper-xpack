@@ -236,16 +236,30 @@ const processTemplateItem = (relativeFilePath, projectFolderPath, params) => {
   })
 }
 
-// Returns the platform name segment following a `tests/platforms/` prefix
-// in a relative path, or undefined if the path does not contain it.
-const platformNameOf = (relativeFilePath) => {
-  const marker = 'tests/platforms/'
+// Returns the name segment following a prefix (like `tests/platforms/`) in a
+// relative path, or undefined if the path does not contain the prefix.
+const nameAfter = (relativeFilePath, marker) => {
   const index = relativeFilePath.indexOf(marker)
   if (index === -1) {
     return undefined
   }
   const rest = relativeFilePath.slice(index + marker.length)
   return rest.split('/')[0]
+}
+
+// Tells whether a template must be processed: the templates of the platforms
+// and of the devices only if the platform, or the device, is included in the
+// configuration of the project; all the others always.
+const isIncluded = (relativeFilePath, testsConfig) => {
+  if (relativeFilePath.includes('platforms')) {
+    const platformName = nameAfter(relativeFilePath, 'tests/platforms/')
+    return testsConfig.platforms.includes(platformName)
+  }
+  const deviceName = nameAfter(relativeFilePath, 'tests/devices/')
+  if (deviceName !== undefined) {
+    return (testsConfig.devices ?? []).includes(deviceName)
+  }
+  return true
 }
 
 // ----------------------------------------------------------------------------
@@ -390,17 +404,12 @@ const main = () => {
       nodir: true,
     }).sort()
 
-    const platforms = context.testsConfig.platforms
-
     for (const relativeFilePath of commonFiles) {
       const item = `./${relativeFilePath}`
 
-      // Process platform-specific templates only if the platform is
-      // included in the configuration.
-      if (
-        !item.includes('platforms') ||
-        platforms.includes(platformNameOf(item))
-      ) {
+      // Process the templates specific to a platform or to a device only if
+      // it is included in the configuration.
+      if (isIncluded(item, context.testsConfig)) {
         processTemplateItem(item, projectFolderPath, {
           context,
           options,
@@ -426,10 +435,7 @@ const main = () => {
 
     for (const relativeFilePath of firstTimeFiles) {
       const item = `./${relativeFilePath}`
-      if (
-        !item.includes('platforms') ||
-        platforms.includes(platformNameOf(item))
-      ) {
+      if (isIncluded(item, context.testsConfig)) {
         processTemplateItem(item, projectFolderPath, {
           context,
           options,
