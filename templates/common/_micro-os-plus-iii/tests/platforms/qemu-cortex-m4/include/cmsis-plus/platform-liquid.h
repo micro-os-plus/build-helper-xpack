@@ -69,4 +69,4 @@
 
 // ----------------------------------------------------------------------------
 
-#endif /* PLATFORM_QEMU_CORTEX_M4_PLATFORM_H_ */
+#endif // PLATFORM_QEMU_CORTEX_M4_PLATFORM_H_

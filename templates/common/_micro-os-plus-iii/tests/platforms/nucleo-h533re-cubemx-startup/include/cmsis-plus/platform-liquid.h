@@ -55,4 +55,4 @@
 
 // ----------------------------------------------------------------------------
 
-#endif /* PLATFORM_NUCLEO_H533RE_CUBEMX_STARTUP_PLATFORM_H_ */
+#endif // PLATFORM_NUCLEO_H533RE_CUBEMX_STARTUP_PLATFORM_H_

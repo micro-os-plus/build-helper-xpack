@@ -33,4 +33,4 @@
 
 // ----------------------------------------------------------------------------
 
-#endif /* PLATFORM_SYNTHETIC_POSIX_PLATFORM_H_ */
+#endif // PLATFORM_SYNTHETIC_POSIX_PLATFORM_H_

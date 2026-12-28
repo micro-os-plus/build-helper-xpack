@@ -24,8 +24,8 @@
 
 // ----------------------------------------------------------------------------
 
-#ifndef STM32F411RE_SYSTEM_CLOCK_H_
-#define STM32F411RE_SYSTEM_CLOCK_H_
+#ifndef DEVICE_STM32F411RE_SYSTEM_CLOCK_H_
+#define DEVICE_STM32F411RE_SYSTEM_CLOCK_H_
 
 // ----------------------------------------------------------------------------
 
@@ -146,6 +146,6 @@ extern device::system_clock system_clock;
 
 // ----------------------------------------------------------------------------
 
-#endif // STM32F411RE_SYSTEM_CLOCK_H_
+#endif // DEVICE_STM32F411RE_SYSTEM_CLOCK_H_
 
 // ----------------------------------------------------------------------------

@@ -55,4 +55,4 @@
 
 // ----------------------------------------------------------------------------
 
-#endif /* PLATFORM_RASPBERRY_PI_PICO_PLATFORM_H_ */
+#endif // PLATFORM_RASPBERRY_PI_PICO_PLATFORM_H_

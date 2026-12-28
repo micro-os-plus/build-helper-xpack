@@ -55,4 +55,4 @@
 
 // ----------------------------------------------------------------------------
 
-#endif /* PLATFORM_NUCLEO_F767ZI_CUBEMX_PLATFORM_H_ */
+#endif // PLATFORM_NUCLEO_F767ZI_CUBEMX_PLATFORM_H_

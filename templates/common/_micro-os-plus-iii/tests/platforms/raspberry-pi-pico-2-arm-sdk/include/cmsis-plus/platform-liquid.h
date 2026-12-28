@@ -56,4 +56,4 @@
 
 // ----------------------------------------------------------------------------
 
-#endif /* PLATFORM_RASPBERRY_PI_PICO_2_ARM_SDK_PLATFORM_H_ */
+#endif // PLATFORM_RASPBERRY_PI_PICO_2_ARM_SDK_PLATFORM_H_

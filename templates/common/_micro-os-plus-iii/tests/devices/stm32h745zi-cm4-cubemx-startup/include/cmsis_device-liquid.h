@@ -28,8 +28,8 @@
  * the tests are silenced while they are parsed.
  */
 
-#ifndef CMSIS_DEVICE_H_
-#define CMSIS_DEVICE_H_
+#ifndef DEVICE_STM32H745ZI_CM4_CUBEMX_STARTUP_CMSIS_DEVICE_H_
+#define DEVICE_STM32H745ZI_CM4_CUBEMX_STARTUP_CMSIS_DEVICE_H_
 
 // ----------------------------------------------------------------------------
 
@@ -48,6 +48,6 @@
 
 // ----------------------------------------------------------------------------
 
-#endif // CMSIS_DEVICE_H_
+#endif // DEVICE_STM32H745ZI_CM4_CUBEMX_STARTUP_CMSIS_DEVICE_H_
 
 // ----------------------------------------------------------------------------

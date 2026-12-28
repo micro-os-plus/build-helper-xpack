@@ -55,4 +55,4 @@
 
 // ----------------------------------------------------------------------------
 
-#endif /* PLATFORM_NUCLEO_F411RE_PLATFORM_H_ */
+#endif // PLATFORM_NUCLEO_F411RE_PLATFORM_H_

@@ -25,3 +25,18 @@ This overrides the default.
   regenerate with `npm run generate-tests-commons` in the `tests` folder
   of each affected project, check the difference, and build at least one
   configuration of each.
+
+## Header Guards
+
+In the µOS++ IIIe templates, this overrides the rule of the review skills
+(the path relative to `include/`), since each platform and each device
+has headers with the same names:
+
+- the headers of a platform use `PLATFORM_<PLATFORM>_<FILE>_H_` (for
+  example `PLATFORM_NUCLEO_F411RE_LED_GREEN_H_`);
+- the headers of a device use `DEVICE_<DEVICE>_<FILE>_H_` (for example
+  `DEVICE_STM32F411RE_SYSTEM_CLOCK_H_`);
+- `<PLATFORM>` and `<DEVICE>` are the names of the folders in
+  `tests/platforms` and in `tests/devices`, and `<FILE>` is the name of
+  the file, without its folder;
+- the SEGGER configuration headers keep the guards of the vendor.
