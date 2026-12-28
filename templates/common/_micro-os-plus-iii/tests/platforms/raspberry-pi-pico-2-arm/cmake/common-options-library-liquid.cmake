@@ -13,30 +13,21 @@
 #
 # -----------------------------------------------------------------------------
 
-# Create the platform specific library.
+# Add the platform specific compile & link options to the common options
+# library. Included after `definitions.cmake`, by `tests-main.cmake`.
 
 # -----------------------------------------------------------------------------
 
-message (VERBOSE "Processing 'tests/platforms/${PLATFORM_NAME}/'...")
+message (
+  VERBOSE
+  "Including 'tests/platforms/${PLATFORM_NAME}/cmake/common-options-library.cmake'..."
+)
 
 # -----------------------------------------------------------------------------
-
-# Define the platform library.
-add_library (micro-os-plus-platform-interface INTERFACE EXCLUDE_FROM_ALL)
-
-target_include_directories (
-  micro-os-plus-platform-interface INTERFACE "include"
-)
-
-target_sources (
-  micro-os-plus-platform-interface INTERFACE "src/hooks.cpp"
-                                             "src/led-green.cpp"
-)
 
 target_compile_definitions (
-  micro-os-plus-platform-interface
+  micro-os-plus-common-options-interface
   INTERFACE
-    MICRO_OS_PLUS_PLATFORM_RASPBERRY_PI_PICO
     # The RTOS configuration is in `cmsis-plus/os-app-config.h`, provided
     # by each test.
     OS_USE_OS_APP_CONFIG_H
@@ -46,16 +37,15 @@ target_compile_definitions (
     _POSIX_C_SOURCE=200809L
     # For S_IREAD
     _GNU_SOURCE
-    # Select the device in `cmsis_device.h`; defined in
-    # `cmake/definitions.cmake`.
-    ${xpack_device_compile_definition}
 )
 
 set (
   xpack_platform_common_options
-  -mcpu=cortex-m0plus
+  # The Cortex-M33 cores of the RP2350 have the single precision FPU
+  # and the DSP extension.
+  -mcpu=cortex-m33
   -mthumb
-  -mfloat-abi=soft
+  -mfloat-abi=hard
   # -fno-move-loop-invariants
   # Embedded builds must be warning free.
   -Werror
@@ -78,12 +68,12 @@ set (
 )
 
 target_compile_options (
-  micro-os-plus-platform-interface INTERFACE ${xpack_platform_common_options}
+  micro-os-plus-common-options-interface INTERFACE ${xpack_platform_common_options}
 )
 
 # When `-flto` is used, the compile options must be passed to the linker too.
 target_link_options (
-  micro-os-plus-platform-interface
+  micro-os-plus-common-options-interface
   INTERFACE
   # -v
   ${xpack_platform_common_options}
@@ -98,34 +88,18 @@ target_link_options (
   # the board, so it is defined here; the sections are defined by the device
   # package, in the folder set in `cmake/definitions.cmake`.
   # Prefer absolute paths over paths relative to the build folder.
-  -T${CMAKE_CURRENT_SOURCE_DIR}/linker-scripts/mem.ld
+  -T${CMAKE_SOURCE_DIR}/platforms/raspberry-pi-pico-2-arm/linker-scripts/mem.ld
   -T${xpack_device_linker_scripts_folder}/sections-flash.ld
 )
 
 if ("${CMAKE_C_COMPILER_VERSION}" VERSION_GREATER_EQUAL "12.0.0")
   target_link_options (
-    micro-os-plus-platform-interface INTERFACE
+    micro-os-plus-common-options-interface INTERFACE
     # .elf has a LOAD segment with RWX permissions (GCC 12)
     -Wl,--no-warn-rwx-segment
   )
 endif ()
 
-target_link_libraries (
-  micro-os-plus-platform-interface
-  INTERFACE micro-os-plus::iii-architecture-cortexm
-            micro-os-plus::iii-device-raspberrypi-rp2040
-)
-
-if (COMMAND xpack_display_target_lists)
-  xpack_display_target_lists (micro-os-plus-platform-interface)
-endif ()
-
-# -----------------------------------------------------------------------------
-
-# Aliases.
-add_library (micro-os-plus::platform ALIAS micro-os-plus-platform-interface)
-message (VERBOSE
-         "> micro-os-plus::platform -> micro-os-plus-platform-interface"
-)
+xpack_display_target_lists (micro-os-plus-common-options-interface)
 
 # -----------------------------------------------------------------------------

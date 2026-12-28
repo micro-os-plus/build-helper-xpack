@@ -1,0 +1,44 @@
+{
+  // DO NOT EDIT! Automatically generated from template file:
+  // {{fromFilePath}}
+  "$schema": "https://xpack.github.io/xcdl/schemas/xcdl-2.0.0.json",
+  "minimumXcdlRequired": "2.0.0",
+  "license": "MIT",
+  "copyright": "Copyright (c) {{currentYear}} Liviu Ionescu. All rights reserved.",
+  "description": "The Raspberry Pi Pico 2 Arm platform components with the Pico SDK",
+  "cdlComponents": [
+    {
+      "id": "micro-os-plus.iii.platform.raspberry-pi-pico-2-arm-sdk",
+      "display": "µOS++ IIIe Raspberry Pi Pico 2 Arm platform with the Pico SDK",
+      "description": "The Raspberry Pi Pico 2 Arm platform definitions with the Pico SDK",
+      "publicIncludeFolders": [
+        "include"
+      ],
+      "publicDefines": [
+        "MICRO_OS_PLUS_PLATFORM_RASPBERRY_PI_PICO_2_ARM_SDK",
+        // The first SDK hardware initialisers are called explicitly, in the SDK
+        // order, from `os_startup_initialize_hardware()` (`src/hooks.cpp`);
+        // exclude them from `__preinit_array`, so that they run only once.
+        "PICO_RUNTIME_SKIP_INIT_BOOTROM_RESET=1",
+        "PICO_RUNTIME_SKIP_INIT_PER_CORE_BOOTROM_RESET=1",
+        "PICO_RUNTIME_SKIP_INIT_EARLY_RESETS=1",
+        "PICO_RUNTIME_SKIP_INIT_USB_POWER_DOWN=1",
+        "PICO_RUNTIME_SKIP_INIT_CLOCKS=1",
+        "PICO_RUNTIME_SKIP_INIT_POST_CLOCK_RESETS=1",
+        "PICO_RUNTIME_SKIP_INIT_PER_CORE_ENABLE_COPROCESSORS=1"
+      ],
+      "sourceFiles": [
+        "src/hooks.cpp",
+        "src/led-green.cpp",
+        "src/pico-sdk-integration.c"
+      ],
+      "$comment": "The device is defined by the Pico SDK libraries, which are not XCDL components; the tests link them from cmake/dependencies-libraries.cmake",
+      "dependencies": [
+        "micro-os-plus.iii.architecture.cortexm"
+      ],
+      "implementedInterfaces": [
+        "micro-os-plus.platform"
+      ]
+    }
+  ]
+}

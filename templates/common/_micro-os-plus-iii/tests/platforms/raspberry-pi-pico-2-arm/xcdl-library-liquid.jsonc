@@ -1,0 +1,38 @@
+{
+  // DO NOT EDIT! Automatically generated from template file:
+  // {{fromFilePath}}
+  "$schema": "https://xpack.github.io/xcdl/schemas/xcdl-2.0.0.json",
+  "minimumXcdlRequired": "2.0.0",
+  "license": "MIT",
+  "copyright": "Copyright (c) {{currentYear}} Liviu Ionescu. All rights reserved.",
+  "description": "The Raspberry Pi Pico 2 Arm platform components",
+  "cdlComponents": [
+    {
+      "id": "micro-os-plus.iii.platform.raspberry-pi-pico-2-arm",
+      "display": "µOS++ IIIe Raspberry Pi Pico 2 Arm platform",
+      "description": "The Raspberry Pi Pico 2 Arm platform definitions",
+      "publicIncludeFolders": [
+        "include"
+      ],
+      "publicDefines": [
+        "MICRO_OS_PLUS_PLATFORM_RASPBERRY_PI_PICO_2_ARM",
+        // Select the device in `cmsis_device.h`.
+        "MICRO_OS_PLUS_DEVICE_RASPBERRYPI_RP2350_ARM",
+        // The variant of the RP2350 used by this board, tested by the headers of
+        // the Pico SDK; defined by `boards/pico2.h` in the builds of the SDK.
+        "PICO_RP2350A=1"
+      ],
+      "sourceFiles": [
+        "src/hooks.cpp",
+        "src/led-green.cpp"
+      ],
+      "$comment": "The device also brings the architecture",
+      "dependencies": [
+        "micro-os-plus.iii.device.raspberrypi-rp2350-arm"
+      ],
+      "implementedInterfaces": [
+        "micro-os-plus.platform"
+      ]
+    }
+  ]
+}

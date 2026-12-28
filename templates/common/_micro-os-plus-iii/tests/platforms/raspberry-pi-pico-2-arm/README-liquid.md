@@ -39,17 +39,29 @@ running the [Picoprobe](https://github.com/raspberrypi/picoprobe) firmware.
 
 ## CMake library
 
-The platform is the CMake interface library `micro-os-plus::platform`
-(target `micro-os-plus-platform-interface`), defined in `CMakeLists.txt`.
+The platform is the CMake interface library
+`micro-os-plus::iii-platform-raspberry-pi-pico-2-arm`, defined in
+`CMakeLists.txt`, which is generated from `xcdl-library.jsonc` by the
+`xcdl-export` action; the tests link it by its generic name,
+`micro-os-plus::platform`, defined in `cmake/libraries-aliases.cmake`.
 Its sources are compiled with each test, not archived in a static library,
 since some of them override weak definitions (the startup hooks and the
 exception handlers), which the linker does not take from a library.
 
-It defines the `MICRO_OS_PLUS_PLATFORM_RASPBERRY_PI_PICO_2_ARM` macro, and
-links:
+It defines the following macros:
 
-- `micro-os-plus::iii-architecture-cortexm`, the Cortex-M port
-- `micro-os-plus::iii-device-raspberrypi-rp2350-arm`, the device
+- `MICRO_OS_PLUS_PLATFORM_RASPBERRY_PI_PICO_2_ARM`, which identifies the platform
+- `MICRO_OS_PLUS_DEVICE_RASPBERRYPI_RP2350_ARM`, which selects the device in
+  `<cmsis_device.h>`
+- `PICO_RP2350A=1`, the variant of the RP2350 used by this board, tested by the
+  headers of the Pico SDK
+
+It links `micro-os-plus::iii-device-raspberrypi-rp2350-arm`, the device,
+which also brings `micro-os-plus::iii-architecture-cortexm`, the Cortex-M
+port.
+
+The compiler and linker options of the tests, including the linker scripts,
+are set in `cmake/common-options-library.cmake`.
 
 ## Include folders
 
@@ -88,8 +100,8 @@ The memory map is in `linker-scripts/mem.ld`; the sections are in
 
 The tests are run by CTest, with `add_openocd_test()`
 (`cmake/common-functions.cmake`); the arguments are in
-`cmake/artefacts.cmake`. To run a test manually, program it and run it with
-semihosting:
+`cmake/artefacts.cmake`. To run a test manually, from the `tests` folder,
+program it and run it with semihosting:
 
 ```sh
 openocd \

@@ -32,19 +32,26 @@ semihosting.
 
 ## CMake library
 
-The platform is the CMake interface library `micro-os-plus::platform`
-(target `micro-os-plus-platform-interface`), defined in `CMakeLists.txt`.
+The platform is the CMake interface library
+`micro-os-plus::iii-platform-raspberry-pi-pico-sdk`, defined in
+`CMakeLists.txt`, which is generated from `xcdl-library.jsonc` by the
+`xcdl-export` action; the tests link it by its generic name,
+`micro-os-plus::platform`, defined in `cmake/libraries-aliases.cmake`.
 Its sources are compiled with each test, not archived in a static library,
 since some of them override weak definitions (the startup hooks and the
 exception handlers), which the linker does not take from a library.
 
-It defines the `MICRO_OS_PLUS_PLATFORM_RASPBERRY_PI_PICO_SDK` macro, and
-links:
+It defines the `MICRO_OS_PLUS_PLATFORM_RASPBERRY_PI_PICO_SDK` macro, and the
+`PICO_RUNTIME_SKIP_INIT_*` macros of the SDK hardware initialisers called
+explicitly from `src/hooks.cpp`.
 
-- `micro-os-plus::iii-architecture-cortexm`, the Cortex-M port
-- the Pico SDK libraries (`pico_standard_link`, `pico_crt0`,
-  `pico_platform`, `pico_runtime_init`, `hardware_clocks`, `hardware_gpio`,
-  `hardware_uart`, and `cmsis_core`)
+It links `micro-os-plus::iii-architecture-cortexm`, the Cortex-M port. The Pico
+SDK libraries (`pico_standard_link`, `pico_crt0`, `pico_platform`,
+`pico_runtime_init`, `hardware_clocks`, `hardware_gpio`, `hardware_uart`, and
+`cmsis_core`) are linked to the tests by `cmake/dependencies-libraries.cmake`.
+
+The compiler and linker options of the tests, including the linker scripts,
+are set in `cmake/common-options-library.cmake`.
 
 ## Include folders
 
@@ -83,8 +90,8 @@ initialises it), in `cmake/dependencies-folders.cmake`; its settings
   (`pico_standard_link`), the vectors and the reset handler (`pico_crt0`),
   the platform code and the runtime initialisers (`pico_platform`,
   `pico_runtime_init`), the drivers (`hardware_clocks`, `hardware_gpio`,
-  `hardware_uart`),
-  and the CMSIS headers and `SystemCoreClock` (`cmsis_core`).
+  `hardware_uart`), and the CMSIS headers and `SystemCoreClock`
+  (`cmsis_core`). They are linked by `cmake/dependencies-libraries.cmake`.
 - **`pico_stdlib` and `pico_runtime` must not be linked.** They bring
   `pico_clib_interface`, `pico_stdio`, `pico_printf`, and `pico_malloc`,
   which redefine, or `--wrap`, the newlib system calls, `exit()`,
@@ -101,7 +108,8 @@ initialises it), in `cmake/dependencies-folders.cmake`; its settings
   `isr_*` entries to the CMSIS names (`cmsis/rename_exceptions.h`, included
   by the configuration header that the SDK generates,
   `pico/config_autogen.h`).
-- **The compiler warnings** are relaxed only for the C and assembly sources
+- **The compiler warnings** are relaxed in
+  `cmake/common-options-library.cmake`, only for the C and assembly sources
   (`-Wno-undef`, `-Wno-c++-compat`, `-Wno-missing-prototypes`,
   `-Wno-missing-declarations`, `-Wno-nested-externs`,
   `-Wno-bad-function-cast`, `-Wno-padded`, and `-Wno-arith-conversion`),
@@ -124,7 +132,7 @@ The startup sequence is:
    initialisers, in the SDK order: the early resets, the USB power down, the
    clocks (125 MHz), and the post-clock resets. They are excluded from
    `__preinit_array` (by the `PICO_RUNTIME_SKIP_INIT_*` definitions of
-   `CMakeLists.txt`), so they run only once. It then updates
+   `xcdl-library.jsonc`), so they run only once. It then updates
    `SystemCoreClock`, and turns the LED on.
 5. `_start()` initialises the trace output and the free store, then runs
    `__preinit_array`, where the SDK libraries register their other runtime
@@ -151,8 +159,8 @@ The memory map and the sections are those of the SDK (`memmap_default.ld`);
 
 The tests are run by CTest, with `add_openocd_test()`
 (`cmake/common-functions.cmake`); the arguments are in
-`cmake/artefacts.cmake`. To run a test manually, program it and run it with
-semihosting:
+`cmake/artefacts.cmake`. To run a test manually, from the `tests` folder,
+program it and run it with semihosting:
 
 ```sh
 openocd \

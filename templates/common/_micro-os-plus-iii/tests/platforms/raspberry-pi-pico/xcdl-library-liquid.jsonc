@@ -1,0 +1,35 @@
+{
+  // DO NOT EDIT! Automatically generated from template file:
+  // {{fromFilePath}}
+  "$schema": "https://xpack.github.io/xcdl/schemas/xcdl-2.0.0.json",
+  "minimumXcdlRequired": "2.0.0",
+  "license": "MIT",
+  "copyright": "Copyright (c) {{currentYear}} Liviu Ionescu. All rights reserved.",
+  "description": "The Raspberry Pi Pico platform components",
+  "cdlComponents": [
+    {
+      "id": "micro-os-plus.iii.platform.raspberry-pi-pico",
+      "display": "µOS++ IIIe Raspberry Pi Pico platform",
+      "description": "The Raspberry Pi Pico platform definitions",
+      "publicIncludeFolders": [
+        "include"
+      ],
+      "publicDefines": [
+        "MICRO_OS_PLUS_PLATFORM_RASPBERRY_PI_PICO",
+        // Select the device in `cmsis_device.h`.
+        "MICRO_OS_PLUS_DEVICE_RASPBERRYPI_RP2040"
+      ],
+      "sourceFiles": [
+        "src/hooks.cpp",
+        "src/led-green.cpp"
+      ],
+      "$comment": "The device also brings the architecture",
+      "dependencies": [
+        "micro-os-plus.iii.device.raspberrypi-rp2040"
+      ],
+      "implementedInterfaces": [
+        "micro-os-plus.platform"
+      ]
+    }
+  ]
+}
