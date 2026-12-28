@@ -43,8 +43,9 @@ macro, and links:
 
 The folders passed to the compiler are:
 
-- `include`, with `<cmsis-plus/platform.h>` and
-  `<nucleo-h745zi-cm7-cubemx-startup/led-green.h>`
+- `include`, with `<cmsis-plus/platform.h>`,
+  `<nucleo-h745zi-cm7-cubemx-startup/led-green.h>`, `<test-tiny-usart.h>`, and
+  `<nucleo-h745zi-cm7-cubemx-startup/tiny-usart.h>`
 - `device-stm32h745zi/include` (via the device library), with
   `<cmsis_device.h>`
 
@@ -122,6 +123,45 @@ early semihosting call may halt the core while OpenOCD is still in the reset
 procedure, and remain unserviced. Between consecutive tests, CTest waits for
 the USB connection of the probe to settle
 (`XPACK_OPENOCD_USB_SETTLE_DELAY_SECONDS`, 2 seconds by default).
+
+## USART test
+
+The `tiny-usart` test (`tiny-usart-test`) is enabled by default, since it needs
+no wiring; to disable it, configure the build with
+`-D XPACK_ENABLE_TINY_USART_TEST=OFF`.
+
+The test sends a few lines of text through `USART3` at 115200 baud (8 data
+bits, no parity, one stop bit), with the minimal `platform::tiny_usart` driver
+(`open()`, `write()`, and `close()`, by polling, on the COM port functions of
+the board support package, enabled in the STM32CubeMX project). The transmitter
+is PD8, which the board routes to the virtual COM port of the on-board ST-LINK,
+so no wiring is needed, only the USB cable used to program the board. If the
+solder bridges between the USART and the ST-LINK were opened, the connection is
+lost.
+
+There is only one virtual COM port, shared by the two cores; the driver does
+not arbitrate the access, so only one core may use it at a time.
+
+The test does not check the characters sent; to see them, connect a terminal
+program to the virtual COM port before running the test.
+
+On macOS, the port is a `/dev/cu.usbmodem*` device (use the `cu.` form, not
+the `tty.` one). To find it:
+
+```sh
+ls /dev/cu.usbmodem*
+```
+
+A graphical terminal program, such as
+[CoolTerm](https://freeware.the-meiers.org/), can be used. In its Options
+dialogue, select the `cu.usbmodem*` port, 115200 baud, 8 data bits, no
+parity, one stop bit, and no flow control, then click Connect before running
+the test.
+
+Only one program can use the port at a time; click Disconnect (or quit the
+program) when finished, otherwise the next program may find the port busy.
+
+The driver uses no interrupts, no DMA, and no buffers, and cannot receive.
 
 ## SVD
 

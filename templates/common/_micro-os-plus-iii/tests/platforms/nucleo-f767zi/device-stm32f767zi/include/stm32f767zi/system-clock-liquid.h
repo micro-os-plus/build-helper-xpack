@@ -46,8 +46,8 @@ namespace device
    * PH0/OSC_IN of the Nucleo-F767ZI is fed the MCO output of the ST-LINK,
    * at 8 MHz, so HSE is used in bypass mode, not as a resonator. HSE is
    * preferred to HSI, which is accurate only to about 1% over temperature.
-   * The clock tree is that intended by the CubeMX code of the
-   * `nucleo-f767zi-cubemx` platforms, which assumes a 16 MHz HSE.
+   * The clock tree is that of the CubeMX code of the `nucleo-f767zi-cubemx`
+   * platforms.
    *
    * It is implemented directly on the CMSIS `RCC`, `FLASH`, and `PWR`
    * register structures of `<cmsis_device.h>`; no HAL function is called.

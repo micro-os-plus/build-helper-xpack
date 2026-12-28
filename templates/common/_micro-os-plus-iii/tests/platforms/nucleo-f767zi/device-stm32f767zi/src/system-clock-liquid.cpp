@@ -49,9 +49,8 @@ namespace device
    *
    * @details
    * PH0/OSC_IN of the Nucleo-F767ZI is fed the MCO output of the ST-LINK,
-   * at 8 MHz (measured; the 16 MHz `RCC.HSE_VALUE` in the
-   * `stm32cubemx.ioc` of the device package is wrong), so HSE is used in
-   * bypass mode, not as a resonator.
+   * at 8 MHz (`RCC.HSE_VALUE` in the `stm32cubemx.ioc` of the device
+   * package), so HSE is used in bypass mode, not as a resonator.
    */
   static constexpr std::uint32_t hse_hz = 8'000'000;
 
