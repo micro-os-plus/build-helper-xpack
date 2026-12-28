@@ -22,10 +22,8 @@ message (
 
 # -----------------------------------------------------------------------------
 
-# Used by the platform library (`CMakeLists.txt`), to select the device and
-# the linker scripts of `@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm`.
-set (xpack_device_compile_definition "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M0")
-
+# Used by `cmake/common-options-library.cmake`, to select the linker scripts of
+# `@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm`.
 set (
   xpack_device_linker_scripts_folder
   "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm/linker-scripts"
