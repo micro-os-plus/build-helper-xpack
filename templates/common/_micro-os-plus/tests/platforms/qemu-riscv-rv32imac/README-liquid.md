@@ -43,10 +43,10 @@ The applications are built for the following memory ranges:
 
 ## QEMU invocation
 
-To run tests, pass the ELF file and the arguments:
+To run tests, from the `tests` folder, pass the ELF file and the arguments:
 
 ```sh
-qemu-system-riscv32 --machine virt -smp 1 -bios none --nographic -d unimp,guest_errors --kernel "unit-test.elf" --semihosting-config enable=on,target=native,arg=unit-test,arg=--reporter,arg=human
+qemu-system-riscv32 --machine virt -smp 1 -bios none --nographic -d unimp,guest_errors --kernel "build/<configuration>/unit-test.elf" --semihosting-config enable=on,target=native,arg=unit-test,arg=--reporter,arg=human
 ```
 
 For debug sessions start QEMU in GDB server mode by passing both `-s -S`:

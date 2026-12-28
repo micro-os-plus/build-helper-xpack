@@ -163,7 +163,7 @@ openocd \
       -f interface/cmsis-dap.cfg \
       -c "adapter speed 5000" \
       -f target/rp2040.cfg \
-      -c "program unit-cpp-api-test.elf verify" \
+      -c "program build/<configuration>/unit-cpp-api-test.elf verify" \
       -c "arm semihosting enable" \
       -c "arm semihosting_cmdline unit-cpp-api-test" \
       -c "reset halt" \

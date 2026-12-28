@@ -54,9 +54,9 @@ linker, with `-Wl,-rpath` and `-L`.
 ## Running the tests
 
 The tests are run by CTest, as native processes, with the arguments in
-`cmake/artefacts.cmake`. To run a test manually, invoke it from the build
-folder (`build/<configuration>`):
+`cmake/artefacts.cmake`. To run a test manually, invoke it from the `tests`
+folder:
 
 ```sh
-./unit-cpp-api-test
+build/<configuration>/unit-cpp-api-test
 ```

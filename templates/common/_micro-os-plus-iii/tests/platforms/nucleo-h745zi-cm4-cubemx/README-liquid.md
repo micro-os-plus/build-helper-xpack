@@ -132,7 +132,7 @@ openocd \
       -c "set DUAL_BANK 1" \
       -c "set DUAL_CORE 1" \
       -f target/stm32h7x.cfg \
-      -c "program unit-cpp-api-test.elf verify" \
+      -c "program build/<configuration>/unit-cpp-api-test.elf verify" \
       -c "targets stm32h7x.cpu0" \
       -c "halt" \
       -c "targets stm32h7x.cpu1" \

@@ -69,18 +69,18 @@ are in `linker-scripts/sections-flash.ld`, both in the device package.
 
 The tests are run by CTest, with `add_qemu_test()`
 (`cmake/common-functions.cmake`); the arguments are in
-`cmake/artefacts.cmake`. To run a test manually, pass the ELF file and the
-arguments:
+`cmake/artefacts.cmake`. To run a test manually, from the `tests` folder, pass
+the ELF file and the arguments:
 
 ```sh
-qemu-system-arm --machine mps2-an500 --cpu cortex-m7 --kernel unit-cpp-api-test.elf --nographic -d unimp,guest_errors --semihosting-config enable=on,target=native,arg=unit-cpp-api-test -D unit-cpp-api-test-qemu.log
+qemu-system-arm --machine mps2-an500 --cpu cortex-m7 --kernel build/<configuration>/unit-cpp-api-test.elf --nographic -d unimp,guest_errors --semihosting-config enable=on,target=native,arg=unit-cpp-api-test -D build/<configuration>/unit-cpp-api-test-qemu.log
 ```
 
 For a debug session, start QEMU as a GDB server, halted, by passing both
 `-s` and `-S`:
 
 ```sh
-qemu-system-arm --machine mps2-an500 --cpu cortex-m7 --kernel unit-cpp-api-test.elf --nographic -d unimp,guest_errors --semihosting-config enable=on,target=native,arg=unit-cpp-api-test -s -S
+qemu-system-arm --machine mps2-an500 --cpu cortex-m7 --kernel build/<configuration>/unit-cpp-api-test.elf --nographic -d unimp,guest_errors --semihosting-config enable=on,target=native,arg=unit-cpp-api-test -s -S
 ```
 
 ## Blinky test
