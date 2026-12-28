@@ -1,0 +1,33 @@
+{
+  // DO NOT EDIT! Automatically generated from template file:
+  // {{fromFilePath}}
+  "$schema": "https://xpack.github.io/xcdl/schemas/xcdl-2.0.0.json",
+  "minimumXcdlRequired": "2.0.0",
+  "license": "MIT",
+  "copyright": "Copyright (c) {{currentYear}} Liviu Ionescu. All rights reserved.",
+  "description": "The NUCLEO-H533RE platform components",
+  "cdlComponents": [
+    {
+      "id": "micro-os-plus.iii.platform.nucleo-h533re",
+      "display": "µOS++ IIIe NUCLEO-H533RE platform",
+      "description": "The NUCLEO-H533RE platform definitions",
+      "publicIncludeFolders": [
+        "include"
+      ],
+      "publicDefines": [
+        "MICRO_OS_PLUS_PLATFORM_NUCLEO_H533RE"
+      ],
+      "sourceFiles": [
+        "src/hooks.cpp",
+        "src/led-green.cpp"
+      ],
+      "$comment": "The device also brings the architecture",
+      "dependencies": [
+        "micro-os-plus.iii.device.stm32h533re"
+      ],
+      "implementedInterfaces": [
+        "micro-os-plus.platform"
+      ]
+    }
+  ]
+}

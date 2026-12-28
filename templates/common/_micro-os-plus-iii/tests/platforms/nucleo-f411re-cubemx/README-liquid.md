@@ -15,8 +15,8 @@ code, see `nucleo-f411re`.
 
 The device definitions (`<cmsis_device.h>`, the interrupt vectors, the
 system timer handler, and the linker scripts) are in the
-`device-stm32f411re` folder (CMake target
-`micro-os-plus::device-stm32f411re`).
+`devices/stm32f411re-cubemx` folder of the tests (CMake target
+`micro-os-plus::iii-device-stm32f411re-cubemx`).
 
 The code is compiled for the FPU of the Cortex-M4 (`-mcpu=cortex-m4` and
 `-mfloat-abi=hard`).
@@ -29,17 +29,22 @@ The code is compiled for the FPU of the Cortex-M4 (`-mcpu=cortex-m4` and
 
 ## CMake library
 
-The platform is the CMake interface library `micro-os-plus::platform`
-(target `micro-os-plus-platform-interface`), defined in `CMakeLists.txt`.
+The platform is the CMake interface library
+`micro-os-plus::iii-platform-nucleo-f411re-cubemx`, defined in
+`CMakeLists.txt`, which is generated from `xcdl-library.jsonc` by the
+`xcdl-export` action; the tests link it by its generic name,
+`micro-os-plus::platform`, defined in `cmake/libraries-aliases.cmake`.
 Its sources are compiled with each test, not archived in a static library,
 since some of them override weak definitions (the startup hooks and the
 exception handlers), which the linker does not take from a library.
 
-It defines the `MICRO_OS_PLUS_PLATFORM_NUCLEO_F411RE_CUBEMX` macro, and
-links:
+It defines the `MICRO_OS_PLUS_PLATFORM_NUCLEO_F411RE_CUBEMX` macro.
 
-- `micro-os-plus::iii-architecture-cortexm`, the Cortex-M port
-- `micro-os-plus::device-stm32f411re`, the device
+It links `micro-os-plus::iii-device-stm32f411re-cubemx`, the device, which
+also brings `micro-os-plus::iii-architecture-cortexm`, the Cortex-M port.
+
+The compiler and linker options of the tests, including the linker scripts,
+are set in `cmake/common-options-library.cmake`.
 
 ## Include folders
 
@@ -48,7 +53,7 @@ The folders passed to the compiler are:
 - `include`, with `<cmsis-plus/platform.h>`,
   `<nucleo-f411re-cubemx/led-green.h>`, `<test-tiny-usart.h>`, and
   `<nucleo-f411re-cubemx/tiny-usart.h>`
-- `device-stm32f411re/include` (via the device library), with
+- `devices/stm32f411re-cubemx/include` (via the device library), with
   `<cmsis_device.h>`
 
 ## Source files
@@ -60,7 +65,8 @@ The folders passed to the compiler are:
 - `src/led-green.cpp` - the `platform::led_green` driver of the green LED of
   the board (LD2, PA5), implemented on the HAL functions (`HAL_GPIO_*()`).
 
-The sources of the device are described in `device-stm32f411re/README.md`.
+The sources of the device are described in
+`devices/stm32f411re-cubemx/README.md`.
 
 The HAL requires a 1 kHz system timer; the `SysTick_Handler()` of the device
 calls both `os_systick_handler()` and `HAL_IncTick()`.
@@ -69,9 +75,9 @@ calls both `os_systick_handler()` and `HAL_IncTick()`.
 
 The startup code and the vectors are those of µOS++: `Reset_Handler()` and
 `_start()` of the Cortex-M port and of the RTOS, and the vectors of
-`device-stm32f411re/src/vectors-stm32f411xe.c`. The CubeMX code is called
-later, from `os_startup_initialize_hardware()`, as a hardware initialisation
-function.
+`devices/stm32f411re-cubemx/src/vectors-stm32f411xe.c`. The CubeMX code is
+called later, from `os_startup_initialize_hardware()`, as a hardware
+initialisation function.
 
 ## Memory range
 
@@ -84,15 +90,16 @@ The tests are built for the following memory range:
 The main stack (3 KB) is at the top of `RAM`; the free store is between the
 end of the static data and the main stack.
 
-The memory map is in `device-stm32f411re/linker-scripts/mem.ld`; the
-sections are in `device-stm32f411re/linker-scripts/sections-flash.ld`.
+The memory map is in `devices/stm32f411re-cubemx/linker-scripts/mem.ld`;
+the sections are in
+`devices/stm32f411re-cubemx/linker-scripts/sections-flash.ld`.
 
 ## OpenOCD invocation
 
 The tests are run by CTest, with `add_openocd_test()`
 (`cmake/common-functions.cmake`); the arguments are in
-`cmake/artefacts.cmake`. To run a test manually, program it and run it with
-semihosting:
+`cmake/artefacts.cmake`. To run a test manually, from the `tests` folder,
+program it and run it with semihosting:
 
 ```sh
 openocd \

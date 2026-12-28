@@ -1,0 +1,33 @@
+{
+  // DO NOT EDIT! Automatically generated from template file:
+  // {{fromFilePath}}
+  "$schema": "https://xpack.github.io/xcdl/schemas/xcdl-2.0.0.json",
+  "minimumXcdlRequired": "2.0.0",
+  "license": "MIT",
+  "copyright": "Copyright (c) {{currentYear}} Liviu Ionescu. All rights reserved.",
+  "description": "The NUCLEO-F411RE platform components with the STM32CubeMX code",
+  "cdlComponents": [
+    {
+      "id": "micro-os-plus.iii.platform.nucleo-f411re-cubemx",
+      "display": "µOS++ IIIe NUCLEO-F411RE platform with the STM32CubeMX code",
+      "description": "The NUCLEO-F411RE platform definitions with the STM32CubeMX code",
+      "publicIncludeFolders": [
+        "include"
+      ],
+      "publicDefines": [
+        "MICRO_OS_PLUS_PLATFORM_NUCLEO_F411RE_CUBEMX"
+      ],
+      "sourceFiles": [
+        "src/hooks.cpp",
+        "src/led-green.cpp"
+      ],
+      "$comment": "The device also brings the architecture",
+      "dependencies": [
+        "micro-os-plus.iii.device.stm32f411re-cubemx"
+      ],
+      "implementedInterfaces": [
+        "micro-os-plus.platform"
+      ]
+    }
+  ]
+}

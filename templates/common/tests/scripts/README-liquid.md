@@ -136,11 +136,12 @@ paths relative to the `tests` folder, for example:
 ]
 ```
 {% if isMicroOsPlusIII %}
-In the µOS++ IIIe projects, the vector files of the platforms are
-generated from the `build-helper` templates, so the destinations are the
-templates (the `-liquid.c` files in the `build-helper` package, linked
-in `node_modules`); run `npm run generate-tests-commons` afterwards, to
-update the files in `platforms`.
+In the µOS++ IIIe projects, the vector files of the platforms and of the
+devices are generated from the `build-helper` templates, so the
+destinations are the templates (the `-liquid.c` files in the
+`build-helper` package, linked in `node_modules`); run
+`npm run generate-tests-commons` afterwards, to update the files in
+`platforms` and in `devices`.
 {% endif %}
 ## `get-libraries-paths.mjs`
 

@@ -1,0 +1,33 @@
+{
+  // DO NOT EDIT! Automatically generated from template file:
+  // {{fromFilePath}}
+  "$schema": "https://xpack.github.io/xcdl/schemas/xcdl-2.0.0.json",
+  "minimumXcdlRequired": "2.0.0",
+  "license": "MIT",
+  "copyright": "Copyright (c) {{currentYear}} Liviu Ionescu. All rights reserved.",
+  "description": "The NUCLEO-F767ZI platform components with the STM32CubeMX code",
+  "cdlComponents": [
+    {
+      "id": "micro-os-plus.iii.platform.nucleo-f767zi-cubemx",
+      "display": "µOS++ IIIe NUCLEO-F767ZI platform with the STM32CubeMX code",
+      "description": "The NUCLEO-F767ZI platform definitions with the STM32CubeMX code",
+      "publicIncludeFolders": [
+        "include"
+      ],
+      "publicDefines": [
+        "MICRO_OS_PLUS_PLATFORM_NUCLEO_F767ZI_CUBEMX"
+      ],
+      "sourceFiles": [
+        "src/hooks.cpp",
+        "src/led-green.cpp"
+      ],
+      "$comment": "The device also brings the architecture",
+      "dependencies": [
+        "micro-os-plus.iii.device.stm32f767zi-cubemx"
+      ],
+      "implementedInterfaces": [
+        "micro-os-plus.platform"
+      ]
+    }
+  ]
+}

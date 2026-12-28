@@ -47,6 +47,9 @@ set (
   # CubeMX-generated code are not built.
   "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-os-plus-iii-architecture-cortexm"
   "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/device-stm32h533ret6-cubemx"
+  #
+  # The device, defined in the tests.
+  "${CMAKE_SOURCE_DIR}/devices/stm32h533re"
 )
 
 # -----------------------------------------------------------------------------

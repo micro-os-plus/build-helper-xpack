@@ -8,8 +8,9 @@ NUCLEO-F411RE board (STM32F411RET6), without the STM32CubeMX generated code,
 the HAL, or the BSP.
 
 The device definitions (the interrupt vectors, the system clock,
-`<cmsis_device.h>`, and the linker scripts) are in the `device-stm32f411re`
-folder (CMake target `micro-os-plus::device-stm32f411re`); from the
+`<cmsis_device.h>`, and the linker scripts) are in the `devices/stm32f411re`
+folder of the tests (CMake target
+`micro-os-plus::iii-device-stm32f411re`); from the
 `@micro-os-plus/device-stm32f411ret6-cubemx` package only the CMSIS headers
 are used, via the `micro-os-plus::device-stm32f411ret6-cubemx-cmsis` library.
 
@@ -27,16 +28,22 @@ The code is compiled for the FPU of the Cortex-M4 (`-mcpu=cortex-m4` and
 
 ## CMake library
 
-The platform is the CMake interface library `micro-os-plus::platform`
-(target `micro-os-plus-platform-interface`), defined in `CMakeLists.txt`.
+The platform is the CMake interface library
+`micro-os-plus::iii-platform-nucleo-f411re`, defined in
+`CMakeLists.txt`, which is generated from `xcdl-library.jsonc` by the
+`xcdl-export` action; the tests link it by its generic name,
+`micro-os-plus::platform`, defined in `cmake/libraries-aliases.cmake`.
 Its sources are compiled with each test, not archived in a static library,
 since some of them override weak definitions (the startup hooks and the
 exception handlers), which the linker does not take from a library.
 
-It defines the `MICRO_OS_PLUS_PLATFORM_NUCLEO_F411RE` macro, and links:
+It defines the `MICRO_OS_PLUS_PLATFORM_NUCLEO_F411RE` macro.
 
-- `micro-os-plus::iii-architecture-cortexm`, the Cortex-M port
-- `micro-os-plus::device-stm32f411re`, the device
+It links `micro-os-plus::iii-device-stm32f411re`, the device, which
+also brings `micro-os-plus::iii-architecture-cortexm`, the Cortex-M port.
+
+The compiler and linker options of the tests, including the linker scripts,
+are set in `cmake/common-options-library.cmake`.
 
 ## Include folders
 
@@ -45,7 +52,7 @@ The folders passed to the compiler are:
 - `include`, with `<cmsis-plus/platform.h>`,
   `<nucleo-f411re/led-green.h>`, `<test-tiny-usart.h>`, and
   `<nucleo-f411re/tiny-usart.h>`
-- `device-stm32f411re/include` (via the device library), with
+- `devices/stm32f411re/include` (via the device library), with
   `<cmsis_device.h>` and `<stm32f411re/system-clock.h>`
 
 The `include` folder also has the headers used by the blinky and the
@@ -62,7 +69,8 @@ instrumentation tests (`blink-led.h`, `SEGGER_RTT_Conf.h`, and
 - `src/led-green.cpp` - the `platform::led_green` driver of the green LED of
   the board (LD2, PA5), implemented directly on the CMSIS registers.
 
-The sources of the device are described in `device-stm32f411re/README.md`.
+The sources of the device are described in
+`devices/stm32f411re/README.md`.
 
 ## Memory range
 
@@ -75,15 +83,16 @@ The tests are built for the following memory range:
 The main stack (3 KB) is at the top of `RAM`; the free store is between the
 end of the static data and the main stack.
 
-The memory map is in `device-stm32f411re/linker-scripts/mem.ld`; the
-sections are in `device-stm32f411re/linker-scripts/sections-flash.ld`.
+The memory map is in `devices/stm32f411re/linker-scripts/mem.ld`;
+the sections are in
+`devices/stm32f411re/linker-scripts/sections-flash.ld`.
 
 ## OpenOCD invocation
 
 The tests are run by CTest, with `add_openocd_test()`
 (`cmake/common-functions.cmake`); the arguments are in
-`cmake/artefacts.cmake`. To run a test manually, program it and run it with
-semihosting:
+`cmake/artefacts.cmake`. To run a test manually, from the `tests` folder,
+program it and run it with semihosting:
 
 ```sh
 openocd \

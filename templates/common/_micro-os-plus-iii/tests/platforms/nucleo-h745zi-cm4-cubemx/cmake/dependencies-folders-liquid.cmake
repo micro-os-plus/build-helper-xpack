@@ -44,6 +44,9 @@ set (
   # Platform specific dependencies.
   "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-os-plus-iii-architecture-cortexm"
   "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/device-stm32h745zit6-cubemx"
+  #
+  # The device, defined in the tests.
+  "${CMAKE_SOURCE_DIR}/devices/stm32h745zi-cm4-cubemx"
 )
 
 # -----------------------------------------------------------------------------

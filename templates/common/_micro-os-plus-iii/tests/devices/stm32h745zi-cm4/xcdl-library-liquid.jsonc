@@ -1,0 +1,37 @@
+{
+  // DO NOT EDIT! Automatically generated from template file:
+  // {{fromFilePath}}
+  "$schema": "https://xpack.github.io/xcdl/schemas/xcdl-2.0.0.json",
+  "minimumXcdlRequired": "2.0.0",
+  "license": "MIT",
+  "copyright": "Copyright (c) {{currentYear}} Liviu Ionescu. All rights reserved.",
+  "description": "The STM32H745ZI Cortex-M4 device components",
+  "cdlComponents": [
+    {
+      "id": "micro-os-plus.iii.device.stm32h745zi-cm4",
+      "display": "µOS++ IIIe STM32H745ZI Cortex-M4 device",
+      "description": "The STM32H745ZI Cortex-M4 device definitions",
+      "publicIncludeFolders": [
+        "include"
+      ],
+      "publicDefines": [
+        "MICRO_OS_PLUS_DEVICE_STM32H745ZI"
+      ],
+      "sourceFiles": [
+        "src/exception-handlers.cpp",
+        "src/system-clock.cpp",
+        "src/system-stm32h745xx.cpp",
+        "src/vectors-stm32h745xx.c"
+      ],
+      // Only the CMSIS headers of the STM32CubeMX package are used, not its HAL
+      // and its generated code.
+      "dependencies": [
+        "micro-os-plus.iii.architecture.cortexm",
+        "micro-os-plus.device.stm32h745zit6-cubemx.cm4.cmsis"
+      ],
+      "implementedInterfaces": [
+        "micro-os-plus.device"
+      ]
+    }
+  ]
+}

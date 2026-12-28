@@ -211,43 +211,43 @@
         "Template, define configs-platforms-vectors, with the vectors files generated from the CMSIS startup files; the paths are relative to the tests folder",
         {
           "source": "xpacks/@micro-os-plus/device-stm32f411ret6-cubemx/stm32cubemx/startup_stm32f411xe.s",
-          "destination": "{{ vectorsPrefix }}platforms/nucleo-f411re/device-stm32f411re/src/vectors-stm32f411xe{{ vectorsSuffix }}.c"
+          "destination": "{{ vectorsPrefix }}{% if isMicroOsPlusIII %}devices/stm32f411re/src/{% else %}platforms/nucleo-f411re/device-stm32f411re/src/{% endif %}vectors-stm32f411xe{{ vectorsSuffix }}.c"
         },
         {
           "source": "xpacks/@micro-os-plus/device-stm32f411ret6-cubemx/stm32cubemx/startup_stm32f411xe.s",
-          "destination": "{{ vectorsPrefix }}platforms/nucleo-f411re-cubemx/device-stm32f411re/src/vectors-stm32f411xe{{ vectorsSuffix }}.c"
+          "destination": "{{ vectorsPrefix }}{% if isMicroOsPlusIII %}devices/stm32f411re-cubemx/src/{% else %}platforms/nucleo-f411re-cubemx/device-stm32f411re/src/{% endif %}vectors-stm32f411xe{{ vectorsSuffix }}.c"
         },
         {
           "source": "xpacks/@micro-os-plus/device-stm32f767zit6-cubemx/stm32cubemx/startup_stm32f767xx.s",
-          "destination": "{{ vectorsPrefix }}platforms/nucleo-f767zi/device-stm32f767zi/src/vectors-stm32f767xx{{ vectorsSuffix }}.c"
+          "destination": "{{ vectorsPrefix }}{% if isMicroOsPlusIII %}devices/stm32f767zi/src/{% else %}platforms/nucleo-f767zi/device-stm32f767zi/src/{% endif %}vectors-stm32f767xx{{ vectorsSuffix }}.c"
         },
         {
           "source": "xpacks/@micro-os-plus/device-stm32f767zit6-cubemx/stm32cubemx/startup_stm32f767xx.s",
-          "destination": "{{ vectorsPrefix }}platforms/nucleo-f767zi-cubemx/device-stm32f767zi/src/vectors-stm32f767xx{{ vectorsSuffix }}.c"
+          "destination": "{{ vectorsPrefix }}{% if isMicroOsPlusIII %}devices/stm32f767zi-cubemx/src/{% else %}platforms/nucleo-f767zi-cubemx/device-stm32f767zi/src/{% endif %}vectors-stm32f767xx{{ vectorsSuffix }}.c"
         },
         {
           "source": "xpacks/@micro-os-plus/device-stm32h533ret6-cubemx/stm32cubemx/startup_stm32h533xx.s",
-          "destination": "{{ vectorsPrefix }}platforms/nucleo-h533re/device-stm32h533re/src/vectors-stm32h533xx{{ vectorsSuffix }}.c"
+          "destination": "{{ vectorsPrefix }}{% if isMicroOsPlusIII %}devices/stm32h533re/src/{% else %}platforms/nucleo-h533re/device-stm32h533re/src/{% endif %}vectors-stm32h533xx{{ vectorsSuffix }}.c"
         },
         {
           "source": "xpacks/@micro-os-plus/device-stm32h533ret6-cubemx/stm32cubemx/startup_stm32h533xx.s",
-          "destination": "{{ vectorsPrefix }}platforms/nucleo-h533re-cubemx/device-stm32h533re/src/vectors-stm32h533xx{{ vectorsSuffix }}.c"
+          "destination": "{{ vectorsPrefix }}{% if isMicroOsPlusIII %}devices/stm32h533re-cubemx/src/{% else %}platforms/nucleo-h533re-cubemx/device-stm32h533re/src/{% endif %}vectors-stm32h533xx{{ vectorsSuffix }}.c"
         },
         {
           "source": "xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM4/Core/Startup/startup_stm32h745xx_CM4.s",
-          "destination": "{{ vectorsPrefix }}platforms/nucleo-h745zi-cm4/device-stm32h745zi/src/vectors-stm32h745xx{{ vectorsSuffix }}.c"
+          "destination": "{{ vectorsPrefix }}{% if isMicroOsPlusIII %}devices/stm32h745zi-cm4/src/{% else %}platforms/nucleo-h745zi-cm4/device-stm32h745zi/src/{% endif %}vectors-stm32h745xx{{ vectorsSuffix }}.c"
         },
         {
           "source": "xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM4/Core/Startup/startup_stm32h745xx_CM4.s",
-          "destination": "{{ vectorsPrefix }}platforms/nucleo-h745zi-cm4-cubemx/device-stm32h745zi/src/vectors-stm32h745xx{{ vectorsSuffix }}.c"
+          "destination": "{{ vectorsPrefix }}{% if isMicroOsPlusIII %}devices/stm32h745zi-cm4-cubemx/src/{% else %}platforms/nucleo-h745zi-cm4-cubemx/device-stm32h745zi/src/{% endif %}vectors-stm32h745xx{{ vectorsSuffix }}.c"
         },
         {
           "source": "xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM7/Core/Startup/startup_stm32h745xx_CM7.s",
-          "destination": "{{ vectorsPrefix }}platforms/nucleo-h745zi-cm7/device-stm32h745zi/src/vectors-stm32h745xx{{ vectorsSuffix }}.c"
+          "destination": "{{ vectorsPrefix }}{% if isMicroOsPlusIII %}devices/stm32h745zi-cm7/src/{% else %}platforms/nucleo-h745zi-cm7/device-stm32h745zi/src/{% endif %}vectors-stm32h745xx{{ vectorsSuffix }}.c"
         },
         {
           "source": "xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM7/Core/Startup/startup_stm32h745xx_CM7.s",
-          "destination": "{{ vectorsPrefix }}platforms/nucleo-h745zi-cm7-cubemx/device-stm32h745zi/src/vectors-stm32h745xx{{ vectorsSuffix }}.c"
+          "destination": "{{ vectorsPrefix }}{% if isMicroOsPlusIII %}devices/stm32h745zi-cm7-cubemx/src/{% else %}platforms/nucleo-h745zi-cm7-cubemx/device-stm32h745zi/src/{% endif %}vectors-stm32h745xx{{ vectorsSuffix }}.c"
         }
       ],
       "$comment": "vvv generated vvv",

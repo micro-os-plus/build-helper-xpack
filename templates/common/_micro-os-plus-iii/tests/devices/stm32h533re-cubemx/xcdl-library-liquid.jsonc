@@ -1,0 +1,47 @@
+{
+  // DO NOT EDIT! Automatically generated from template file:
+  // {{fromFilePath}}
+  "$schema": "https://xpack.github.io/xcdl/schemas/xcdl-2.0.0.json",
+  "minimumXcdlRequired": "2.0.0",
+  "license": "MIT",
+  "copyright": "Copyright (c) {{currentYear}} Liviu Ionescu. All rights reserved.",
+  "description": "The STM32H533RE device components with the STM32CubeMX code",
+  "cdlComponents": [
+    {
+      "id": "micro-os-plus.iii.device.stm32h533re-cubemx",
+      "display": "µOS++ IIIe STM32H533RE device with the STM32CubeMX code",
+      "description": "The STM32H533RE device definitions with the STM32CubeMX code",
+      "publicIncludeFolders": [
+        "include"
+      ],
+      "publicDefines": [
+        "MICRO_OS_PLUS_DEVICE_STM32H533RE"
+      ],
+      "publicCompilerOptions": {
+        // Silence the warnings in the STM32CubeMX code, the HAL drivers, and the
+        // CMSIS headers. These options are public, so they also apply to the
+        // RTOS and to the test sources; they will be limited to the CubeMX
+        // sources when the object libraries of the device package are used.
+        // The options valid only for C use a CMake generator expression.
+        "warnings": [
+          "$<$<COMPILE_LANGUAGE:C>:-Wno-old-style-definition>",
+          "-Wno-arith-conversion",
+          "-Wno-padded",
+          "-Wno-unused-parameter"
+        ]
+      },
+      "sourceFiles": [
+        "src/exception-handlers.cpp",
+        "src/vectors-stm32h533xx.c"
+      ],
+      "dependencies": [
+        "micro-os-plus.iii.architecture.cortexm",
+        "micro-os-plus.device.stm32h533ret6-cubemx.application",
+        "micro-os-plus.device.stm32h533ret6-cubemx.drivers"
+      ],
+      "implementedInterfaces": [
+        "micro-os-plus.device"
+      ]
+    }
+  ]
+}

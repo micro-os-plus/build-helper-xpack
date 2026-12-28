@@ -46,6 +46,9 @@ set (
   "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/device-stm32f411ret6-cubemx"
   "${CMAKE_SOURCE_DIR}/xpacks/@xpack-segger/rtt"
   "${CMAKE_SOURCE_DIR}/xpacks/@xpack-segger/system-view"
+  #
+  # The device, defined in the tests.
+  "${CMAKE_SOURCE_DIR}/devices/stm32f411re"
 )
 
 # -----------------------------------------------------------------------------

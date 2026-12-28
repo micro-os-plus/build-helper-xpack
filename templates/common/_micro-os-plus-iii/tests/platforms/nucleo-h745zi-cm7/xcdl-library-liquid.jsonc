@@ -1,0 +1,33 @@
+{
+  // DO NOT EDIT! Automatically generated from template file:
+  // {{fromFilePath}}
+  "$schema": "https://xpack.github.io/xcdl/schemas/xcdl-2.0.0.json",
+  "minimumXcdlRequired": "2.0.0",
+  "license": "MIT",
+  "copyright": "Copyright (c) {{currentYear}} Liviu Ionescu. All rights reserved.",
+  "description": "The NUCLEO-H745ZI-Q Cortex-M7 platform components",
+  "cdlComponents": [
+    {
+      "id": "micro-os-plus.iii.platform.nucleo-h745zi-cm7",
+      "display": "µOS++ IIIe NUCLEO-H745ZI-Q Cortex-M7 platform",
+      "description": "The NUCLEO-H745ZI-Q Cortex-M7 platform definitions",
+      "publicIncludeFolders": [
+        "include"
+      ],
+      "publicDefines": [
+        "MICRO_OS_PLUS_PLATFORM_NUCLEO_H745ZI_CM7"
+      ],
+      "sourceFiles": [
+        "src/hooks.cpp",
+        "src/led-green.cpp"
+      ],
+      "$comment": "The device also brings the architecture",
+      "dependencies": [
+        "micro-os-plus.iii.device.stm32h745zi-cm7"
+      ],
+      "implementedInterfaces": [
+        "micro-os-plus.platform"
+      ]
+    }
+  ]
+}
