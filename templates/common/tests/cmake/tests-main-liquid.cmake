@@ -48,9 +48,23 @@ if (EXISTS
   include ("platforms/${PLATFORM_NAME}/cmake/definitions.cmake")
 endif ()
 
+# Optionally, add the platform specific options to the
+# `micro-os-plus::common-options` library.
+if (EXISTS
+    "${CMAKE_SOURCE_DIR}/platforms/${PLATFORM_NAME}/cmake/common-options-library.cmake"
+)
+  message (VERBOSE "") # Separator for readability
+  include ("platforms/${PLATFORM_NAME}/cmake/common-options-library.cmake")
+endif ()
+
 message (VERBOSE "") # Separator for readability
 # Set `xpack_dependencies_folders` with the platform specific dependencies.
 include ("platforms/${PLATFORM_NAME}/cmake/dependencies-folders.cmake")
+
+# Add the platform itself, as the last folder, after all its dependencies.
+list (APPEND xpack_dependencies_folders
+      "${CMAKE_SOURCE_DIR}/platforms/${PLATFORM_NAME}"
+)
 
 {% if packageScopedName == '@micro-os-plus/diag-trace' -%}
 # Add the project library, defined one level above.
@@ -66,39 +80,38 @@ foreach (folder ${xpack_dependencies_folders})
   message (VERBOSE "  ${relative_folder}")
 endforeach ()
 
-# Iterate the platform dependencies and `add_subdirectory()`.
+# Iterate the dependencies, and the platform, and `add_subdirectory()`.
 message (VERBOSE "") # Separator for readability
-message (VERBOSE "Adding dependencies libraries...")
+message (VERBOSE "Adding dependencies and platform libraries...")
 xpack_add_dependencies_subdirectories (
   "${xpack_dependencies_folders}" "dependencies-bin"
 )
 
-# Define the generic `micro-os-plus::architecture` alias, if the platform
-# provides it.
-# set (
-#   architecture_alias_file
-#   "${CMAKE_CURRENT_SOURCE_DIR}/platforms/${PLATFORM_NAME}/cmake/architecture-alias.cmake"
-# )
-# if (EXISTS "${architecture_alias_file}")
-#   message (VERBOSE "") # Separator for readability
-#   include ("${architecture_alias_file}")
-# endif ()
+# Optionally, set `xpack_dependencies_libraries` with the platform specific
+# libraries.
+if (EXISTS
+    "${CMAKE_SOURCE_DIR}/platforms/${PLATFORM_NAME}/cmake/dependencies-libraries.cmake"
+)
+  message (VERBOSE "") # Separator for readability
+  include ("platforms/${PLATFORM_NAME}/cmake/dependencies-libraries.cmake")
+  foreach (library ${xpack_dependencies_libraries})
+    message (VERBOSE "  ${library}")
+  endforeach ()
+else ()
+  set (xpack_dependencies_libraries)
+endif ()
 
-message (VERBOSE "") # Separator for readability
-# Set `xpack_dependencies_libraries` with the platform specific libraries.
-include ("platforms/${PLATFORM_NAME}/cmake/dependencies-libraries.cmake")
-foreach (library ${xpack_dependencies_libraries})
-  message (VERBOSE "  ${library}")
-endforeach ()
-
-# -----------------------------------------------------------------------------
-
-# Add the platform library. The artefacts are created in the
-# `platform-bin` folder.
-message (VERBOSE "") # Separator for readability
-message (VERBOSE "Adding platform library...")
-message (VERBOSE "") # Separator for readability
-add_subdirectory ("platforms/${PLATFORM_NAME}" "platform-bin")
+# Optionally, define the platform specific aliases of the generic libraries
+# (for example `micro-os-plus::architecture`). The aliases can refer only to
+# libraries that are already defined, so this must follow both the dependencies
+# and the platform library. The platform library can link the aliases, since
+# CMake resolves the linked names only after all files are processed.
+if (EXISTS
+    "${CMAKE_SOURCE_DIR}/platforms/${PLATFORM_NAME}/cmake/libraries-aliases.cmake"
+)
+  message (VERBOSE "") # Separator for readability
+  include ("platforms/${PLATFORM_NAME}/cmake/libraries-aliases.cmake")
+endif ()
 
 {% if topConfig.isSuite != true and packageScopedName != '@micro-os-plus/diag-trace' -%}
 # -----------------------------------------------------------------------------

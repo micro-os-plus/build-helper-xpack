@@ -21,8 +21,8 @@ message (VERBOSE "Including 'tests/cmake/project-functions.cmake'...")
 
 # -----------------------------------------------------------------------------
 
-# `xpack_dependencies_libraries` is defined in each platform
-# `cmake/dependencies-libraries.cmake` file.
+# `xpack_dependencies_libraries` is defined in the optional platform
+# `cmake/dependencies-libraries.cmake` file; without it, the list is empty.
 
 function (target_link_native_test_libraries name)
   target_link_libraries (
@@ -52,8 +52,8 @@ endfunction ()
 
 # -----------------------------------------------------------------------------
 
-# `xpack_dependencies_libraries` is defined in each platform
-# `cmake/dependencies-libraries.cmake` file.
+# `xpack_dependencies_libraries` is defined in the optional platform
+# `cmake/dependencies-libraries.cmake` file; without it, the list is empty.
 
 function (target_link_cross_tests_libraries name)
   target_link_libraries (
