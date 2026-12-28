@@ -17,19 +17,24 @@ The platform has no device; it links the architecture directly.
 
 ## CMake library
 
-The platform is the CMake interface library `micro-os-plus::platform`
-(target `micro-os-plus-platform-interface`), defined in `CMakeLists.txt`. It
-has no sources of its own; it sets the compiler and linker options of the
-tests.
+The platform is the CMake interface library
+`micro-os-plus::iii-platform-synthetic-posix`, defined in `CMakeLists.txt`; the
+tests link it by its generic name, `micro-os-plus::platform`. It has no sources
+of its own.
 
-It defines the `MICRO_OS_PLUS_PLATFORM_SYNTHETIC_POSIX` macro, and links:
+It defines the `MICRO_OS_PLUS_PLATFORM_SYNTHETIC_POSIX` macro, and links
+`micro-os-plus::architecture`, which is an alias of:
 
 - `micro-os-plus::iii-architecture-synthetic-posix`, the synthetic POSIX port
 
+The generic names are defined in `cmake/libraries-aliases.cmake`. The compiler
+and linker options of the tests are set in
+`cmake/common-options-library.cmake`.
+
 To test the previous implementation of the port, which is cooperative and
 runs the threads on the user contexts of `libucontext`, configure the build
-with `-D XPACK_SYNTHETIC_POSIX_USE_LIBUCONTEXT=ON`; it links
-`micro-os-plus::iii-architecture-synthetic-posix-libucontext` instead.
+with `-D XPACK_SYNTHETIC_POSIX_USE_LIBUCONTEXT=ON`; the alias then refers to
+`micro-os-plus::iii-architecture-synthetic-posix-libucontext`.
 
 ## Include folders
 

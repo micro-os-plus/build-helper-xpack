@@ -1,0 +1,32 @@
+{
+  // DO NOT EDIT! Automatically generated from template file:
+  // {{fromFilePath}}
+  "$schema": "https://xpack.github.io/xcdl/schemas/xcdl-2.0.0.json",
+  "minimumXcdlRequired": "2.0.0",
+  "license": "MIT",
+  "copyright": "Copyright (c) {{currentYear}} Liviu Ionescu. All rights reserved.",
+  "description": "The QEMU Cortex-M0 platform components",
+  "cdlComponents": [
+    {
+      "id": "micro-os-plus.iii.platform.qemu-cortex-m0",
+      "display": "µOS++ IIIe QEMU Cortex-M0 platform",
+      "description": "The QEMU Cortex-M0 platform definitions",
+      "publicIncludeFolders": [
+        "include"
+      ],
+      "publicDefines": [
+        "MICRO_OS_PLUS_PLATFORM_QEMU_CORTEX_M0",
+        // Select the device in `cmsis_device.h`.
+        "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M0"
+      ],
+      "sourceFiles": [],
+      "$comment": "The device also brings the architecture",
+      "dependencies": [
+        "micro-os-plus.iii.device.qemu-cortexm"
+      ],
+      "implementedInterfaces": [
+        "micro-os-plus.platform"
+      ]
+    }
+  ]
+}

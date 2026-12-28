@@ -20,19 +20,25 @@ The code is compiled with `-mcpu=cortex-m33+nodsp` and `-mfloat-abi=soft`.
 
 ## CMake library
 
-The platform is the CMake interface library `micro-os-plus::platform`
-(target `micro-os-plus-platform-interface`), defined in `CMakeLists.txt`. It
-has no sources of its own; it sets the compiler and linker options of the
-tests.
+The platform is the CMake interface library
+`micro-os-plus::iii-platform-qemu-cortex-m33`, defined in `CMakeLists.txt`,
+which is generated from `xcdl-library.jsonc` by the `xcdl-export` action; the
+tests link it by its generic name, `micro-os-plus::platform`, defined in
+`cmake/libraries-aliases.cmake`. It has no sources of its own.
 
-It defines the `MICRO_OS_PLUS_PLATFORM_QEMU_CORTEX_M33` macro, and links:
+It defines two macros:
 
-- `micro-os-plus::iii-architecture-cortexm`, the Cortex-M port
-- `micro-os-plus::iii-device-qemu-cortexm`, the device
+- `MICRO_OS_PLUS_PLATFORM_QEMU_CORTEX_M33`, which identifies the platform
+- `MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M33`, which selects the device in
+  `<cmsis_device.h>`
 
-The device macro, `MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M33`, is set in
-`cmake/definitions.cmake`, with the folder and the name of the linker
-script.
+It links `micro-os-plus::iii-device-qemu-cortexm`, the device, which also
+brings `micro-os-plus::iii-architecture-cortexm`, the Cortex-M port.
+
+The compiler and linker options of the tests, including the linker scripts,
+are set in `cmake/common-options-library.cmake`; the folder of the linker
+scripts, and the name of the memory map script, are set in
+`cmake/definitions.cmake`.
 
 ## Include folders
 

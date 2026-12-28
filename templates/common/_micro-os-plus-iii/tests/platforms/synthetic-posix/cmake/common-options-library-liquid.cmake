@@ -13,11 +13,15 @@
 #
 # -----------------------------------------------------------------------------
 
-# Create the platform specific library.
+# Add the platform specific compile & link options to the common options
+# library. Included after `definitions.cmake`, by `tests-main.cmake`.
 
 # -----------------------------------------------------------------------------
 
-message (VERBOSE "Processing 'tests/platforms/${PLATFORM_NAME}/'...")
+message (
+  VERBOSE
+  "Including 'tests/platforms/${PLATFORM_NAME}/cmake/common-options-library.cmake'..."
+)
 
 # -----------------------------------------------------------------------------
 
@@ -49,19 +53,9 @@ endif ()
 
 # -----------------------------------------------------------------------------
 
-# Define the platform library.
-add_library (micro-os-plus-platform-interface INTERFACE EXCLUDE_FROM_ALL)
-
-target_include_directories (
-  micro-os-plus-platform-interface INTERFACE "include"
-)
-
-target_sources (micro-os-plus-platform-interface INTERFACE)
-
 target_compile_definitions (
-  micro-os-plus-platform-interface
+  micro-os-plus-common-options-interface
   INTERFACE
-    MICRO_OS_PLUS_PLATFORM_SYNTHETIC_POSIX
     # The RTOS configuration is in `cmsis-plus/os-app-config.h`, provided
     # by each test.
     OS_USE_OS_APP_CONFIG_H
@@ -100,25 +94,17 @@ endif ()
 list (APPEND xpack_platform_common_args $<$<CONFIG:Release,MinSizeRel>:-flto>)
 
 # On Windows, the default `ar` of the system GCC (MinGW) does not index the
-# LTO objects, so the programs fail to link with the static library. Use
-# `gcc-ar`, as the toolchain files do. The platform folder is a sibling of
-# the folder that builds the library, so the variable is set in the parent
-# scope.
+# LTO objects, so the programs fail to link with the static libraries. Use
+# `gcc-ar`, as the toolchain files do. This file is included in the scope of
+# the top `CMakeLists.txt`, before adding the libraries, so all the folders
+# added later inherit the variables.
 if (CMAKE_SYSTEM_NAME STREQUAL "Windows"
     AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU"
     AND CMAKE_CXX_COMPILER_AR
     AND NOT CMAKE_AR MATCHES "gcc-ar"
 )
-  set (
-    CMAKE_AR
-    "${CMAKE_CXX_COMPILER_AR}"
-    PARENT_SCOPE
-  )
-  set (
-    CMAKE_RANLIB
-    "${CMAKE_CXX_COMPILER_RANLIB}"
-    PARENT_SCOPE
-  )
+  set (CMAKE_AR "${CMAKE_CXX_COMPILER_AR}")
+  set (CMAKE_RANLIB "${CMAKE_CXX_COMPILER_RANLIB}")
 endif ()
 
 # Possible workaround for the bug in recent CLT for Ventura 13.6. However it is
@@ -156,13 +142,13 @@ endif ()
 # error: no member named 'quick_exit' in the global namespace using ::quick_exit
 # _LIBCPP_USING_IF_EXISTS; ~~^ 2 errors generated.
 target_compile_options (
-  micro-os-plus-platform-interface INTERFACE ${xpack_platform_common_args}
+  micro-os-plus-common-options-interface INTERFACE ${xpack_platform_common_args}
 )
 
 # On macOS, GCC 11 gets confused. dyld[72401]: Symbol not found:
 # (__ZNKSt3_V214error_category10_M_messageB5cxx11Ei)
 target_link_options (
-  micro-os-plus-platform-interface
+  micro-os-plus-common-options-interface
   INTERFACE
   # When `-flto` is used, the compile options must be passed to the linker too.
   ${xpack_platform_common_args}
@@ -181,46 +167,19 @@ target_link_options (
 
 if (NOT "${CMAKE_SYSTEM_NAME}" STREQUAL "Windows")
   target_link_options (
-    micro-os-plus-platform-interface INTERFACE ${rpath_options_list}
+    micro-os-plus-common-options-interface INTERFACE ${rpath_options_list}
   )
 endif ()
 
 if ("${CMAKE_C_COMPILER_ID}" STREQUAL "Clang")
   # https://clang.llvm.org/docs/Toolchain.html#compiler-runtime
   target_link_options (
-    micro-os-plus-platform-interface INTERFACE -rtlib=compiler-rt
+    micro-os-plus-common-options-interface INTERFACE -rtlib=compiler-rt
     $<$<PLATFORM_ID:Linux>:-lunwind>
     $<$<PLATFORM_ID:Linux,Darwin>:-fuse-ld=lld>
   )
 endif ()
 
-# By default, each thread runs on its own host thread, and the scheduler is
-# preemptive. The previous implementation, cooperative, with all threads on a
-# single host thread, is kept as a reference.
-option (XPACK_SYNTHETIC_POSIX_USE_LIBUCONTEXT
-        "Use the libucontext implementation of the synthetic POSIX port" OFF
-)
-
-if (XPACK_SYNTHETIC_POSIX_USE_LIBUCONTEXT)
-  target_link_libraries (
-    micro-os-plus-platform-interface
-    INTERFACE micro-os-plus::iii-architecture-synthetic-posix-libucontext
-  )
-else ()
-  target_link_libraries (
-    micro-os-plus-platform-interface
-    INTERFACE micro-os-plus::iii-architecture-synthetic-posix
-  )
-endif ()
-
-xpack_display_target_lists (micro-os-plus-platform-interface)
-
-# -----------------------------------------------------------------------------
-
-# Aliases.
-add_library (micro-os-plus::platform ALIAS micro-os-plus-platform-interface)
-message (VERBOSE
-         "> micro-os-plus::platform -> micro-os-plus-platform-interface"
-)
+xpack_display_target_lists (micro-os-plus-common-options-interface)
 
 # -----------------------------------------------------------------------------

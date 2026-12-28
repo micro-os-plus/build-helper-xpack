@@ -1,0 +1,78 @@
+# -----------------------------------------------------------------------------
+# DO NOT EDIT! Automatically generated from template file:
+# {{fromFilePath}}
+#
+# This file is part of the µOS++ project (https://micro-os-plus.github.io/).
+# Copyright (c) 2022-{{currentYear}} Liviu Ionescu. All rights reserved.
+#
+# Permission to use, copy, modify, and/or distribute this software for any
+# purpose is hereby granted, under the terms of the MIT license.
+#
+# If a copy of the license was not distributed with this file, it can be
+# obtained from https://opensource.org/licenses/mit.
+#
+# -----------------------------------------------------------------------------
+
+# Define the platform specific aliases of the generic libraries. Included by
+# `tests-main.cmake`, after the dependencies and the platform library are added.
+
+# -----------------------------------------------------------------------------
+
+message (
+  VERBOSE
+  "Including 'tests/platforms/${PLATFORM_NAME}/cmake/libraries-aliases.cmake'..."
+)
+
+# -----------------------------------------------------------------------------
+
+# By default, each thread runs on its own host thread, and the scheduler is
+# preemptive. The previous implementation, cooperative, with all threads on a
+# single host thread, is kept as a reference.
+option (XPACK_SYNTHETIC_POSIX_USE_LIBUCONTEXT
+        "Use the libucontext implementation of the synthetic POSIX port" OFF
+)
+
+if (XPACK_SYNTHETIC_POSIX_USE_LIBUCONTEXT)
+  set (xpack_architecture_library_name
+       "micro-os-plus-iii-architecture-synthetic-posix-libucontext"
+  )
+else ()
+  set (xpack_architecture_library_name
+       "micro-os-plus-iii-architecture-synthetic-posix"
+  )
+endif ()
+
+# An alias cannot refer to another alias, so use the names of the actual
+# libraries.
+# https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+add_library (
+  micro-os-plus::architecture ALIAS
+  ${xpack_architecture_library_name}-interface
+)
+message (
+  VERBOSE
+  "> micro-os-plus::architecture -> ${xpack_architecture_library_name}-interface"
+)
+
+# This alias is for the `CMakeLists.txt` files generated from xcdl, which
+# link both `<name>` and `<name>-public-interface` for each dependency.
+add_library (
+  micro-os-plus-architecture-public-interface ALIAS
+  ${xpack_architecture_library_name}-public-interface
+)
+message (
+  VERBOSE
+  "> micro-os-plus-architecture-public-interface -> ${xpack_architecture_library_name}-public-interface"
+)
+
+# The tests link the platform only by its generic name.
+add_library (
+  micro-os-plus::platform ALIAS
+  micro-os-plus-iii-platform-synthetic-posix-interface
+)
+message (
+  VERBOSE
+  "> micro-os-plus::platform -> micro-os-plus-iii-platform-synthetic-posix-interface"
+)
+
+# -----------------------------------------------------------------------------

@@ -13,28 +13,21 @@
 #
 # -----------------------------------------------------------------------------
 
-# Create the platform specific library.
+# Add the platform specific compile & link options to the common options
+# library. Included after `definitions.cmake`, by `tests-main.cmake`.
 
 # -----------------------------------------------------------------------------
 
-message (VERBOSE "Processing 'tests/platforms/${PLATFORM_NAME}/'...")
+message (
+  VERBOSE
+  "Including 'tests/platforms/${PLATFORM_NAME}/cmake/common-options-library.cmake'..."
+)
 
 # -----------------------------------------------------------------------------
-
-# Define the platform library.
-add_library (micro-os-plus-platform-interface INTERFACE EXCLUDE_FROM_ALL)
-
-target_include_directories (
-  micro-os-plus-platform-interface INTERFACE "include"
-)
-
-target_sources (micro-os-plus-platform-interface INTERFACE # None.
-)
 
 target_compile_definitions (
-  micro-os-plus-platform-interface
+  micro-os-plus-common-options-interface
   INTERFACE
-    MICRO_OS_PLUS_PLATFORM_QEMU_CORTEX_M33
     # The RTOS configuration is in `cmsis-plus/os-app-config.h`, provided
     # by each test.
     OS_USE_OS_APP_CONFIG_H
@@ -44,16 +37,14 @@ target_compile_definitions (
     _POSIX_C_SOURCE=200809L
     # For S_IREAD
     _GNU_SOURCE
-    # Select the device in `cmsis_device.h`; defined in
-    # `cmake/definitions.cmake`.
-    ${xpack_device_compile_definition}
 )
 
 set (
   xpack_platform_common_options
-  -mcpu=cortex-m33+nodsp
+  -mcpu=cortex-m7
   -mthumb
-  -mfloat-abi=soft
+  # -mfloat-abi=soft
+  -mfloat-abi=hard
   # -fno-move-loop-invariants
   # Embedded builds must be warning free.
   -Werror
@@ -76,12 +67,12 @@ set (
 )
 
 target_compile_options (
-  micro-os-plus-platform-interface INTERFACE ${xpack_platform_common_options}
+  micro-os-plus-common-options-interface INTERFACE ${xpack_platform_common_options}
 )
 
 # When `-flto` is used, the compile options must be passed to the linker too.
 target_link_options (
-  micro-os-plus-platform-interface
+  micro-os-plus-common-options-interface
   INTERFACE
   # -v
   ${xpack_platform_common_options}
@@ -92,35 +83,25 @@ target_link_options (
   # referred from anywhere. -u_interrupt_vectors
   # nano has no exceptions. -specs=nano.specs
   -Wl,--gc-sections
+)
+
+if ("${CMAKE_C_COMPILER_VERSION}" VERSION_GREATER_EQUAL "12.0.0")
+  target_link_options (
+    micro-os-plus-common-options-interface INTERFACE
+    # .elf has a LOAD segment with RWX permissions (GCC 12)
+    -Wl,--no-warn-rwx-segment
+  )
+endif ()
+
+target_link_options (
+  micro-os-plus-common-options-interface
+  INTERFACE
   # The linker scripts are in the device package, but which one to use is a
   # platform decision, defined in `cmake/definitions.cmake`.
   -T${xpack_device_linker_scripts_folder}/${xpack_device_linker_script_file_name}
   -T${xpack_device_linker_scripts_folder}/sections-flash.ld
 )
 
-if ("${CMAKE_C_COMPILER_VERSION}" VERSION_GREATER_EQUAL "12.0.0")
-  target_link_options (
-    micro-os-plus-platform-interface INTERFACE
-    # .elf has a LOAD segment with RWX permissions (GCC 12)
-    -Wl,--no-warn-rwx-segment
-  )
-endif ()
-
-target_link_libraries (
-  micro-os-plus-platform-interface
-  INTERFACE micro-os-plus::iii-architecture-cortexm micro-os-plus::iii-device-qemu-cortexm
-)
-
-if (COMMAND xpack_display_target_lists)
-  xpack_display_target_lists (micro-os-plus-platform-interface)
-endif ()
-
-# -----------------------------------------------------------------------------
-
-# Aliases.
-add_library (micro-os-plus::platform ALIAS micro-os-plus-platform-interface)
-message (VERBOSE
-         "> micro-os-plus::platform -> micro-os-plus-platform-interface"
-)
+xpack_display_target_lists (micro-os-plus-common-options-interface)
 
 # -----------------------------------------------------------------------------

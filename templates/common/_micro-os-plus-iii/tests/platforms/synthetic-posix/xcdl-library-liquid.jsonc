@@ -1,0 +1,30 @@
+{
+  // DO NOT EDIT! Automatically generated from template file:
+  // {{fromFilePath}}
+  "$schema": "https://xpack.github.io/xcdl/schemas/xcdl-2.0.0.json",
+  "minimumXcdlRequired": "2.0.0",
+  "license": "MIT",
+  "copyright": "Copyright (c) {{currentYear}} Liviu Ionescu. All rights reserved.",
+  "description": "The Synthetic POSIX platform components",
+  "cdlComponents": [
+    {
+      "id": "micro-os-plus.iii.platform.synthetic-posix",
+      "display": "µOS++ IIIe Synthetic POSIX platform",
+      "description": "The Synthetic POSIX platform definitions",
+      "publicIncludeFolders": [
+        "include"
+      ],
+      "publicDefines": [
+        "MICRO_OS_PLUS_PLATFORM_SYNTHETIC_POSIX"
+      ],
+      "sourceFiles": [],
+      "$comment": "The synthetic POSIX platform does not use a device, refer directly to the architecture",
+      "dependencies": [
+        "micro-os-plus.architecture"
+      ],
+      "implementedInterfaces": [
+        "micro-os-plus.platform"
+      ]
+    }
+  ]
+}
