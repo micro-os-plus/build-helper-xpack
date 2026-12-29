@@ -58,7 +58,8 @@ are set in `cmake/common-options-library.cmake`.
 
 The folders passed to the compiler are:
 
-- `include`, with `<cmsis-plus/platform.h>`, `<cmsis_device.h>`, and
+- `include`, with `<cmsis-plus/platform.h>`,
+  `<micro-os-plus/micro-test-plus-defines.h>`, `<cmsis_device.h>`, and
   `<raspberry-pi-pico-2-arm-sdk/led-green.h>`, `<test-tiny-usart.h>`, and
   `<raspberry-pi-pico-2-arm-sdk/tiny-usart.h>`
 

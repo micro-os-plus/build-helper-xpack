@@ -40,7 +40,8 @@ with `-D XPACK_SYNTHETIC_POSIX_USE_LIBUCONTEXT=ON`; the alias then refers to
 
 The folders passed to the compiler are:
 
-- `include`, with `<cmsis-plus/platform.h>`
+- `include`, with `<cmsis-plus/platform.h>` and
+  `<micro-os-plus/micro-test-plus-defines.h>`
 
 ## Source files
 

@@ -50,6 +50,7 @@ are set in `cmake/common-options-library.cmake`.
 The folders passed to the compiler are:
 
 - `include`, with `<cmsis-plus/platform.h>`,
+  `<micro-os-plus/micro-test-plus-defines.h>`,
   `<nucleo-f411re/led-green.h>`, `<test-tiny-usart.h>`, and
   `<nucleo-f411re/tiny-usart.h>`
 - `devices/stm32f411re/include` (via the device library), with
