@@ -43,7 +43,13 @@ set (
   #
   # Platform specific dependencies.
   "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-os-plus-iii-architecture-synthetic-posix"
-  "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/libucontext"
 )
+
+# The option is defined in `definitions.cmake`.
+if (XPACK_SYNTHETIC_POSIX_USE_LIBUCONTEXT)
+  list (APPEND xpack_dependencies_folders
+        "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/libucontext"
+  )
+endif ()
 
 # -----------------------------------------------------------------------------

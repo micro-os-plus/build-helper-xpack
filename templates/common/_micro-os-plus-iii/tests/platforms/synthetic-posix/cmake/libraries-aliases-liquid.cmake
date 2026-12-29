@@ -25,13 +25,8 @@ message (
 
 # -----------------------------------------------------------------------------
 
-# By default, each thread runs on its own host thread, and the scheduler is
-# preemptive. The previous implementation, cooperative, with all threads on a
-# single host thread, is kept as a reference.
-option (XPACK_SYNTHETIC_POSIX_USE_LIBUCONTEXT
-        "Use the libucontext implementation of the synthetic POSIX port" OFF
-)
-
+# Select the implementation of the port; the option is defined in
+# `definitions.cmake`.
 if (XPACK_SYNTHETIC_POSIX_USE_LIBUCONTEXT)
   set (xpack_architecture_library_name
        "micro-os-plus-iii-architecture-synthetic-posix-libucontext"

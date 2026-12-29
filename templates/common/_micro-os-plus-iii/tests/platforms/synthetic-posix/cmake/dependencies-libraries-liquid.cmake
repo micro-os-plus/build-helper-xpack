@@ -27,19 +27,25 @@ message (
 # More libraries in addition to common ones (common-options and platform).
 # Included in `cmake/project-functions.cmake`.
 
-# The tested library and the POSIX user context library, linked to all tests.
-# libucontext has a separate library for each architecture: x86 for the
-# x86_64 hosts and arm64 for the AArch64 hosts (GNU/Linux and macOS); the
-# other hosts are not supported.
-if (CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$")
-  set (xpack_dependencies_libraries xpack-3rd-party::libucontext-x86)
-elseif (CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64|ARM64)$")
-  set (xpack_dependencies_libraries xpack-3rd-party::libucontext-arm64)
+# The option is defined in `definitions.cmake`.
+if (XPACK_SYNTHETIC_POSIX_USE_LIBUCONTEXT)
+  # The POSIX user context library, linked to all tests.
+  # libucontext has a separate library for each architecture: x86 for the
+  # x86_64 hosts and arm64 for the AArch64 hosts (GNU/Linux and macOS); the
+  # other hosts are not supported.
+  if (CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$")
+    set (xpack_dependencies_libraries xpack-3rd-party::libucontext-x86)
+  elseif (CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64|ARM64)$")
+    set (xpack_dependencies_libraries xpack-3rd-party::libucontext-arm64)
+  else ()
+    message (
+      FATAL_ERROR
+        "libucontext is not available for ${CMAKE_SYSTEM_NAME} on ${CMAKE_SYSTEM_PROCESSOR}"
+    )
+  endif ()
 else ()
-  message (
-    FATAL_ERROR
-      "libucontext is not available for ${CMAKE_SYSTEM_NAME} on ${CMAKE_SYSTEM_PROCESSOR}"
-  )
+  # The default implementation needs no other libraries.
+  set (xpack_dependencies_libraries)
 endif ()
 
 # -----------------------------------------------------------------------------
