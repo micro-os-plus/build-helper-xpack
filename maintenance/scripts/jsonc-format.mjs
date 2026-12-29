@@ -93,7 +93,11 @@ const main = () => {
     const mode = statSync(file).mode
     chmodSync(file, mode | constants.S_IWUSR)
     const text = readFileSync(file, 'utf8')
-    const edits = format(text, undefined, { tabSize: 2, insertSpaces: true })
+    const edits = format(text, undefined, {
+      tabSize: 2,
+      insertSpaces: true,
+      insertFinalNewline: true,
+    })
     const formatted = applyEdits(text, edits)
     writeFileSync(file, formatted)
     chmodSync(file, mode)

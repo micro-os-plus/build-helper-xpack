@@ -59,13 +59,16 @@ const showUsage = () => {
   console.error()
   console.error(
     `Usage: ${scriptName} [--skip] [--skip-meson] [--quiet] ` +
-      '[--ignore <glob>]... ' +
+      '[--skip-meson-for <glob>]... [--ignore <glob>]... ' +
       '<xcdl-file-or-pattern>...'
   )
   console.error()
   console.error('Options:')
   console.error('  --skip         do nothing and exit successfully')
   console.error('  --skip-meson   do not generate the meson.build files')
+  console.error('  --skip-meson-for <glob>  do not generate the meson.build')
+  console.error('                 files of the matching xcdl files; may be')
+  console.error('                 repeated')
   console.error('  --quiet        do not display the Liquid context')
   console.error('  --ignore <glob>  exclude the matching files, added to the')
   console.error('                 default ignores; may be repeated')
@@ -83,6 +86,8 @@ const showUsage = () => {
 
 // Set by main(), from the command line.
 let skipMeson = false
+// The normalised paths of the xcdl files matching `--skip-meson-for`.
+const skipMesonPaths = new Set()
 let quiet = false
 
 // ----------------------------------------------------------------------------
@@ -396,7 +401,17 @@ const liquidSubstitute = (fromFilePath, toFilePath, context) => {
     templateContent,
     context
   )
-  fs.writeFileSync(toFilePath, renderedResult)
+
+  // The generated files are read-only, since they must not be edited by hand.
+  // The existing file cannot be overwritten, so write a new one and replace it.
+  const newFilePath = `${toFilePath}.new`
+  fs.rmSync(newFilePath, { force: true })
+  fs.writeFileSync(newFilePath, renderedResult)
+  const { S_IWUSR, S_IWGRP, S_IWOTH } = fs.constants
+  const mode = fs.statSync(newFilePath).mode
+  fs.chmodSync(newFilePath, mode & ~(S_IWUSR | S_IWGRP | S_IWOTH))
+  fs.rmSync(toFilePath, { force: true })
+  fs.renameSync(newFilePath, toFilePath)
 }
 
 // ----------------------------------------------------------------------------
@@ -429,7 +444,7 @@ const generateFiles = (xcdlJsoncPath) => {
     package: packageJson,
     xcdl: xcdlJson,
     // A package (an `xcdl-package.*` file) is installed by xpm, and added
-    // from its `xpacks` folder; any other xcdl file (like `xcdl-test.*`)
+    // from its `xpacks` folder; any other xcdl file (like `xcdl-library.*`)
     // describes a library or a test of the project, added from its own
     // folder. The templates differ in a few places.
     isPackage: path.basename(xcdlJsoncPath).startsWith('xcdl-package.'),
@@ -454,6 +469,8 @@ const generateFiles = (xcdlJsoncPath) => {
 
   if (skipMeson) {
     console.log('skipping meson.build (--skip-meson)')
+  } else if (skipMesonPaths.has(path.normalize(xcdlJsoncPath))) {
+    console.log('skipping meson.build (--skip-meson-for)')
   } else {
     liquidSubstitute(
       path.resolve(templatesFolderPath, 'meson-liquid.build'),
@@ -477,6 +494,7 @@ const main = () => {
     parsedArgs = parseArgs({
       options: {
         'skip-meson': { type: 'boolean' },
+        'skip-meson-for': { type: 'string', multiple: true },
         quiet: { type: 'boolean' },
         ignore: { type: 'string', multiple: true },
         skip: { type: 'boolean' },
@@ -526,6 +544,19 @@ const main = () => {
   console.log(`ignore: ${ignore.join(' ')}`)
 
   // --------------------------------------------------------------------------
+
+  // A pattern without matches is an error, as for the arguments, since the
+  // meson.build files would be silently generated.
+  for (const glob of parsedArgs.values['skip-meson-for'] ?? []) {
+    const matches = globSync(glob, { posix: true, ignore })
+    if (matches.length === 0) {
+      console.error(`no files match '${glob}' (--skip-meson-for)...`)
+      return 1
+    }
+    for (const match of matches) {
+      skipMesonPaths.add(path.normalize(match))
+    }
+  }
 
   // Expand the arguments that are glob patterns; the plain paths are kept
   // as they are.

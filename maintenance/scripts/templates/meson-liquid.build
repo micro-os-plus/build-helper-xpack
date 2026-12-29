@@ -1,7 +1,7 @@
 {%- assign packageScope = package.name | remove_first: '@' | split: '/' | first %}
 {%- assign packageName = package.name | remove_first: '@' | split: '/' | last -%}
 # -----------------------------------------------------------------------------
-# DO NOT EDIT! Automatically generated from template file:
+# DO NOT EDIT! Automatically generated from xcdl file:
 # {{libraryFilePath}}
 #
 # This file is part of the µOS++ project (https://micro-os-plus.github.io/).
