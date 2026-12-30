@@ -13,29 +13,29 @@
 #
 # -----------------------------------------------------------------------------
 
-# Define the generic architecture library as an alias to the architecture
-# specific one.
+# Define the platform specific aliases of the generic libraries. Included by
+# `tests-main.cmake`, after the dependencies and the platform library are added.
 
 # -----------------------------------------------------------------------------
 
 message (
   VERBOSE
-  "Including 'tests/platforms/${PLATFORM_NAME}/cmake/architecture-alias.cmake'..."
+  "Including 'tests/platforms/${PLATFORM_NAME}/cmake/libraries-aliases.cmake'..."
 )
 
 # -----------------------------------------------------------------------------
 
-# Included from `cmake/tests-main.cmake`, after the dependencies folders are
-# added (the architecture specific target must already exist) and before the
-# platform library, which links to the generic name.
+# The generic architecture library, linked by the platform library.
+# An alias cannot refer to another alias, so use the name of the actual library.
 
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
 add_library (
-  micro-os-plus::architecture ALIAS micro-os-plus-iv-architecture-riscv-interface
+  micro-os-plus::architecture ALIAS
+  micro-os-plus-iv-architecture-aarch32-interface
 )
 message (
   VERBOSE
-  "> micro-os-plus::architecture -> micro-os-plus-iv-architecture-riscv-interface"
+  "> micro-os-plus::architecture -> micro-os-plus-iv-architecture-aarch32-interface"
 )
 
 # -----------------------------------------------------------------------------
