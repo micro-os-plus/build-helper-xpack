@@ -51,7 +51,8 @@ are set in `cmake/common-options-library.cmake`.
 
 The folders passed to the compiler are:
 
-- `include`, with `<cmsis-plus/platform.h>`,
+- `include`, with `<cmsis-plus/os-app-config.h>`,
+  `<cmsis-plus/platform.h>`,
   `<micro-os-plus/micro-test-plus-defines.h>`,
   `<nucleo-h745zi-cm7-cubemx/led-green.h>`, `<test-tiny-usart.h>`, and
   `<nucleo-h745zi-cm7-cubemx/tiny-usart.h>`

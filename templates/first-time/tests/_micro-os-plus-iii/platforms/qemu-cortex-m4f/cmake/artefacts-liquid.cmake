@@ -121,6 +121,11 @@ if (XPACK_ENABLE_UNIT_POSIX_LAYER_TEST)
     unit-posix-layer-test test::unit-posix-layer
   )
 
+  # The headers with the standard names, which the toolchain does not have.
+  target_link_libraries (
+    unit-posix-layer-test PRIVATE micro-os-plus::iii-rtos-posix-layer-standard
+  )
+
   target_compile_definitions (
     unit-posix-layer-test PRIVATE OS_USE_TRACE_SEMIHOSTING_STDOUT
   )

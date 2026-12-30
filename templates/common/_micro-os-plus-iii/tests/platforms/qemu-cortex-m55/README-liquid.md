@@ -45,7 +45,8 @@ scripts, and the name of the memory map script, are set in
 
 The folders passed to the compiler are:
 
-- `include`, with `<cmsis-plus/platform.h>`,
+- `include`, with `<cmsis-plus/os-app-config.h>`,
+  `<cmsis-plus/platform.h>`,
   `<micro-os-plus/micro-test-plus-defines.h>`, and the headers used only by
   the optional tests:
   - the blinky test, `<blink-led.h>` and `<qemu-cortex-m55/led-green.h>` (the

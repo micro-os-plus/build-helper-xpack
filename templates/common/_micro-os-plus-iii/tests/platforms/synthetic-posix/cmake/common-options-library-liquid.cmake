@@ -57,8 +57,12 @@ target_compile_definitions (
   micro-os-plus-common-options-interface
   INTERFACE
     # The RTOS configuration is in `cmsis-plus/os-app-config.h`, provided
-    # by each test.
+    # by the platform, or by the tests which need a different one.
     OS_USE_OS_APP_CONFIG_H
+    # The trace output, also needed by the RTOS library.
+    # Use buffered write with caution, it occasionally hangs.
+    # OS_USE_TRACE_POSIX_FWRITE_STDOUT
+    OS_USE_TRACE_POSIX_STDOUT
     $<$<CONFIG:Debug>:TRACE>
     # Full POSIX conformance:
     # https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap02.html#tag_02_01_03

@@ -67,7 +67,8 @@ are set in `cmake/common-options-library.cmake`.
 
 The folders passed to the compiler are:
 
-- `include`, with `<cmsis-plus/platform.h>`,
+- `include`, with `<cmsis-plus/os-app-config.h>`,
+  `<cmsis-plus/platform.h>`,
   `<micro-os-plus/micro-test-plus-defines.h>`, and
   `<raspberry-pi-pico-2-arm/led-green.h>`, `<test-tiny-usart.h>`, and
   `<raspberry-pi-pico-2-arm/tiny-usart.h>`

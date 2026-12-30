@@ -1,0 +1,1 @@
+{% render './platforms/include/cmsis-plus/os-app-config-liquid.h' packageScopedName: packageScopedName, testsConfig: testsConfig, fromFilePath: fromFilePath, currentYear: currentYear %}
