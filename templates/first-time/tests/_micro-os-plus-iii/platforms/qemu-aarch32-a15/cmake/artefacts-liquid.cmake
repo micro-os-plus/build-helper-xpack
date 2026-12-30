@@ -25,24 +25,36 @@ set (XPACK_QEMU_BINARY "qemu-system-arm")
 set (XPACK_QEMU_MACHINE_ARGS --machine virt --cpu cortex-a15)
 set (XPACK_QEMU_EXTRA_ARGS -smp 2 --nographic -d unimp,guest_errors)
 
-# The libraries are compiled before the platform library, so they need to get
-# the same compile options.
+# These libraries are compiled separately from the tests, and need the same
+# compile options: the common ones, and those of the platform.
 {%- if testsConfig.useObjectsLibrary %}
 prepend_compile_common_private_options (
   {{ packageScope }}-{{ packageName }}-objects-library
+)
+target_link_libraries (
+  {{ packageScope }}-{{ packageName }}-objects-library
+  PRIVATE micro-os-plus-iii-platform-qemu-aarch32-a15-public-interface
 )
 {%- elsif testsConfig.useStaticLibrary %}
 prepend_compile_common_private_options (
   {{ packageScope }}-{{ packageName }}-static-library
 )
+target_link_libraries (
+  {{ packageScope }}-{{ packageName }}-static-library
+  PRIVATE micro-os-plus-iii-platform-qemu-aarch32-a15-public-interface
+)
 {% endif %}
 
 # -----------------------------------------------------------------------------
 
-# The libraries are compiled before the platform library, so they need to get
-# the same compile options.
+# These libraries are compiled separately from the tests, and need the same
+# compile options: the common ones, and those of the platform.
 prepend_compile_common_private_options (
   micro-os-plus-micro-test-plus-static-library
+)
+target_link_libraries (
+  micro-os-plus-micro-test-plus-static-library
+  PRIVATE micro-os-plus-iii-platform-qemu-aarch32-a15-public-interface
 )
 
 # -----------------------------------------------------------------------------

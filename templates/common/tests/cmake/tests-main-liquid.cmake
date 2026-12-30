@@ -113,6 +113,30 @@ if (EXISTS
   include ("platforms/${PLATFORM_NAME}/cmake/libraries-aliases.cmake")
 endif ()
 
+{% if isMicroOsPlus -%}
+# The public interface of the platform: its compile settings, and those of its
+# dependencies, without the sources. The libraries which are compiled separately
+# from the tests link it, in the platform `artefacts.cmake`; with the platform
+# library itself, the sources would be compiled into them too.
+add_library (
+  micro-os-plus-platform-public-interface INTERFACE EXCLUDE_FROM_ALL
+)
+target_include_directories (
+  micro-os-plus-platform-public-interface
+  INTERFACE
+    $<TARGET_PROPERTY:micro-os-plus::platform,INTERFACE_INCLUDE_DIRECTORIES>
+)
+target_compile_definitions (
+  micro-os-plus-platform-public-interface
+  INTERFACE
+    $<TARGET_PROPERTY:micro-os-plus::platform,INTERFACE_COMPILE_DEFINITIONS>
+)
+target_compile_options (
+  micro-os-plus-platform-public-interface
+  INTERFACE $<TARGET_PROPERTY:micro-os-plus::platform,INTERFACE_COMPILE_OPTIONS>
+)
+
+{% endif -%}
 {% if topConfig.isSuite != true and packageScopedName != '@micro-os-plus/diag-trace' -%}
 # -----------------------------------------------------------------------------
 

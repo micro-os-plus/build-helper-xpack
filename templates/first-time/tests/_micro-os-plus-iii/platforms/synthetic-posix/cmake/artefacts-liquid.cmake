@@ -28,20 +28,32 @@ if (CMAKE_BUILD_TYPE STREQUAL "Debug" AND CMAKE_CXX_COMPILER_ID STREQUAL
   set (XPACK_ENABLE_COVERAGE false)
 endif ()
 
-# The libraries are compiled before the platform library, so they need to get
-# the same compile options.
+# These libraries are compiled separately from the tests, and need the same
+# compile options: the common ones, and those of the platform.
 {%- if testsConfig.useObjectsLibrary %}
 prepend_compile_common_private_options (
   {{ packageScope }}-{{ packageName }}-objects-library
 )
+target_link_libraries (
+  {{ packageScope }}-{{ packageName }}-objects-library
+  PRIVATE micro-os-plus-iii-platform-synthetic-posix-public-interface
+)
 
-# The libraries are compiled before the platform library, so they need to get
-# the same compile options.
+# These libraries are compiled separately from the tests, and need the same
+# compile options: the common ones, and those of the platform.
 prepend_compile_common_private_options (
   micro-os-plus-micro-test-plus-static-library
 )
+target_link_libraries (
+  micro-os-plus-micro-test-plus-static-library
+  PRIVATE micro-os-plus-iii-platform-synthetic-posix-public-interface
+)
 prepend_compile_common_private_options (
   micro-os-plus-iii-rtos-objects-library
+)
+target_link_libraries (
+  micro-os-plus-iii-rtos-objects-library
+  PRIVATE micro-os-plus-iii-platform-synthetic-posix-public-interface
 )
 
 # -----------------------------------------------------------------------------
@@ -54,6 +66,10 @@ endif ()
 {%- elsif testsConfig.useStaticLibrary %}
 prepend_compile_common_private_options (
   {{ packageScope }}-{{ packageName }}-static-library
+)
+target_link_libraries (
+  {{ packageScope }}-{{ packageName }}-static-library
+  PRIVATE micro-os-plus-iii-platform-synthetic-posix-public-interface
 )
 
 if (XPACK_ENABLE_COVERAGE)

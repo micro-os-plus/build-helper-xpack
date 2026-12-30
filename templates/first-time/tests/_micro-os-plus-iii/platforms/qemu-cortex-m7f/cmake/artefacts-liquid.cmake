@@ -25,24 +25,36 @@ set (XPACK_QEMU_BINARY "qemu-system-arm")
 set (XPACK_QEMU_MACHINE_ARGS --machine mps2-an500 --cpu cortex-m7)
 set (XPACK_QEMU_EXTRA_ARGS --nographic -d unimp,guest_errors,cpu_reset)
 
-# The libraries are compiled before the platform library, so they need to get
-# the same compile options.
+# These libraries are compiled separately from the tests, and need the same
+# compile options: the common ones, and those of the platform.
 {%- if testsConfig.useObjectsLibrary %}
 prepend_compile_common_private_options (
   {{ packageScope }}-{{ packageName }}-objects-library
+)
+target_link_libraries (
+  {{ packageScope }}-{{ packageName }}-objects-library
+  PRIVATE micro-os-plus-iii-platform-qemu-cortex-m7f-public-interface
 )
 {%- elsif testsConfig.useStaticLibrary %}
 prepend_compile_common_private_options (
   {{ packageScope }}-{{ packageName }}-static-library
 )
+target_link_libraries (
+  {{ packageScope }}-{{ packageName }}-static-library
+  PRIVATE micro-os-plus-iii-platform-qemu-cortex-m7f-public-interface
+)
 {% endif %}
 
 # -----------------------------------------------------------------------------
 
-# The libraries are compiled before the platform library, so they need to get
-# the same compile options.
+# These libraries are compiled separately from the tests, and need the same
+# compile options: the common ones, and those of the platform.
 prepend_compile_common_private_options (
   micro-os-plus-micro-test-plus-static-library
+)
+target_link_libraries (
+  micro-os-plus-micro-test-plus-static-library
+  PRIVATE micro-os-plus-iii-platform-qemu-cortex-m7f-public-interface
 )
 
 # -----------------------------------------------------------------------------
