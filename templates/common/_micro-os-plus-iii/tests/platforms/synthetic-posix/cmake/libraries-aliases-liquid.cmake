@@ -70,4 +70,17 @@ message (
   "> micro-os-plus::platform -> micro-os-plus-iii-platform-synthetic-posix-interface"
 )
 
+# The same platform, with the sources of the architecture and, if used, of
+# `libucontext`, compiled only once, with the common
+# `cmsis-plus/os-app-config.h`. The tests which have their own configuration
+# must link `micro-os-plus::platform`.
+add_library (
+  micro-os-plus::platform-objects-library ALIAS
+  micro-os-plus-iii-platform-synthetic-posix-objects-library
+)
+message (
+  VERBOSE
+  "> micro-os-plus::platform-objects-library -> micro-os-plus-iii-platform-synthetic-posix-objects-library"
+)
+
 # -----------------------------------------------------------------------------

@@ -22,6 +22,14 @@ The platform is the CMake interface library
 tests link it by its generic name, `micro-os-plus::platform`. It has no sources
 of its own.
 
+To shorten the builds, the sources of the architecture and, if used, of
+`libucontext`, are also available as an objects library, compiled only once,
+`micro-os-plus::iii-platform-synthetic-posix-objects-library`, with the
+generic name `micro-os-plus::platform-objects-library`. It is compiled with
+the common `<cmsis-plus/os-app-config.h>`, so the tests which have their own
+(`mutex-stress` and `cmsis-os-validator`) link `micro-os-plus::platform`,
+which compiles the sources again for each of them.
+
 It defines the `MICRO_OS_PLUS_PLATFORM_SYNTHETIC_POSIX` macro, and links
 `micro-os-plus::architecture`, which is an alias of:
 

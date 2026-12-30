@@ -27,6 +27,20 @@
       ],
       "implementedInterfaces": [
         "micro-os-plus.platform"
+      ],
+      "cdlArtefacts": [
+        {
+          "id": "objects-library",
+          "display": "Object Files",
+          "description": "Object files with the NUCLEO-F767ZI platform with the STM32CubeMX code and startup, including the device and the architecture",
+          "type": "objectFiles",
+          "folderName": "micro-os-plus-iii-platform-nucleo-f767zi-cubemx-startup",
+          // The platform brings the device, which brings the architecture
+          // and the STM32CubeMX code.
+          "dependencies": [
+            "micro-os-plus.iii.platform.nucleo-f767zi-cubemx-startup"
+          ]
+        }
       ]
     }
   ]

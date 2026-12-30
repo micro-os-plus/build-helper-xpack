@@ -26,6 +26,13 @@ which is generated from `xcdl-library.jsonc` by the `xcdl-export` action; the
 tests link it by its generic name, `micro-os-plus::platform`, defined in
 `cmake/libraries-aliases.cmake`. It has no sources of its own.
 
+To shorten the builds, the sources of the device and of the architecture are
+also available as an objects library, compiled only once,
+`micro-os-plus::iii-platform-qemu-cortex-m3-objects-library`, with the generic
+name `micro-os-plus::platform-objects-library`. It is compiled with the common
+`<cmsis-plus/os-app-config.h>`, so the tests which have their own
+(`mutex-stress` and `cmsis-os-validator`) link `micro-os-plus::platform`.
+
 It defines two macros:
 
 - `MICRO_OS_PLUS_PLATFORM_QEMU_CORTEX_M3`, which identifies the platform

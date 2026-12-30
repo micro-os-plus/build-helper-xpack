@@ -34,9 +34,18 @@ The platform is the CMake interface library
 `CMakeLists.txt`, which is generated from `xcdl-library.jsonc` by the
 `xcdl-export` action; the tests link it by its generic name,
 `micro-os-plus::platform`, defined in `cmake/libraries-aliases.cmake`.
-Its sources are compiled with each test, not archived in a static library,
-since some of them override weak definitions (the startup hooks and the
-exception handlers), which the linker does not take from a library.
+It is not archived in a static library, since some of its sources override
+weak definitions (the startup hooks and the exception handlers), which the
+linker does not take from a library.
+
+To shorten the builds, its sources, and those of the device, of the
+architecture, and of STM32CubeMX, are also available as an objects library,
+compiled only once,
+`micro-os-plus::iii-platform-nucleo-h745zi-cm4-cubemx-objects-library`, with
+the generic name `micro-os-plus::platform-objects-library`. It is compiled
+with the common `<cmsis-plus/os-app-config.h>`, so the tests which have their
+own (`mutex-stress` and `cmsis-os-validator`) link `micro-os-plus::platform`,
+which compiles the sources again for each of them.
 
 It defines the `MICRO_OS_PLUS_PLATFORM_NUCLEO_H745ZI_CM4_CUBEMX` macro.
 

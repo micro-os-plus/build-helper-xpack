@@ -47,4 +47,17 @@ set (
   cmsis_core
 )
 
+# The same libraries, but only their headers and definitions, without the
+# sources and the link options, for the targets which must not compile them
+# again (see `artefacts.cmake`).
+set (
+  xpack_dependencies_public_libraries
+  pico_platform_headers
+  pico_runtime_init_headers
+  hardware_clocks_headers
+  hardware_gpio_headers
+  hardware_uart_headers
+  cmsis_core_headers
+)
+
 # -----------------------------------------------------------------------------

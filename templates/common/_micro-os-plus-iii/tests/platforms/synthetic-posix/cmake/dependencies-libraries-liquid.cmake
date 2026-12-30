@@ -27,6 +27,10 @@ message (
 # More libraries in addition to common ones (common-options and platform).
 # Included in `cmake/project-functions.cmake`.
 
+# `xpack_dependencies_public_libraries` has the same libraries, but only their
+# headers, without the sources, for the targets which must not compile them
+# again (see `artefacts.cmake`).
+
 # The option is defined in `definitions.cmake`.
 if (XPACK_SYNTHETIC_POSIX_USE_LIBUCONTEXT)
   # The POSIX user context library, linked to all tests.
@@ -35,8 +39,14 @@ if (XPACK_SYNTHETIC_POSIX_USE_LIBUCONTEXT)
   # other hosts are not supported.
   if (CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$")
     set (xpack_dependencies_libraries xpack-3rd-party::libucontext-x86)
+    set (xpack_dependencies_public_libraries
+         xpack-3rd-party-libucontext-x86-public-interface
+    )
   elseif (CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64|ARM64)$")
     set (xpack_dependencies_libraries xpack-3rd-party::libucontext-arm64)
+    set (xpack_dependencies_public_libraries
+         xpack-3rd-party-libucontext-arm64-public-interface
+    )
   else ()
     message (
       FATAL_ERROR
@@ -46,6 +56,7 @@ if (XPACK_SYNTHETIC_POSIX_USE_LIBUCONTEXT)
 else ()
   # The default implementation needs no other libraries.
   set (xpack_dependencies_libraries)
+  set (xpack_dependencies_public_libraries)
 endif ()
 
 # -----------------------------------------------------------------------------

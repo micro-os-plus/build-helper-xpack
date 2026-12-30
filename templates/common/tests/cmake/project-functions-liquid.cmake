@@ -23,8 +23,23 @@ message (VERBOSE "Including 'tests/cmake/project-functions.cmake'...")
 
 # `xpack_dependencies_libraries` is defined in the optional platform
 # `cmake/dependencies-libraries.cmake` file; without it, the list is empty.
+#
+# The platform and these dependencies are linked as sources, compiled for each
+# test, unless the caller passes `micro-os-plus::platform-objects-library` in
+# the list of libraries, on the platforms which define it. The tests with their
+# own `cmsis-plus/os-app-config.h` must use the sources.
 
 function (target_link_native_test_libraries name)
+  # Bring the device & architecture too.
+  set (platform_library micro-os-plus::platform)
+  set (dependencies_libraries ${xpack_dependencies_libraries})
+  if ("micro-os-plus::platform-objects-library" IN_LIST ARGN)
+    # Already in the list, and it has the same content, including the
+    # dependencies.
+    set (platform_library)
+    set (dependencies_libraries)
+  endif ()
+
   target_link_libraries (
     ${name}
     PRIVATE # The compile & link options common to all platforms.
@@ -32,14 +47,14 @@ function (target_link_native_test_libraries name)
             #
             # Library with the current test.
             ${ARGN}
-            ${xpack_dependencies_libraries}
+            ${dependencies_libraries}
 {%- if isMicroOsPlus %}
             # TODO: remove it after updating architecture dependencies.
             micro-os-plus::diag-trace
 {%- endif %}
             #
             # Platform dependency.
-            micro-os-plus::platform # bring device & architecture too
+            ${platform_library}
   )
 
   if (NOT ARGN)
@@ -56,6 +71,16 @@ endfunction ()
 # `cmake/dependencies-libraries.cmake` file; without it, the list is empty.
 
 function (target_link_cross_tests_libraries name)
+  # Bring the device & architecture too.
+  set (platform_library micro-os-plus::platform)
+  set (dependencies_libraries ${xpack_dependencies_libraries})
+  if ("micro-os-plus::platform-objects-library" IN_LIST ARGN)
+    # Already in the list, and it has the same content, including the
+    # dependencies.
+    set (platform_library)
+    set (dependencies_libraries)
+  endif ()
+
   target_link_libraries (
     ${name}
     PRIVATE # The compile & link options common to all platforms.
@@ -63,14 +88,14 @@ function (target_link_cross_tests_libraries name)
             #
             # Library with the current test.
             ${ARGN}
-            ${xpack_dependencies_libraries}
+            ${dependencies_libraries}
 {%- if isMicroOsPlus %}
             # TODO: remove it after updating architecture dependencies.
             micro-os-plus::diag-trace
 {%- endif %}
             #
             # Platform specific dependencies.
-            micro-os-plus::platform # bring device & architecture too
+            ${platform_library}
 {%- if isMicroOsPlus %}
             micro-os-plus::semihosting
 {%- endif %}

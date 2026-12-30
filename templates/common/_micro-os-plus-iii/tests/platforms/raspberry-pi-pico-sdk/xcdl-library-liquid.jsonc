@@ -35,6 +35,20 @@
       ],
       "implementedInterfaces": [
         "micro-os-plus.platform"
+      ],
+      "cdlArtefacts": [
+        {
+          "id": "objects-library",
+          "display": "Object Files",
+          "description": "Object files with the Raspberry Pi Pico platform with the Pico SDK, including the architecture",
+          "type": "objectFiles",
+          "folderName": "micro-os-plus-iii-platform-raspberry-pi-pico-sdk",
+          // The platform brings the architecture. The Pico SDK libraries are added
+          // in `cmake/artefacts.cmake`.
+          "dependencies": [
+            "micro-os-plus.iii.platform.raspberry-pi-pico-sdk"
+          ]
+        }
       ]
     }
   ]

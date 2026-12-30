@@ -38,4 +38,17 @@ message (
   "> micro-os-plus::platform -> micro-os-plus-iii-platform-nucleo-h533re-cubemx-startup-interface"
 )
 
+# The same platform, with its sources, and those of the device, of the
+# architecture, and of STM32CubeMX, compiled only once, with the common
+# `cmsis-plus/os-app-config.h`. The tests which have their own configuration
+# must link `micro-os-plus::platform`.
+add_library (
+  micro-os-plus::platform-objects-library ALIAS
+  micro-os-plus-iii-platform-nucleo-h533re-cubemx-startup-objects-library
+)
+message (
+  VERBOSE
+  "> micro-os-plus::platform-objects-library -> micro-os-plus-iii-platform-nucleo-h533re-cubemx-startup-objects-library"
+)
+
 # -----------------------------------------------------------------------------

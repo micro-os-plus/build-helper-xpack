@@ -38,4 +38,17 @@ message (
   "> micro-os-plus::platform -> micro-os-plus-iii-platform-nucleo-h533re-interface"
 )
 
+# The same platform, with its sources, and those of the device and of the
+# architecture, compiled only once, with the common
+# `cmsis-plus/os-app-config.h`. The tests which have their own configuration
+# must link `micro-os-plus::platform`.
+add_library (
+  micro-os-plus::platform-objects-library ALIAS
+  micro-os-plus-iii-platform-nucleo-h533re-objects-library
+)
+message (
+  VERBOSE
+  "> micro-os-plus::platform-objects-library -> micro-os-plus-iii-platform-nucleo-h533re-objects-library"
+)
+
 # -----------------------------------------------------------------------------

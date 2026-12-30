@@ -37,9 +37,17 @@ The platform is the CMake interface library
 `CMakeLists.txt`, which is generated from `xcdl-library.jsonc` by the
 `xcdl-export` action; the tests link it by its generic name,
 `micro-os-plus::platform`, defined in `cmake/libraries-aliases.cmake`.
-Its sources are compiled with each test, not archived in a static library,
-since some of them override weak definitions (the startup hooks and the
-exception handlers), which the linker does not take from a library.
+It is not archived in a static library, since some of its sources override
+weak definitions (the startup hooks and the exception handlers), which the
+linker does not take from a library.
+
+To shorten the builds, its sources, and those of the architecture and of the
+Pico SDK, are also available as an objects library, compiled only once,
+`micro-os-plus::iii-platform-raspberry-pi-pico-sdk-objects-library`, with the
+generic name `micro-os-plus::platform-objects-library`. It is compiled with
+the common `<cmsis-plus/os-app-config.h>`, so the tests which have their own
+(`mutex-stress` and `cmsis-os-validator`) link `micro-os-plus::platform`,
+which compiles the sources again for each of them.
 
 It defines the `MICRO_OS_PLUS_PLATFORM_RASPBERRY_PI_PICO_SDK` macro, and the
 `PICO_RUNTIME_SKIP_INIT_*` macros of the SDK hardware initialisers called
@@ -48,7 +56,9 @@ explicitly from `src/hooks.cpp`.
 It links `micro-os-plus::iii-architecture-cortexm`, the Cortex-M port. The Pico
 SDK libraries (`pico_standard_link`, `pico_crt0`, `pico_platform`,
 `pico_runtime_init`, `hardware_clocks`, `hardware_gpio`, `hardware_uart`, and
-`cmsis_core`) are linked to the tests by `cmake/dependencies-libraries.cmake`.
+`cmsis_core`) are listed in `cmake/dependencies-libraries.cmake`. They are linked
+to the objects library, in `cmake/artefacts.cmake`, and to the tests which do
+not use it.
 
 The compiler and linker options of the tests, including the linker scripts,
 are set in `cmake/common-options-library.cmake`.

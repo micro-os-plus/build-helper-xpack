@@ -24,6 +24,19 @@
       ],
       "implementedInterfaces": [
         "micro-os-plus.platform"
+      ],
+      "cdlArtefacts": [
+        {
+          "id": "objects-library",
+          "display": "Object Files",
+          "description": "Object files with the Synthetic POSIX platform, including the architecture",
+          "type": "objectFiles",
+          "folderName": "micro-os-plus-iii-platform-synthetic-posix",
+          // The platform brings the architecture.
+          "dependencies": [
+            "micro-os-plus.iii.platform.synthetic-posix"
+          ]
+        }
       ]
     }
   ]

@@ -38,4 +38,16 @@ message (
   "> micro-os-plus::platform -> micro-os-plus-iii-platform-qemu-cortex-m85-interface"
 )
 
+# The same platform, with the sources of the device and of the architecture
+# compiled only once, with the common `cmsis-plus/os-app-config.h`. The tests
+# which have their own configuration must link `micro-os-plus::platform`.
+add_library (
+  micro-os-plus::platform-objects-library ALIAS
+  micro-os-plus-iii-platform-qemu-cortex-m85-objects-library
+)
+message (
+  VERBOSE
+  "> micro-os-plus::platform-objects-library -> micro-os-plus-iii-platform-qemu-cortex-m85-objects-library"
+)
+
 # -----------------------------------------------------------------------------
