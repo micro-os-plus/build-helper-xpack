@@ -35,7 +35,7 @@ add_library (
 )
 message (
   VERBOSE
-  "> micro-os-plus::platform -> micro-os-plus-iii-platform-qemu-cortex-m55-interface"
+  "a> micro-os-plus::platform -> micro-os-plus-iii-platform-qemu-cortex-m55-interface"
 )
 
 # The same platform, with the sources of the device and of the architecture
@@ -47,7 +47,7 @@ add_library (
 )
 message (
   VERBOSE
-  "> micro-os-plus::platform-objects-library -> micro-os-plus-iii-platform-qemu-cortex-m55-objects-library"
+  "a> micro-os-plus::platform-objects-library -> micro-os-plus-iii-platform-qemu-cortex-m55-objects-library"
 )
 
 # -----------------------------------------------------------------------------

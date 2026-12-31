@@ -35,7 +35,7 @@ add_library (
 )
 message (
   VERBOSE
-  "> micro-os-plus::platform -> micro-os-plus-iii-platform-raspberry-pi-pico-sdk-interface"
+  "a> micro-os-plus::platform -> micro-os-plus-iii-platform-raspberry-pi-pico-sdk-interface"
 )
 
 # The same platform, with its sources, and those of the architecture and of the
@@ -48,7 +48,7 @@ add_library (
 )
 message (
   VERBOSE
-  "> micro-os-plus::platform-objects-library -> micro-os-plus-iii-platform-raspberry-pi-pico-sdk-objects-library"
+  "a> micro-os-plus::platform-objects-library -> micro-os-plus-iii-platform-raspberry-pi-pico-sdk-objects-library"
 )
 
 # -----------------------------------------------------------------------------

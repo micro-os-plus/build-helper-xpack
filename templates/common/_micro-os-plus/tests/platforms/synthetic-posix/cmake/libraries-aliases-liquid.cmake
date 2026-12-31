@@ -35,7 +35,7 @@ add_library (
 )
 message (
   VERBOSE
-  "> micro-os-plus::architecture -> micro-os-plus-iv-architecture-synthetic-posix-interface"
+  "a> micro-os-plus::architecture -> micro-os-plus-iv-architecture-synthetic-posix-interface"
 )
 
 # -----------------------------------------------------------------------------

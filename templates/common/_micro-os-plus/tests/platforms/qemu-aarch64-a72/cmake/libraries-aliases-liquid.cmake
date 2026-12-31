@@ -35,7 +35,7 @@ add_library (
 )
 message (
   VERBOSE
-  "> micro-os-plus::architecture -> micro-os-plus-iv-architecture-aarch64-interface"
+  "a> micro-os-plus::architecture -> micro-os-plus-iv-architecture-aarch64-interface"
 )
 
 # -----------------------------------------------------------------------------

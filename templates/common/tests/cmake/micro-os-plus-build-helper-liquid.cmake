@@ -440,7 +440,7 @@ function (xpack_display_target_lists target)
     TARGET ${target}
     PROPERTY NAME
   )
-  message (VERBOSE "> ${name}")
+  message (VERBOSE "l> ${name}")
 
   get_property (
     include_paths

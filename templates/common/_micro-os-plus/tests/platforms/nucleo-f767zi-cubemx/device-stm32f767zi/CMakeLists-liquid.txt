@@ -87,7 +87,7 @@ add_library (
 )
 message (
   VERBOSE
-  "> micro-os-plus::device-stm32f767zi -> micro-os-plus-device-stm32f767zi-interface"
+  "a> micro-os-plus::device-stm32f767zi -> micro-os-plus-device-stm32f767zi-interface"
 )
 
 # -----------------------------------------------------------------------------

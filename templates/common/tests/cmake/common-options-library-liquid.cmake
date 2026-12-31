@@ -76,7 +76,7 @@ add_library (
 )
 message (
   VERBOSE
-  "> micro-os-plus::common-options -> micro-os-plus-common-options-interface"
+  "a> micro-os-plus::common-options -> micro-os-plus-common-options-interface"
 )
 
 # -----------------------------------------------------------------------------

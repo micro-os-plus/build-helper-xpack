@@ -35,7 +35,7 @@ add_library (
 )
 message (
   VERBOSE
-  "> micro-os-plus::platform -> micro-os-plus-iii-platform-nucleo-h745zi-cm7-interface"
+  "a> micro-os-plus::platform -> micro-os-plus-iii-platform-nucleo-h745zi-cm7-interface"
 )
 
 # The same platform, with its sources, and those of the device and of the
@@ -48,7 +48,7 @@ add_library (
 )
 message (
   VERBOSE
-  "> micro-os-plus::platform-objects-library -> micro-os-plus-iii-platform-nucleo-h745zi-cm7-objects-library"
+  "a> micro-os-plus::platform-objects-library -> micro-os-plus-iii-platform-nucleo-h745zi-cm7-objects-library"
 )
 
 # -----------------------------------------------------------------------------

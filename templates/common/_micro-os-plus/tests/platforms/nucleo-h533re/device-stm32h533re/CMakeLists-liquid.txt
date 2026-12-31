@@ -82,7 +82,7 @@ add_library (
 )
 message (
   VERBOSE
-  "> micro-os-plus::device-stm32h533re -> micro-os-plus-device-stm32h533re-interface"
+  "a> micro-os-plus::device-stm32h533re -> micro-os-plus-device-stm32h533re-interface"
 )
 
 # -----------------------------------------------------------------------------

@@ -35,7 +35,7 @@ add_library (
 )
 message (
   VERBOSE
-  "> micro-os-plus::architecture -> micro-os-plus-iv-architecture-cortexm-interface"
+  "a> micro-os-plus::architecture -> micro-os-plus-iv-architecture-cortexm-interface"
 )
 
 # -----------------------------------------------------------------------------

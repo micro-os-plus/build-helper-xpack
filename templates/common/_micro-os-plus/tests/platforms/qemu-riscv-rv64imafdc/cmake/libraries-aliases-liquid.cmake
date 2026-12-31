@@ -34,7 +34,7 @@ add_library (
 )
 message (
   VERBOSE
-  "> micro-os-plus::architecture -> micro-os-plus-iv-architecture-riscv-interface"
+  "a> micro-os-plus::architecture -> micro-os-plus-iv-architecture-riscv-interface"
 )
 
 # -----------------------------------------------------------------------------

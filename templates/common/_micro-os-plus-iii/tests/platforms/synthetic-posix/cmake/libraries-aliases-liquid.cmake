@@ -46,7 +46,7 @@ add_library (
 )
 message (
   VERBOSE
-  "> micro-os-plus::architecture -> ${xpack_architecture_library_name}-interface"
+  "a> micro-os-plus::architecture -> ${xpack_architecture_library_name}-interface"
 )
 
 # This alias is for the `CMakeLists.txt` files generated from xcdl, which
@@ -57,7 +57,7 @@ add_library (
 )
 message (
   VERBOSE
-  "> micro-os-plus-architecture-public-interface -> ${xpack_architecture_library_name}-public-interface"
+  "a> micro-os-plus-architecture-public-interface -> ${xpack_architecture_library_name}-public-interface"
 )
 
 # The tests link the platform only by its generic name.
@@ -67,7 +67,7 @@ add_library (
 )
 message (
   VERBOSE
-  "> micro-os-plus::platform -> micro-os-plus-iii-platform-synthetic-posix-interface"
+  "a> micro-os-plus::platform -> micro-os-plus-iii-platform-synthetic-posix-interface"
 )
 
 # The same platform, with the sources of the architecture and, if used, of
@@ -80,7 +80,7 @@ add_library (
 )
 message (
   VERBOSE
-  "> micro-os-plus::platform-objects-library -> micro-os-plus-iii-platform-synthetic-posix-objects-library"
+  "a> micro-os-plus::platform-objects-library -> micro-os-plus-iii-platform-synthetic-posix-objects-library"
 )
 
 # -----------------------------------------------------------------------------

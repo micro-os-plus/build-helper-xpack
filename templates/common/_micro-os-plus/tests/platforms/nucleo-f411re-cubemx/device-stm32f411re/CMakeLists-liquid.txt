@@ -87,7 +87,7 @@ add_library (
 )
 message (
   VERBOSE
-  "> micro-os-plus::device-stm32f411re -> micro-os-plus-device-stm32f411re-interface"
+  "a> micro-os-plus::device-stm32f411re -> micro-os-plus-device-stm32f411re-interface"
 )
 
 # -----------------------------------------------------------------------------

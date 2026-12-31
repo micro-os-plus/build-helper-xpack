@@ -124,7 +124,7 @@ xpack_display_target_lists (micro-os-plus-platform-interface)
 # Aliases.
 add_library (micro-os-plus::platform ALIAS micro-os-plus-platform-interface)
 message (VERBOSE
-         "> micro-os-plus::platform -> micro-os-plus-platform-interface"
+         "a> micro-os-plus::platform -> micro-os-plus-platform-interface"
 )
 
 # -----------------------------------------------------------------------------
