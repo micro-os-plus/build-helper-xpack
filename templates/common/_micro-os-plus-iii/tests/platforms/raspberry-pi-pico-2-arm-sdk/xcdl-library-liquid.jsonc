@@ -27,6 +27,14 @@
         "PICO_RUNTIME_SKIP_INIT_POST_CLOCK_RESETS=1",
         "PICO_RUNTIME_SKIP_INIT_PER_CORE_ENABLE_COPROCESSORS=1"
       ],
+      "privateDefines": [
+        // The SDK `sem_init()` (`pico/sem.h`, in `pico_sync`) has the same name
+        // as the POSIX function, and replaces, without any linker message, the
+        // weak definition of the POSIX layer. Rename it where the SDK sources
+        // are compiled; it must not be public, or the POSIX function would be
+        // renamed too.
+        "sem_init=pico_sdk_sem_init"
+      ],
       "sourceFiles": [
         "src/hooks.cpp",
         "src/led-green.cpp",

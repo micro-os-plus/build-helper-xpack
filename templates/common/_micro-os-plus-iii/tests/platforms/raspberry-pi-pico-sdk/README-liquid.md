@@ -112,6 +112,15 @@ initialises it), in `cmake/dependencies-folders.cmake`; its settings
   link-time tripwires (`__wrap_printf()`, `__wrap_vsnprintf()`, and
   `__wrap_malloc()`), which fail the link with a `multiple definition` error
   if these libraries are ever linked.
+- **The SDK `sem_init()`** (`pico/sem.h`, in `pico_sync`, brought by
+  `pico_time`) has the same name as the POSIX function, and would replace the
+  weak definition of the POSIX layer, without any linker message; the first
+  `sem_wait()` would then block forever. A private definition of the platform
+  (`privateDefines` in `xcdl-library.jsonc`) renames it to
+  `pico_sdk_sem_init()` wherever the SDK sources are compiled. The programs
+  which compile these sources themselves, through `micro-os-plus::platform`,
+  get the definition in all their files, so they must not use the POSIX
+  `sem_init()`.
 - **The exception handlers** of µOS++ IIIe and of its Cortex-M port
   (`NMI_Handler()`, `HardFault_Handler()`, `SVC_Handler()`,
   `PendSV_Handler()`, and `SysTick_Handler()`) and the interrupt handlers
