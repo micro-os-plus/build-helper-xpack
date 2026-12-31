@@ -15,14 +15,12 @@
         "include"
       ],
       "publicDefines": [
-        "MICRO_OS_PLUS_PLATFORM_QEMU_CORTEX_M33",
-        // Select the device in `cmsis_device.h`.
-        "MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M33"
+        "MICRO_OS_PLUS_PLATFORM_QEMU_CORTEX_M33"
       ],
       "sourceFiles": [],
       "$comment": "The device also brings the architecture",
       "dependencies": [
-        "micro-os-plus.iii.device.qemu-cortexm"
+        "micro-os-plus.iii.device.qemu-cortex.m33"
       ],
       "implementedInterfaces": [
         "micro-os-plus.platform"
