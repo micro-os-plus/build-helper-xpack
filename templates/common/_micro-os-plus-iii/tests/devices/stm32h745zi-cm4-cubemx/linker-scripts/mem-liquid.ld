@@ -10,3 +10,6 @@ MEMORY
     RAM (xrw)  : ORIGIN = 0x10000000, LENGTH = 288K
     FLASH (rx) : ORIGIN = 0x08100000, LENGTH = 1024K
 }
+
+/* The interrupt vectors are at the start of the flash. */
+REGION_ALIAS ("VECTORS", FLASH)

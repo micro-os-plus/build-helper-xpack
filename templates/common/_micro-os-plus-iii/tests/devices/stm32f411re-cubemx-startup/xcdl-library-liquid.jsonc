@@ -57,6 +57,14 @@
       "implementedInterfaces": [
         "micro-os-plus.device"
       ]
+    },
+    {
+      "id": "micro-os-plus.iii.device.stm32f411re-cubemx-startup.linker-memory",
+      "display": "µOS++ IIIe STM32F411RE-CUBEMX-STARTUP memory map",
+      "description": "The STM32F411RE-CUBEMX-STARTUP memory map",
+      "publicLinkerScripts": [
+        "linker-scripts/mem.ld"
+      ]
     }
   ]
 }

@@ -23,7 +23,9 @@
       ],
       "$comment": "The device also brings the architecture",
       "dependencies": [
-        "micro-os-plus.iii.device.stm32f767zi-cubemx-startup"
+        "micro-os-plus.iii.device.stm32f767zi-cubemx-startup",
+        "micro-os-plus.iii.device.stm32f767zi-cubemx-startup.linker-memory",
+        "micro-os-plus.iii.architecture.cortexm.linker-sections"
       ],
       "implementedInterfaces": [
         "micro-os-plus.platform"

@@ -19,13 +19,19 @@
         // Select the device in `cmsis_device.h`.
         "MICRO_OS_PLUS_DEVICE_RASPBERRYPI_RP2040"
       ],
+      // The memory map depends on the size of the flash, which is a
+      // property of the board; it is read before the sections.
+      "publicLinkerScripts": [
+        "linker-scripts/mem.ld"
+      ],
       "sourceFiles": [
         "src/hooks.cpp",
         "src/led-green.cpp"
       ],
       "$comment": "The device also brings the architecture",
       "dependencies": [
-        "micro-os-plus.iii.device.raspberrypi-rp2040"
+        "micro-os-plus.iii.device.raspberrypi-rp2040",
+        "micro-os-plus.iii.device.raspberrypi-rp2040-linker-sections"
       ],
       "implementedInterfaces": [
         "micro-os-plus.platform"

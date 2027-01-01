@@ -22,13 +22,19 @@
         // the Pico SDK; defined by `boards/pico2.h` in the builds of the SDK.
         "PICO_RP2350A=1"
       ],
+      // The memory map depends on the size of the flash, which is a
+      // property of the board; it is read before the sections.
+      "publicLinkerScripts": [
+        "linker-scripts/mem.ld"
+      ],
       "sourceFiles": [
         "src/hooks.cpp",
         "src/led-green.cpp"
       ],
       "$comment": "The device also brings the architecture",
       "dependencies": [
-        "micro-os-plus.iii.device.raspberrypi-rp2350-arm"
+        "micro-os-plus.iii.device.raspberrypi-rp2350-arm",
+        "micro-os-plus.iii.device.raspberrypi-rp2350-arm-linker-sections"
       ],
       "implementedInterfaces": [
         "micro-os-plus.platform"

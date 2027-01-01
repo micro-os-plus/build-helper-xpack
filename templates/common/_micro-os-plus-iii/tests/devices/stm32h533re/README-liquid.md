@@ -44,10 +44,11 @@ used by the `nucleo-h533re` platform. It defines the
 
 ## Linker scripts
 
-The linker scripts are passed to the linker by the platform, in its
-`cmake/common-options-library.cmake`:
+The memory map is in `linker-scripts/mem.ld`, passed to the linker by the
+library `micro-os-plus::iii-device-stm32h533re-linker-memory`. It is from the
+`STM32H533xx_FLASH.ld` file of the device package.
 
-- `linker-scripts/mem.ld` - the memory map (the `FLASH` and `RAM` regions),
-  from the `STM32H533xx_FLASH.ld` file of the device package.
-- `linker-scripts/sections-flash.ld` - the sections, the same for all the
-  STM32 platforms.
+The sections are in the Cortex-M architecture package. **The order is
+important:** the memory map must reach the linker before the sections, so
+the platform lists the memory library before the sections library in its
+`dependencies` (see "Linker scripts" in the `README.md` of that package).

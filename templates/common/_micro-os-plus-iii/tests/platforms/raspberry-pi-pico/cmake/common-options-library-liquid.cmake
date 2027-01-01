@@ -82,12 +82,6 @@ target_link_options (
   # referred from anywhere. -u_interrupt_vectors
   # nano has no exceptions. -specs=nano.specs
   -Wl,--gc-sections
-  # The memory map depends on the size of the flash, which is a property of
-  # the board, so it is defined here; the sections are defined by the device
-  # package, in the folder set in `cmake/definitions.cmake`.
-  # Prefer absolute paths over paths relative to the build folder.
-  -T${CMAKE_SOURCE_DIR}/platforms/raspberry-pi-pico/linker-scripts/mem.ld
-  -T${xpack_device_linker_scripts_folder}/sections-flash.ld
 )
 
 if ("${CMAKE_C_COMPILER_VERSION}" VERSION_GREATER_EQUAL "12.0.0")

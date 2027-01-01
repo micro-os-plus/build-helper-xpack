@@ -17,7 +17,7 @@
  * `device-stm32h533ret6-cubemx` package: the 512 KB of flash, and the
  * 272 KB of contiguous SRAM.
  *
- * The sections are defined in `sections-flash.ld`.
+ * The sections are defined by the Cortex-M architecture package.
  */
 
 MEMORY
@@ -25,3 +25,6 @@ MEMORY
     RAM (xrw)   : ORIGIN = 0x20000000, LENGTH = 272K
     FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 512K
 }
+
+/* The interrupt vectors are at the start of the flash. */
+REGION_ALIAS ("VECTORS", FLASH)

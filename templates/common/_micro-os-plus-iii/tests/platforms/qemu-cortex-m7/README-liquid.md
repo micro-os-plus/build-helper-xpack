@@ -42,10 +42,9 @@ It defines two macros:
 It links `micro-os-plus::iii-device-qemu-cortexm`, the device, which also
 brings `micro-os-plus::iii-architecture-cortexm`, the Cortex-M port.
 
-The compiler and linker options of the tests, including the linker scripts,
-are set in `cmake/common-options-library.cmake`; the folder of the linker
-scripts, and the name of the memory map script, are set in
-`cmake/definitions.cmake`.
+The compiler and linker options of the tests are set in
+`cmake/common-options-library.cmake`; the linker scripts are passed by the
+libraries listed in the dependencies of the platform.
 
 ## Include folders
 
@@ -77,8 +76,9 @@ The tests are built for the following memory range:
 The main stack (3 KB) is at the top of `RAM`; the free store is between the
 end of the static data and the main stack.
 
-The memory map is in `linker-scripts/mem-mps2-an500.ld`, and the sections
-are in `linker-scripts/sections-flash.ld`, both in the device package.
+The memory map is in `linker-scripts/mem-mps2-an500.ld`, in the device package,
+and the sections are in `linker-scripts/sections-flash.ld`, in the Cortex-M
+architecture package.
 
 ## QEMU invocation
 

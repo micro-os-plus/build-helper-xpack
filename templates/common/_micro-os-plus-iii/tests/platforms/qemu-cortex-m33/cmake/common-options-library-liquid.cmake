@@ -92,15 +92,6 @@ if ("${CMAKE_C_COMPILER_VERSION}" VERSION_GREATER_EQUAL "12.0.0")
   )
 endif ()
 
-target_link_options (
-  micro-os-plus-common-options-interface
-  INTERFACE
-  # The linker scripts are in the device package, but which one to use is a
-  # platform decision, defined in `cmake/definitions.cmake`.
-  -T${xpack_device_linker_scripts_folder}/${xpack_device_linker_script_file_name}
-  -T${xpack_device_linker_scripts_folder}/sections-flash.ld
-)
-
 xpack_display_target_lists (micro-os-plus-common-options-interface)
 
 # -----------------------------------------------------------------------------

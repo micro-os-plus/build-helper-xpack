@@ -23,7 +23,9 @@
       ],
       "$comment": "The device also brings the architecture",
       "dependencies": [
-        "micro-os-plus.iii.device.stm32h745zi-cm4"
+        "micro-os-plus.iii.device.stm32h745zi-cm4",
+        "micro-os-plus.iii.device.stm32h745zi-cm4.linker-memory",
+        "micro-os-plus.iii.architecture.cortexm.linker-sections"
       ],
       "implementedInterfaces": [
         "micro-os-plus.platform"

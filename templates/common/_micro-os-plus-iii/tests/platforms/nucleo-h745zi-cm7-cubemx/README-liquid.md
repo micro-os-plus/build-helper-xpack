@@ -53,8 +53,9 @@ It links `micro-os-plus::iii-device-stm32h745zi-cm7-cubemx`, the device,
 which also brings `micro-os-plus::iii-architecture-cortexm`, the Cortex-M
 port.
 
-The compiler and linker options of the tests, including the linker scripts,
-are set in `cmake/common-options-library.cmake`.
+The compiler and linker options of the tests are set in
+`cmake/common-options-library.cmake`; the linker scripts are passed by the
+libraries listed in the dependencies of the platform.
 
 ## Include folders
 
@@ -110,8 +111,8 @@ The main stack (3 KB) is at the top of `RAM`; the free store is between the
 end of the static data and the main stack.
 
 The memory map is in `devices/stm32h745zi-cm7-cubemx/linker-scripts/mem.ld`;
-the sections are in
-`devices/stm32h745zi-cm7-cubemx/linker-scripts/sections-flash.ld`.
+the sections are in `linker-scripts/sections-flash.ld`, in the Cortex-M
+architecture package.
 
 ## OpenOCD invocation
 

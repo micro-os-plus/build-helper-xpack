@@ -97,16 +97,6 @@ if ("${CMAKE_C_COMPILER_VERSION}" VERSION_GREATER_EQUAL "12.0.0")
   )
 endif ()
 
-target_link_options (
-  micro-os-plus-common-options-interface
-  INTERFACE
-  # The linker scripts are in the device folder, but which ones to use is a
-  # platform decision. Prefer absolute paths over paths relative to the build
-  # folder.
-  -T${CMAKE_SOURCE_DIR}/devices/stm32f411re-cubemx-startup/linker-scripts/mem.ld
-  -T${CMAKE_SOURCE_DIR}/devices/stm32f411re-cubemx-startup/linker-scripts/sections-flash.ld
-)
-
 xpack_display_target_lists (micro-os-plus-common-options-interface)
 
 # -----------------------------------------------------------------------------

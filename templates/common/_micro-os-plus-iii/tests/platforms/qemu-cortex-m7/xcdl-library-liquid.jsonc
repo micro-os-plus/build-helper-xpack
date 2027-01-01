@@ -20,7 +20,9 @@
       "sourceFiles": [],
       "$comment": "The device also brings the architecture",
       "dependencies": [
-        "micro-os-plus.iii.device.qemu-cortex.m7"
+        "micro-os-plus.iii.device.qemu-cortex.m7",
+        "micro-os-plus.iii.device.qemu-cortexm.linker-memory-mps2-an500",
+        "micro-os-plus.iii.architecture.cortexm.linker-sections"
       ],
       "implementedInterfaces": [
         "micro-os-plus.platform"

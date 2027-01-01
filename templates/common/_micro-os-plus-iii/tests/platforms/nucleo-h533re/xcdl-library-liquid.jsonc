@@ -23,7 +23,9 @@
       ],
       "$comment": "The device also brings the architecture",
       "dependencies": [
-        "micro-os-plus.iii.device.stm32h533re"
+        "micro-os-plus.iii.device.stm32h533re",
+        "micro-os-plus.iii.device.stm32h533re.linker-memory",
+        "micro-os-plus.iii.architecture.cortexm.linker-sections"
       ],
       "implementedInterfaces": [
         "micro-os-plus.platform"

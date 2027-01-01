@@ -63,8 +63,9 @@ It defines the following macros:
 It links `micro-os-plus::iii-device-raspberrypi-rp2040`, the device, which
 also brings `micro-os-plus::iii-architecture-cortexm`, the Cortex-M port.
 
-The compiler and linker options of the tests, including the linker scripts,
-are set in `cmake/common-options-library.cmake`.
+The compiler and linker options of the tests are set in
+`cmake/common-options-library.cmake`; the linker scripts are passed by the
+platform library, and by those listed in its dependencies.
 
 ## Include folders
 

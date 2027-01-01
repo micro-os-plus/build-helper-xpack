@@ -45,15 +45,11 @@ device package are used.
 
 ## Linker scripts
 
-The linker scripts are passed to the linker by the platform, in its
-`cmake/common-options-library.cmake`:
+The memory map is in `linker-scripts/mem.ld`, passed to the linker by the
+library `micro-os-plus::iii-device-stm32h533re-cubemx-startup-linker-memory`. It is from the
+`STM32H533xx_FLASH.ld` file of the device package.
 
-- `linker-scripts/mem.ld` - the memory map (the `FLASH` and `RAM` regions),
-  from the `STM32H533xx_FLASH.ld` file of the device package.
-- `linker-scripts/sections-flash.ld` - the sections, the same for all the
-  STM32 platforms.
-
-The linker options `--wrap=main` and `--wrap=__libc_init_array` intercept
-the calls of the CubeMX `Reset_Handler`, and
-`--defsym=_interrupt_vectors=g_pfnVectors` defines the symbol expected by
-the µOS++ startup code as the CubeMX vector table.
+The sections are in the Cortex-M architecture package. **The order is
+important:** the memory map must reach the linker before the sections, so
+the platform lists the memory library before the sections library in its
+`dependencies` (see "Linker scripts" in the `README.md` of that package).

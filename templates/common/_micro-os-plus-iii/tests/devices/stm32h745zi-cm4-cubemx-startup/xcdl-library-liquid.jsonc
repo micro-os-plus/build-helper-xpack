@@ -58,6 +58,14 @@
       "implementedInterfaces": [
         "micro-os-plus.device"
       ]
+    },
+    {
+      "id": "micro-os-plus.iii.device.stm32h745zi-cm4-cubemx-startup.linker-memory",
+      "display": "µOS++ IIIe STM32H745ZI-CM4-CUBEMX-STARTUP memory map",
+      "description": "The STM32H745ZI-CM4-CUBEMX-STARTUP memory map",
+      "publicLinkerScripts": [
+        "linker-scripts/mem.ld"
+      ]
     }
   ]
 }
