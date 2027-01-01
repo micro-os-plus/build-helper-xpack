@@ -48,9 +48,8 @@ set (
   # and `-O1` that reduces the size to about 490K.
   $<$<CONFIG:Debug>:-Og>
 
-  -mcpu=cortex-m4
-  -mthumb
-  -mfloat-abi=hard
+  # The processor options (`-mcpu`, `-mthumb`, `-mfpu`, `-mfloat-abi`)
+  # are defined by the device.
   # -fno-move-loop-invariants
   # Embedded builds must be warning free.
   -Werror

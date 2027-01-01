@@ -17,6 +17,22 @@
       "publicDefines": [
         "MICRO_OS_PLUS_DEVICE_STM32H745ZI"
       ],
+      "publicCompilerOptions": {
+        // The processor and the floating point ABI of the device, needed both
+        // to compile and to link.
+        "target": [
+          "-mcpu=cortex-m7",
+          "-mthumb",
+          "-mfpu=fpv5-d16",
+          "-mfloat-abi=hard"
+        ],
+        "linker": [
+          "-mcpu=cortex-m7",
+          "-mthumb",
+          "-mfpu=fpv5-d16",
+          "-mfloat-abi=hard"
+        ]
+      },
       "sourceFiles": [
         "src/exception-handlers.cpp",
         "src/system-stm32h745xx.cpp",

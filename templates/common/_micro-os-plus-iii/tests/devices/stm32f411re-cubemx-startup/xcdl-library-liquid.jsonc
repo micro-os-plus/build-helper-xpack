@@ -18,11 +18,23 @@
         "MICRO_OS_PLUS_DEVICE_STM32F411RE"
       ],
       "publicCompilerOptions": {
+        // The processor and the floating point ABI of the device, needed both
+        // to compile and to link.
+        "target": [
+          "-mcpu=cortex-m4",
+          "-mthumb",
+          "-mfpu=fpv4-sp-d16",
+          "-mfloat-abi=hard"
+        ],
         // `--wrap=main` and `--wrap=__libc_init_array` intercept the calls from
         // the CubeMX `Reset_Handler` (see `src/wraps.c`); the
         // `_interrupt_vectors` symbol, expected by the µOS++ startup code, is
         // the CubeMX vector table.
         "linker": [
+          "-mcpu=cortex-m4",
+          "-mthumb",
+          "-mfpu=fpv4-sp-d16",
+          "-mfloat-abi=hard",
           "-Wl,--wrap=main",
           "-Wl,--wrap=__libc_init_array",
           "-Wl,--defsym=_interrupt_vectors=g_pfnVectors"

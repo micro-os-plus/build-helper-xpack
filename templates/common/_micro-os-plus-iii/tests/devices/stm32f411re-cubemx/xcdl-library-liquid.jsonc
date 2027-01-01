@@ -17,6 +17,22 @@
       "publicDefines": [
         "MICRO_OS_PLUS_DEVICE_STM32F411RE"
       ],
+      "publicCompilerOptions": {
+        // The processor and the floating point ABI of the device, needed both
+        // to compile and to link.
+        "target": [
+          "-mcpu=cortex-m4",
+          "-mthumb",
+          "-mfpu=fpv4-sp-d16",
+          "-mfloat-abi=hard"
+        ],
+        "linker": [
+          "-mcpu=cortex-m4",
+          "-mthumb",
+          "-mfpu=fpv4-sp-d16",
+          "-mfloat-abi=hard"
+        ]
+      },
       "sourceFiles": [
         "src/exception-handlers.cpp",
         "src/vectors-stm32f411xe.c"

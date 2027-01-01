@@ -17,6 +17,22 @@
       "publicDefines": [
         "MICRO_OS_PLUS_DEVICE_STM32H533RE"
       ],
+      "publicCompilerOptions": {
+        // The processor and the floating point ABI of the device, needed both
+        // to compile and to link.
+        "target": [
+          "-mcpu=cortex-m33",
+          "-mthumb",
+          "-mfpu=fpv5-sp-d16",
+          "-mfloat-abi=hard"
+        ],
+        "linker": [
+          "-mcpu=cortex-m33",
+          "-mthumb",
+          "-mfpu=fpv5-sp-d16",
+          "-mfloat-abi=hard"
+        ]
+      },
       "sourceFiles": [
         "src/exception-handlers.cpp",
         "src/vectors-stm32h533xx.c"

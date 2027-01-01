@@ -50,9 +50,8 @@ set (
 
   # The Cortex-M33 core of the STM32H533 has the single precision FPU and
   # the DSP extension.
-  -mcpu=cortex-m33
-  -mthumb
-  -mfloat-abi=hard
+  # The processor options (`-mcpu`, `-mthumb`, `-mfpu`, `-mfloat-abi`)
+  # are defined by the device.
   # -fno-move-loop-invariants
   # Embedded builds must be warning free.
   -Werror
