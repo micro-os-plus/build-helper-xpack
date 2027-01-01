@@ -54,19 +54,6 @@
  */
 #define OS_USE_SEMIHOSTING_SYSCALLS
 
-/**
- * @brief Report the backward steps of the high resolution clock,
- * instead of failing.
- *
- * @details
- * QEMU raises the SysTick pending flag some time after the counter
- * reloaded, so a read in between cannot detect the wrap, and the high
- * resolution clock steps back. The `unit-cpp-api` test (`clocks.cpp`)
- * reports these steps, and the largest one, instead of failing; it
- * defaults to 0 on the other platforms.
- */
-#define OS_TEST_HRCLOCK_BACKWARDS_REPORT_ONLY 1
-
 // ----------------------------------------------------------------------------
 
 #endif // PLATFORM_QEMU_CORTEX_M85_PLATFORM_H_
