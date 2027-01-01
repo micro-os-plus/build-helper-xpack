@@ -18,14 +18,6 @@
         "MICRO_OS_PLUS_DEVICE_STM32F411RE"
       ],
       "publicCompilerOptions": {
-        // Silence the warnings in the STM32CubeMX code, the HAL drivers, and the
-        // CMSIS headers. These options are public, so they also apply to the
-        // RTOS and to the test sources; they will be limited to the CubeMX
-        // sources when the object libraries of the device package are used.
-        "warnings": [
-          "-Wno-padded",
-          "-Wno-unused-parameter"
-        ],
         // `--wrap=main` and `--wrap=__libc_init_array` intercept the calls from
         // the CubeMX `Reset_Handler` (see `src/wraps.c`); the
         // `_interrupt_vectors` symbol, expected by the µOS++ startup code, is

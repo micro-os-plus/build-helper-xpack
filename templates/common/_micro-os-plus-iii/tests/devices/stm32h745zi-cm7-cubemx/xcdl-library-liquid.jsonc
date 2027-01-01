@@ -17,29 +17,6 @@
       "publicDefines": [
         "MICRO_OS_PLUS_DEVICE_STM32H745ZI"
       ],
-      "publicCompilerOptions": {
-        // Silence the warnings in the STM32CubeMX code, the HAL drivers, and the
-        // CMSIS headers. These options are public, so they also apply to the
-        // RTOS and to the test sources; they will be limited to the CubeMX
-        // sources when the object libraries of the device package are used.
-        // The options valid only for C use a CMake generator expression.
-        "warnings": [
-          "$<$<COMPILE_LANGUAGE:C>:-Wno-bad-function-cast>",
-          "$<$<COMPILE_LANGUAGE:C>:-Wno-missing-prototypes>",
-          "$<$<COMPILE_LANGUAGE:C>:-Wno-nested-externs>",
-          "-Wno-cast-align",
-          "-Wno-conversion",
-          "-Wno-duplicated-branches",
-          "-Wno-missing-declarations",
-          "-Wno-padded",
-          "-Wno-redundant-decls",
-          "-Wno-sign-conversion",
-          "-Wno-switch-default",
-          "-Wno-switch-enum",
-          "-Wno-undef",
-          "-Wno-unused-parameter"
-        ]
-      },
       "sourceFiles": [
         "src/exception-handlers.cpp",
         "src/vectors-stm32h745xx.c"

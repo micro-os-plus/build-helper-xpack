@@ -17,16 +17,6 @@
       "publicDefines": [
         "MICRO_OS_PLUS_DEVICE_STM32F411RE"
       ],
-      "publicCompilerOptions": {
-        // Silence the warnings in the STM32CubeMX code, the HAL drivers, and the
-        // CMSIS headers. These options are public, so they also apply to the
-        // RTOS and to the test sources; they will be limited to the CubeMX
-        // sources when the object libraries of the device package are used.
-        "warnings": [
-          "-Wno-padded",
-          "-Wno-unused-parameter"
-        ]
-      },
       "sourceFiles": [
         "src/exception-handlers.cpp",
         "src/vectors-stm32f411xe.c"
