@@ -33,7 +33,7 @@ message (
 # They are listed explicitly; `pico_stdlib` and `pico_runtime` must not be
 # linked, since they bring the SDK C library interface, stdio, printf, and
 # malloc, which conflict with those of µOS++ IIIe (see
-# `src/pico-sdk-integration.c`).
+# the `-sdk` device, and `src/pico-sdk-integration.c`).
 set (
   xpack_dependencies_libraries
   pico_standard_link

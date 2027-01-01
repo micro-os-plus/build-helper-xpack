@@ -27,22 +27,14 @@
         "PICO_RUNTIME_SKIP_INIT_POST_CLOCK_RESETS=1",
         "PICO_RUNTIME_SKIP_INIT_PER_CORE_ENABLE_COPROCESSORS=1"
       ],
-      "privateDefines": [
-        // The SDK `sem_init()` (`pico/sem.h`, in `pico_sync`) has the same name
-        // as the POSIX function, and replaces, without any linker message, the
-        // weak definition of the POSIX layer. Rename it where the SDK sources
-        // are compiled; it must not be public, or the POSIX function would be
-        // renamed too.
-        "sem_init=pico_sdk_sem_init"
-      ],
       "sourceFiles": [
         "src/hooks.cpp",
         "src/led-green.cpp",
         "src/pico-sdk-integration.c"
       ],
-      "$comment": "The device is defined by the Pico SDK libraries, which are not XCDL components; the tests link them from cmake/dependencies-libraries.cmake",
+      "$comment": "The Pico SDK libraries are not XCDL components; the tests link them from cmake/dependencies-libraries.cmake",
       "dependencies": [
-        "micro-os-plus.iii.architecture.cortexm"
+        "micro-os-plus.iii.device.raspberrypi-rp2350-arm-sdk"
       ],
       "implementedInterfaces": [
         "micro-os-plus.platform"
@@ -51,10 +43,10 @@
         {
           "id": "objects-library",
           "display": "Object Files",
-          "description": "Object files with the Raspberry Pi Pico 2 Arm platform with the Pico SDK, including the architecture",
+          "description": "Object files with the Raspberry Pi Pico 2 Arm platform with the Pico SDK, including the device and the architecture",
           "type": "objectFiles",
           "folderName": "micro-os-plus-iii-platform-raspberry-pi-pico-2-arm-sdk",
-          // The platform brings the architecture. The Pico SDK libraries are added
+          // The platform brings the device and the architecture. The Pico SDK libraries are added
           // in `cmake/artefacts.cmake`.
           "dependencies": [
             "micro-os-plus.iii.platform.raspberry-pi-pico-2-arm-sdk"

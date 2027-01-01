@@ -7,14 +7,15 @@ Support files for building the Cortex-M0+ tests to run on the Raspberry Pi
 Pico board, with the
 [Pico SDK](https://www.raspberrypi.com/documentation/pico-sdk/).
 
-The device is defined by the Pico SDK (the second stage bootloader, the
-interrupt vectors and the reset handler, the linker script, the CMSIS
-headers, and the drivers); the
-`@micro-os-plus/micro-os-plus-iii-devices-raspberrypi` package is not used.
+The device is `micro-os-plus::iii-device-raspberrypi-rp2040-sdk`, from the
+`@micro-os-plus/micro-os-plus-iii-devices-raspberrypi` package; the startup
+code, the linker script, the CMSIS headers, and the drivers are those of
+the Pico SDK.
 
 For the same tests without the Pico SDK libraries, see `raspberry-pi-pico`.
 
 The code is compiled with `-mcpu=cortex-m0plus` and `-mfloat-abi=soft`.
+The processor options are set by the device.
 
 ## Prerequisites
 
@@ -69,7 +70,7 @@ The folders passed to the compiler are:
 
 - `include`, with `<cmsis-plus/os-app-config.h>`,
   `<cmsis-plus/platform.h>`,
-  `<micro-os-plus/micro-test-plus-defines.h>`, `<cmsis_device.h>`, and
+  `<micro-os-plus/micro-test-plus-defines.h>`, and
   `<raspberry-pi-pico-sdk/led-green.h>`, `<test-tiny-usart.h>`, and
   `<raspberry-pi-pico-sdk/tiny-usart.h>`
 
@@ -82,10 +83,12 @@ The folders passed to the compiler are:
 - `src/led-green.cpp` - the `platform::led_green` driver of the green LED of
   the board (`PICO_DEFAULT_LED_PIN`), implemented with the GPIO driver of
   the SDK (`hardware_gpio`).
-- `src/pico-sdk-integration.c` - `runtime_init()` (the entry from the SDK
-  reset handler into the µOS++ IIIe startup), `SysTick_Handler()` (the RTOS
-  system timer), `hard_assertion_failure()` (the failed `hard_assert()` in
-  release builds), and the link-time tripwires.
+- `src/pico-sdk-integration.c` - the link-time tripwires.
+
+`<cmsis_device.h>`, `runtime_init()` (the entry from the SDK reset handler
+into the µOS++ IIIe startup), `SysTick_Handler()` (the RTOS system timer),
+and `hard_assertion_failure()` (the failed `hard_assert()` in release
+builds) are provided by the device.
 
 ## Pico SDK integration
 
@@ -115,8 +118,8 @@ initialises it), in `cmake/dependencies-folders.cmake`; its settings
 - **The SDK `sem_init()`** (`pico/sem.h`, in `pico_sync`, brought by
   `pico_time`) has the same name as the POSIX function, and would replace the
   weak definition of the POSIX layer, without any linker message; the first
-  `sem_wait()` would then block forever. A private definition of the platform
-  (`privateDefines` in `xcdl-library.jsonc`) renames it to
+  `sem_wait()` would then block forever. A private definition of the device
+  (`privateDefines`) renames it to
   `pico_sdk_sem_init()` wherever the SDK sources are compiled. The programs
   which compile these sources themselves, through `micro-os-plus::platform`,
   get the definition in all their files, so they must not use the POSIX
@@ -142,7 +145,7 @@ The startup sequence is:
 1. The SDK reset handler (`_reset_handler()` in `pico_crt0`) copies the
    `.data` sections, clears the `.bss` section, and calls `runtime_init()`.
 2. `runtime_init()`, which without `pico_runtime` is only an empty weak
-   function, is replaced by the platform, and calls the µOS++ IIIe
+   function, is replaced by the device, and calls the µOS++ IIIe
    `Reset_Handler()`, which never returns; the SDK `main()` and `exit()`
    calls are not reached.
 3. `Reset_Handler()` disables the interrupts, fills the main stack with the

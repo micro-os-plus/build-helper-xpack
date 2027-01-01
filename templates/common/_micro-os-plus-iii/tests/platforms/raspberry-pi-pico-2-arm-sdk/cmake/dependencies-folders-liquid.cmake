@@ -42,11 +42,11 @@ set (
   "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/chan-fatfs"
   #
   # Platform specific dependencies.
-  # The device is defined by the Pico SDK (the boot stage 2, the vectors,
-  # the linker script, the CMSIS headers, and the drivers), so the
-  # `micro-os-plus-iii-devices-raspberrypi` package is not used, and
-  # neither is `arm-cmsis-core`.
+  # The `-sdk` device of the `raspberrypi` package; the boot image, the
+  # vectors, the linker script, the CMSIS headers, and the drivers are those
+  # of the Pico SDK, so `arm-cmsis-core` is not used.
   "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-os-plus-iii-architecture-cortexm"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/micro-os-plus-iii-devices-raspberrypi"
   # The top folder of the SDK can be added as a subdirectory; it initialises
   # the SDK (`pico_sdk_init.cmake`) and defines its INTERFACE libraries.
   "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/raspberrypi-pico-sdk"
