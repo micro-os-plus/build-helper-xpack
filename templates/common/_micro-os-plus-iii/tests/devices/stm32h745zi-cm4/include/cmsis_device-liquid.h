@@ -34,6 +34,11 @@
 // ----------------------------------------------------------------------------
 
 #pragma GCC diagnostic push
+// The structures defined by the CubeMX HAL headers are padded.
+#pragma GCC diagnostic ignored "-Wpadded"
+// The H7 HAL headers test macros which may not be defined, such as
+// `USE_FLASH_ECC`.
+#pragma GCC diagnostic ignored "-Wundef"
 #if defined(__cplusplus)
 #pragma GCC diagnostic ignored "-Wuseless-cast"
 #pragma GCC diagnostic ignored "-Wvolatile"

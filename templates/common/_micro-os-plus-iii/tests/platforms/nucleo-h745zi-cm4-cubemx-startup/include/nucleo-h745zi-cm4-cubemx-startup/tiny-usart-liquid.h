@@ -42,6 +42,8 @@
 #if defined(__GNUC__) // Both GCC and Clang, since Clang defines it too.
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wold-style-cast"
+// The structures of the BSP header are padded.
+#pragma GCC diagnostic ignored "-Wpadded"
 #endif // defined(__GNUC__)
 
 #if defined(__GNUC__) && !defined(__clang__) // GCC only.
