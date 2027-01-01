@@ -43,9 +43,8 @@ target_compile_definitions (
 
 set (
   xpack_platform_common_options
-  -mcpu=cortex-m33+nodsp
-  -mthumb
-  -mfloat-abi=soft
+  # The processor options (`-mcpu`, `-mthumb`, `-mfloat-abi`, and, with an
+  # FPU, `-mfpu`) are defined by the device.
   # -fno-move-loop-invariants
   # Embedded builds must be warning free.
   -Werror

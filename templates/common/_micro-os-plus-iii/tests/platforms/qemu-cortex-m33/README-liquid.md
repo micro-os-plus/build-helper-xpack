@@ -11,7 +11,7 @@ linker scripts) are in the
 `@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm` package (CMake
 target `micro-os-plus::iii-device-qemu-cortexm`).
 
-The code is compiled with `-mcpu=cortex-m33+nodsp` and `-mfloat-abi=soft`.
+The code is compiled with `-mcpu=cortex-m33` and `-mfloat-abi=hard`.
 
 ## Prerequisites
 

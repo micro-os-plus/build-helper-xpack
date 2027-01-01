@@ -45,10 +45,8 @@ set (
   xpack_platform_common_options
   # The AN555 image of QEMU provides a Cortex-M85 without the PACBTI
   # extension; `-mcpu=cortex-m85` requires GCC 13 or later.
-  -mcpu=cortex-m85+nopacbti
-  -mthumb
-  # -mfloat-abi=soft
-  -mfloat-abi=hard
+  # The processor options (`-mcpu`, `-mthumb`, `-mfloat-abi`, and, with an
+  # FPU, `-mfpu`) are defined by the device.
   # -fno-move-loop-invariants
   # Embedded builds must be warning free.
   -Werror
