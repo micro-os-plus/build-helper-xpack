@@ -43,11 +43,8 @@ target_compile_definitions (
 
 set (
   xpack_platform_common_options
-  # The Cortex-M33 cores of the RP2350 have the single precision FPU
-  # and the DSP extension.
-  -mcpu=cortex-m33
-  -mthumb
-  -mfloat-abi=hard
+  # The processor options (`-mcpu`, `-mthumb`, `-mfloat-abi`, and, with an
+  # FPU, `-mfpu`) are defined by the device.
   # -fno-move-loop-invariants
   # Embedded builds must be warning free.
   -Werror
