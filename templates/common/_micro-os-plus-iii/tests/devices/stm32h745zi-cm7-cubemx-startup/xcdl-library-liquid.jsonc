@@ -4,7 +4,7 @@
   "$schema": "https://xpack.github.io/xcdl/schemas/xcdl-2.0.0.json",
   "minimumXcdlRequired": "2.0.0",
   "license": "MIT",
-  "copyright": "Copyright (c) {{currentYear}} Liviu Ionescu. All rights reserved.",
+  "copyright": "Copyright (c) 2026-{{currentYear}} Liviu Ionescu. All rights reserved.",
   "description": "The STM32H745ZI Cortex-M7 device components with the STM32CubeMX code and startup",
   "cdlComponents": [
     {
