@@ -95,7 +95,7 @@ endif ()
 # instead of armv7l.
 
 # -flto seems ok now with clang too, but on Linux it requires -fuse-ld=lld
-list (APPEND xpack_platform_common_args $<$<CONFIG:Release,MinSizeRel>:-flto>)
+list (APPEND xpack_platform_common_args $<$<CONFIG:Release,MinSizeRel>:-flto=auto>)
 
 # On Windows, the default `ar` of the system GCC (MinGW) does not index the
 # LTO objects, so the programs fail to link with the static libraries. Use

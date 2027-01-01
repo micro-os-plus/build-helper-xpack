@@ -52,9 +52,8 @@ set (
   # -fno-move-loop-invariants
   # Embedded builds must be warning free.
   -Werror
-  # -flto fails to run on QEMU.
-  # $<$<CONFIG:Release>:-flto>
-  # $<$<CONFIG:MinSizeRel>:-flto>
+  $<$<CONFIG:Release>:-flto=auto>
+  $<$<CONFIG:MinSizeRel>:-flto=auto>
   $<$<CONFIG:Debug>:-fno-omit-frame-pointer>
   # ... libs-c/src/stdlib/exit.c:132:46
   # $<$<CXX_COMPILER_ID:GNU>:-Wno-missing-attributes>

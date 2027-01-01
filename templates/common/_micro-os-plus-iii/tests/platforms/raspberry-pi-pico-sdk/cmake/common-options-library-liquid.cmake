@@ -49,9 +49,8 @@ set (
   # -fno-move-loop-invariants
   # Embedded builds must be warning free.
   -Werror
-  # -flto is not used, for consistency with the other platforms.
-  # $<$<CONFIG:Release>:-flto>
-  # $<$<CONFIG:MinSizeRel>:-flto>
+  $<$<CONFIG:Release>:-flto=auto>
+  $<$<CONFIG:MinSizeRel>:-flto=auto>
   $<$<CONFIG:Debug>:-fno-omit-frame-pointer>
   # parameter passing for argument of type
   # 'os::rtos::memory::allocator_stateless_default_resource<os::rtos::thread>'
