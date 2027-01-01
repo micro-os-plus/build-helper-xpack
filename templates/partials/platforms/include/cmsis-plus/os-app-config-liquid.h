@@ -27,18 +27,26 @@
 // their upper bounds and their timeouts from it; the lower bounds and the
 // checks of the order of the events are not affected.
 #if !defined(OS_INTEGER_TEST_STALL_TICKS)
-#if defined(MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M0) \
-    || defined(MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M3) \
-    || defined(MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M4) \
-    || defined(MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M7) \
-    || defined(MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M33) \
-    || defined(MICRO_OS_PLUS_DEVICE_QEMU_CORTEX_M55) || defined(__APPLE__) \
+#if defined(MICRO_OS_PLUS_DEVICE_QEMU_CORTEXM) || defined(__APPLE__) \
     || defined(__linux__)
 #define OS_INTEGER_TEST_STALL_TICKS (10)
 #else
 #define OS_INTEGER_TEST_STALL_TICKS (3)
 #endif
 #endif // !defined(OS_INTEGER_TEST_STALL_TICKS)
+
+// The ticks that the tests add to the delays and to the timeouts which give
+// a thread the time to do something. Zero on a physical board, so that the
+// timings are those written in the tests; the limits which are strict only
+// there also depend on it.
+#if !defined(OS_INTEGER_TEST_EXTRA_TICKS)
+#if defined(MICRO_OS_PLUS_DEVICE_QEMU_CORTEXM) || defined(__APPLE__) \
+    || defined(__linux__)
+#define OS_INTEGER_TEST_EXTRA_TICKS (10)
+#else
+#define OS_INTEGER_TEST_EXTRA_TICKS (0)
+#endif
+#endif // !defined(OS_INTEGER_TEST_EXTRA_TICKS)
 
 // Cortex-M.
 #if defined(__ARM_ARCH_PROFILE) && (__ARM_ARCH_PROFILE == 'M')
