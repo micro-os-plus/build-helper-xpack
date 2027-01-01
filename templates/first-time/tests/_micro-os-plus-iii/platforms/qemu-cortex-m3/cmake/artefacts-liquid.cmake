@@ -28,20 +28,16 @@ set (XPACK_QEMU_EXTRA_ARGS --nographic -d unimp,guest_errors,cpu_reset)
 # These libraries are compiled separately from the tests, and need the same
 # compile options: the common ones, and those of the platform.
 {%- if testsConfig.useObjectsLibrary %}
-prepend_compile_common_private_options (
-  {{ packageScope }}-{{ packageName }}-objects-library
-)
-target_link_libraries (
-  {{ packageScope }}-{{ packageName }}-objects-library
-  PRIVATE micro-os-plus-iii-platform-qemu-cortex-m3-public-interface
+xpack_prepend_common_compile_options (
+  {{ packageScope }}-{{ packageName }}-objects-library PRIVATE
+  micro-os-plus::common-options
+  micro-os-plus-iii-platform-qemu-cortex-m3-public-interface
 )
 {%- elsif testsConfig.useStaticLibrary %}
-prepend_compile_common_private_options (
-  {{ packageScope }}-{{ packageName }}-static-library
-)
-target_link_libraries (
-  {{ packageScope }}-{{ packageName }}-static-library
-  PRIVATE micro-os-plus-iii-platform-qemu-cortex-m3-public-interface
+xpack_prepend_common_compile_options (
+  {{ packageScope }}-{{ packageName }}-static-library PRIVATE
+  micro-os-plus::common-options
+  micro-os-plus-iii-platform-qemu-cortex-m3-public-interface
 )
 {% endif %}
 
@@ -49,19 +45,16 @@ target_link_libraries (
 
 # These libraries are compiled separately from the tests, and need the same
 # compile options: the common ones, and those of the platform.
-prepend_compile_common_private_options (
-  micro-os-plus-micro-test-plus-static-library
+xpack_prepend_common_compile_options (
+  micro-os-plus-micro-test-plus-static-library PRIVATE
+  micro-os-plus::common-options
+  micro-os-plus-iii-platform-qemu-cortex-m3-public-interface
 )
-target_link_libraries (
-  micro-os-plus-micro-test-plus-static-library
-  PRIVATE micro-os-plus-iii-platform-qemu-cortex-m3-public-interface
-)
-prepend_compile_common_private_options (
-  micro-os-plus-iii-rtos-objects-library
-)
-target_link_libraries (
-  micro-os-plus-iii-rtos-objects-library
-  PRIVATE micro-os-plus-iii-platform-qemu-cortex-m3-public-interface
+
+xpack_prepend_common_compile_options (
+  micro-os-plus-iii-rtos-objects-library PRIVATE
+  micro-os-plus::common-options
+  micro-os-plus-iii-platform-qemu-cortex-m3-public-interface
 )
 
 # -----------------------------------------------------------------------------
