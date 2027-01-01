@@ -300,15 +300,42 @@ const flattenCompilerOptions = (options, what) => {
   }
 }
 
+// Returns the linker scripts of a component as paths usable in CMake files.
+// The relative paths are relative to the folder of the xcdl file, and must
+// exist; those which are absolute, or start with a CMake variable, are kept.
+const resolveLinkerScripts = (scripts, xcdlFolderPath, what) => {
+  if (scripts === undefined) {
+    return []
+  }
+  checkStringArray(scripts, what)
+  return scripts.map((script) => {
+    if (script.startsWith('${') || path.isAbsolute(script)) {
+      return script
+    }
+    if (!fs.existsSync(path.join(xcdlFolderPath, script))) {
+      throw new ExpectedError(`missing linker script '${script}' in ${what}...`)
+    }
+    return `\${CMAKE_CURRENT_SOURCE_DIR}/${script}`
+  })
+}
+
 // Adds to each component the properties computed for the templates, and
 // validates the properties they are computed from. The original properties
 // are kept, since the templates may still use them.
 //
 // - `publicOptions`, `privateOptions`: the flattened compile options;
 // - `publicLinkerOptions`, `privateLinkerOptions`: the link options;
+// - `publicLinkerScriptPaths`: the linker scripts listed in
+//   `publicLinkerScripts`, in the order in which they are passed to the
+//   linker;
 // - `hasSources`: whether there are source files to compile;
 // - `staticArtefact`, `objectsArtefact`: the artefacts requested in
-//   `cdlArtefacts`, or null;
+//   `cdlArtefacts`, or null; the `components` of an artefact are those
+//   listed in its `dependencies`, by default the component itself; the
+//   sources of each, and those of its own dependencies, are compiled into
+//   the artefact;
+// - `hasArtefactSources`: whether there may be source files to compile into
+//   the artefacts, either of the component, or of the dependencies;
 // - `publicDependencies`: the names of the public interface libraries of the
 //   dependencies; for a dependency on an artefact, the public interface
 //   library of the component that defines it.
@@ -328,6 +355,11 @@ const prepareComponents = (xcdlJson, xcdlJsoncPath) => {
     component.privateOptions = privateOptions.compileOptions
     component.publicLinkerOptions = publicOptions.linkOptions
     component.privateLinkerOptions = privateOptions.linkOptions
+    component.publicLinkerScriptPaths = resolveLinkerScripts(
+      component.publicLinkerScripts,
+      path.dirname(xcdlJsoncPath),
+      `publicLinkerScripts of ${where}`
+    )
 
     if (component.sourceFiles !== undefined) {
       checkStringArray(component.sourceFiles, `sourceFiles of ${where}`)
@@ -362,12 +394,31 @@ const prepareComponents = (xcdlJson, xcdlJsoncPath) => {
           `missing fileName of artefact '${artefact.id}' in ${where}...`
         )
       }
+      if (artefact.dependencies !== undefined) {
+        checkStringArray(
+          artefact.dependencies,
+          `dependencies of artefact '${artefact.id}' in ${where}`
+        )
+      }
+      artefact.components = [
+        ...new Set(artefact.dependencies ?? [component.id]),
+      ]
+      if (!artefact.components.includes(component.id)) {
+        throw new ExpectedError(
+          `the dependencies of artefact '${artefact.id}' must include the ` +
+            `component itself in ${where}...`
+        )
+      }
       component[property] = artefact
     }
 
     if (component.dependencies !== undefined) {
       checkStringArray(component.dependencies, `dependencies of ${where}`)
     }
+    component.hasArtefactSources =
+      component.hasSources ||
+      (component.dependencies ?? []).length > 0 ||
+      artefacts.some((artefact) => artefact.components.length > 1)
     const publicDependencies = (component.dependencies ?? []).map(
       (dependency) => {
         const segments = dependency.split('.')
@@ -466,6 +517,20 @@ const generateFiles = (xcdlJsoncPath) => {
     path.resolve(outputFolderPath, 'CMakeLists.txt'),
     context
   )
+
+  const hasLinkerScripts = xcdlJson.cdlComponents.some(
+    (component) => component.publicLinkerScriptPaths.length > 0
+  )
+  if (
+    hasLinkerScripts &&
+    !skipMeson &&
+    !skipMesonPaths.has(path.normalize(xcdlJsoncPath))
+  ) {
+    console.warn(
+      `warning: publicLinkerScripts of '${xcdlJsoncPath}' are not added ` +
+        'to meson.build...'
+    )
+  }
 
   if (skipMeson) {
     console.log('skipping meson.build (--skip-meson)')
